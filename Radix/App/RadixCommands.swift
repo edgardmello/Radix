@@ -225,6 +225,32 @@ struct RadixCommands: Commands {
             }
         }
 
+        CommandMenu("Tools") {
+            Button("Clean", systemImage: "bubbles.and.sparkles") {
+                appModel.selectTool(appModel.activeTool == .clean ? nil : .clean)
+            }
+            .keyboardShortcut("c", modifiers: [.command, .option])
+            .disabled(isWorkspaceWindowFocused != true)
+
+            Button("AI Usage", systemImage: "sparkles") {
+                appModel.selectTool(appModel.activeTool == .aiUsage ? nil : .aiUsage)
+            }
+            .keyboardShortcut("a", modifiers: [.command, .option])
+            .disabled(isWorkspaceWindowFocused != true)
+
+            Button("Large Files", systemImage: "doc.text.magnifyingglass") {
+                appModel.selectTool(appModel.activeTool == .largeFiles ? nil : .largeFiles)
+            }
+            .keyboardShortcut("l", modifiers: [.command, .option])
+            .disabled(isWorkspaceWindowFocused != true)
+
+            Button("System Monitor", systemImage: "gauge.with.dots.needle.67percent") {
+                appModel.selectTool(appModel.activeTool == .systemMonitor ? nil : .systemMonitor)
+            }
+            .keyboardShortcut("m", modifiers: [.command, .option])
+            .disabled(isWorkspaceWindowFocused != true)
+        }
+
         CommandMenu("Navigate") {
             Button("Back", systemImage: "chevron.left") {
                 appModel.navigateBack()

@@ -7,6 +7,7 @@ struct RadixApp: App {
     @StateObject private var appModel = AppModel()
     @StateObject private var softwareUpdates: SoftwareUpdateModel
     @AppStorage(AppAppearance.storageKey) private var appearance = AppAppearance.system
+    @AppStorage(MenuBarHealthPreference.storageKey) private var showsMenuBarHealth = MenuBarHealthPreference.defaultValue
     private let updaterController: SPUStandardUpdaterController
     private let issueReportURL = URL(string: "https://github.com/colinvkim/Radix/issues/new/choose")
 
@@ -27,6 +28,9 @@ struct RadixApp: App {
                 .frame(minWidth: 1180, maxWidth: .infinity, minHeight: 620, maxHeight: .infinity)
         }
         .onChange(of: appearance, initial: true) { appearance.apply() }
+        .onChange(of: showsMenuBarHealth, initial: true) { _, enabled in
+            appModel.setMenuBarHealthEnabled(enabled)
+        }
         .defaultSize(width: 1480, height: 820)
         .windowResizability(.contentMinSize)
         .commands {
@@ -54,5 +58,14 @@ struct RadixApp: App {
             SettingsView(softwareUpdates: softwareUpdates)
                 .environmentObject(appModel)
         }
+
+        MenuBarExtra(
+            "Radix Health",
+            systemImage: "gauge.with.dots.needle.67percent",
+            isInserted: $showsMenuBarHealth
+        ) {
+            MenuBarHealthView(appModel: appModel)
+        }
+        .menuBarExtraStyle(.window)
     }
 }

@@ -160,6 +160,7 @@ private struct GeneralSettingsPane: View {
     @EnvironmentObject private var appModel: AppModel
     @ObservedObject var softwareUpdates: SoftwareUpdateModel
     @AppStorage(AppAppearance.storageKey) private var appearance = AppAppearance.system
+    @AppStorage(MenuBarHealthPreference.storageKey) private var showsMenuBarHealth = MenuBarHealthPreference.defaultValue
     @State private var resetAction = SettingsResetAction.settings
     @State private var confirmsReset = false
 
@@ -184,6 +185,8 @@ private struct GeneralSettingsPane: View {
                     .pickerStyle(.segmented)
                     .frame(width: 215)
                 }
+
+                Toggle("Show health in menu bar", isOn: $showsMenuBarHealth)
             }
 
             Section("Software Updates") {

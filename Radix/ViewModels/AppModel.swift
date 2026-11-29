@@ -234,6 +234,13 @@ final class AppModel: ObservableObject {
 
     @Published private(set) var usageStats = AppUsageStats.empty
 
+    @Published private(set) var activeTool: WorkspaceTool?
+    let clean = CleanModel()
+    let aiUsage = AIUsageModel()
+    let largeFiles = LargeFilesModel()
+    let systemMonitor = SystemMonitorModel()
+    private var menuBarHealthEnabled = false
+
     private let dependencies: AppDependencies
     let presentationCoordinator: AppPresentationCoordinator
     private let scanCoordinator: ScanCoordinator
@@ -738,6 +745,7 @@ final class AppModel: ObservableObject {
         scanCoordinator.restoreWorkspace(saved.scan)
         navigationModel.restore(saved.navigation)
         discardPile = saved.discardPile
+        if activeTool != nil { setActiveTool(nil) }
         sidebarModel.setActiveTargetID(saved.sidebarTargetID)
         scanVisualizationMode = saved.visualization
         tourSession.finish()
@@ -1792,6 +1800,7 @@ final class AppModel: ObservableObject {
     }
 
     private func startScanNow(_ target: ScanTarget, intent: ScanStartIntent) {
+        if activeTool != nil { setActiveTool(nil) }
         deferredCleanupRescan = nil
         cancelArchiveOperation()
         let options = scanOptions(for: target)
@@ -2116,10 +2125,16 @@ final class AppModel: ObservableObject {
     }
 
     private func selectSidebarTargetNow(id: String?) {
-        guard let id,
-              let target = sidebarTarget(id: id) else {
+        guard let id else { return }
+        if let tool = WorkspaceTool.tool(forSidebarID: id) {
+            workspaceTour.stop()
+            selectTool(tool)
             return
         }
+        guard let target = sidebarTarget(id: id) else {
+            return
+        }
+        if activeTool != nil { setActiveTool(nil) }
 
         workspaceTour.stop()
 
@@ -2135,6 +2150,67 @@ final class AppModel: ObservableObject {
             return
         }
         startScan(target)
+    }
+
+    /// Activates a sidebar tool, or returns to the scan workspace with `nil`.
+    func selectTool(_ tool: WorkspaceTool?) {
+        guard activeTool != tool else { return }
+        setActiveTool(tool)
+    }
+
+    /// Moves tool selections (large files, clean candidates) to the Trash and
+    /// returns the URLs actually moved. Safety-blocked or failed URLs stay in
+    /// place. Read-only mode blocks the whole batch.
+    func trashFiles(_ urls: [URL]) async -> [URL] {
+        guard !isReadOnlyMode, !urls.isEmpty else { return [] }
+        let policy = TrashSafetyPolicy.live()
+        return await Task.detached(priority: .userInitiated) {
+            var moved: [URL] = []
+            for url in urls {
+                guard policy.blockReason(for: url) == nil else { continue }
+                var resultingURL: NSURL?
+                do {
+                    try FileManager.default.trashItem(at: url, resultingItemURL: &resultingURL)
+                    moved.append(url)
+                } catch {
+                    continue
+                }
+            }
+            return moved
+        }.value
+    }
+
+    /// Called by the app scene when the menu bar health panel is toggled, so
+    /// the live sampler runs whenever the panel or the monitor tool needs it.
+    func setMenuBarHealthEnabled(_ enabled: Bool) {
+        menuBarHealthEnabled = enabled
+        updateSystemMonitorActivity()
+    }
+
+    private func setActiveTool(_ tool: WorkspaceTool?) {
+        activeTool = tool
+        sidebarModel.setActiveToolID(tool?.sidebarID)
+        if tool == .aiUsage {
+            aiUsage.refresh()
+            aiUsage.startLiveUpdates()
+        } else {
+            aiUsage.stopLiveUpdates()
+        }
+        if tool == .largeFiles, largeFiles.scannedAt == nil {
+            largeFiles.refresh()
+        }
+        if tool == .clean, clean.scannedAt == nil {
+            clean.refresh()
+        }
+        updateSystemMonitorActivity()
+    }
+
+    private func updateSystemMonitorActivity() {
+        if activeTool == .systemMonitor || menuBarHealthEnabled {
+            systemMonitor.start()
+        } else {
+            systemMonitor.stop()
+        }
     }
 
     @discardableResult

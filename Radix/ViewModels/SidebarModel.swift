@@ -15,6 +15,10 @@ final class SidebarModel: ObservableObject {
     @Published private(set) var smartTargetRows: [SidebarTargetDisplay] = []
     @Published private(set) var recentScanTargetRows: [SidebarTargetDisplay] = []
     @Published private(set) var activeTargetID: String?
+    @Published private(set) var activeToolID: String?
+
+    /// The sidebar highlights either a scan target or a tool, never both.
+    var activeSelectionID: String? { activeToolID ?? activeTargetID }
     private var targetCapacityDescriptions: [String: String] = [:]
 
     private let recentTargetStore: RecentTargetStore
@@ -47,9 +51,15 @@ final class SidebarModel: ObservableObject {
     }
 
     func setActiveTargetID(_ id: String?) {
-        guard activeTargetID != id else { return }
+        guard activeTargetID != id || activeToolID != nil else { return }
 
         activeTargetID = id
+        if id != nil { activeToolID = nil }
+    }
+
+    func setActiveToolID(_ id: String?) {
+        guard activeToolID != id else { return }
+        activeToolID = id
     }
 
     func clearActiveTargetIfNeededAfterRemovingRecentTarget(_ target: ScanTarget) {

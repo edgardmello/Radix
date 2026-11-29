@@ -20,10 +20,10 @@ struct SidebarView: View {
 
     private var selection: Binding<String?> {
         Binding(
-            get: { model.activeTargetID },
+            get: { model.activeSelectionID },
             set: { newValue in
                 guard let newValue,
-                      newValue != model.activeTargetID else { return }
+                      newValue != model.activeSelectionID else { return }
                 actions.selectTargetAfterViewUpdate(newValue)
             }
         )
@@ -56,6 +56,22 @@ struct SidebarView: View {
                             )
                                 .tag(row.id)
                         }
+                    }
+                }
+
+                Section("Tools") {
+                    ForEach(WorkspaceTool.allCases) { tool in
+                        Label {
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(tool.title)
+                                Text(tool.subtitle)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: tool.symbolName)
+                        }
+                        .tag(tool.sidebarID)
                     }
                 }
             }

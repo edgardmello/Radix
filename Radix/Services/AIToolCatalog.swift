@@ -1,0 +1,237 @@
+import Foundation
+
+/// Broad grouping used to describe what a piece of AI tool storage contains.
+nonisolated enum AIUsageCategory: String, CaseIterable, Sendable {
+    /// Downloaded model weights. Large, re-downloadable, but costly to replace.
+    case models
+    /// Regenerable caches. Generally safe to clear.
+    case caches
+    /// Settings, history, extensions and other application data.
+    case appData
+}
+
+nonisolated struct AIToolLocationDefinition: Equatable, Sendable {
+    /// Path relative to the home directory, or absolute when it starts with "/".
+    let path: String
+    let category: AIUsageCategory
+
+    nonisolated init(path: String, category: AIUsageCategory) {
+        self.path = path
+        self.category = category
+    }
+}
+
+nonisolated struct AIToolDefinition: Equatable, Identifiable, Sendable {
+    let id: String
+    let name: String
+    let symbolName: String
+    /// Process-name prefixes that identify the tool (compared case-insensitively).
+    let processNames: [String]
+    /// Executable-path fragments that identify the tool (compared case-insensitively).
+    let pathFragments: [String]
+    /// Ports the tool's local server commonly listens on.
+    let knownPorts: [Int]
+    let locations: [AIToolLocationDefinition]
+
+    nonisolated init(
+        id: String,
+        name: String,
+        symbolName: String,
+        processNames: [String] = [],
+        pathFragments: [String] = [],
+        knownPorts: [Int] = [],
+        locations: [AIToolLocationDefinition]
+    ) {
+        self.id = id
+        self.name = name
+        self.symbolName = symbolName
+        self.processNames = processNames
+        self.pathFragments = pathFragments
+        self.knownPorts = knownPorts
+        self.locations = locations
+    }
+}
+
+/// Curated registry of AI tools whose on-disk data Radix can account for.
+nonisolated enum AIToolCatalog {
+    nonisolated static let tools: [AIToolDefinition] = [
+        AIToolDefinition(
+            id: "ollama",
+            name: "Ollama",
+            symbolName: "cube.box",
+            processNames: ["ollama"],
+            pathFragments: ["/ollama.app/", "/ollama/"],
+            knownPorts: [11434],
+            locations: [
+                .init(path: ".ollama/models", category: .models),
+                .init(path: ".ollama/logs", category: .caches)
+            ]
+        ),
+        AIToolDefinition(
+            id: "lmstudio",
+            name: "LM Studio",
+            symbolName: "shippingbox",
+            processNames: ["lm studio", "lms"],
+            pathFragments: ["/lm studio.app/"],
+            knownPorts: [1234],
+            locations: [
+                .init(path: ".lmstudio/models", category: .models),
+                .init(path: ".cache/lm-studio", category: .caches),
+                .init(path: "Library/Application Support/LM Studio", category: .appData)
+            ]
+        ),
+        AIToolDefinition(
+            id: "cursor",
+            name: "Cursor",
+            symbolName: "cursorarrow.rays",
+            processNames: ["cursor"],
+            pathFragments: ["/cursor.app/"],
+            locations: [
+                .init(path: "Library/Application Support/Cursor", category: .appData),
+                .init(path: "Library/Application Support/Cursor/Cache", category: .caches),
+                .init(path: "Library/Application Support/Cursor/Code Cache", category: .caches),
+                .init(path: "Library/Application Support/Cursor/GPUCache", category: .caches),
+                .init(path: "Library/Application Support/Cursor/CachedData", category: .caches),
+                .init(path: ".cursor/extensions", category: .appData)
+            ]
+        ),
+        AIToolDefinition(
+            id: "claude",
+            name: "Claude",
+            symbolName: "bubble.left.and.bubble.right",
+            processNames: ["claude"],
+            pathFragments: ["/claude.app/"],
+            locations: [
+                .init(path: "Library/Application Support/Claude", category: .appData),
+                .init(path: "Library/Application Support/Claude/Cache", category: .caches),
+                .init(path: "Library/Application Support/Claude/Code Cache", category: .caches),
+                .init(path: "Library/Application Support/Claude/GPUCache", category: .caches)
+            ]
+        ),
+        AIToolDefinition(
+            id: "claude-code",
+            name: "Claude Code",
+            symbolName: "chevron.left.forwardslash.chevron.right",
+            processNames: ["claude"],
+            pathFragments: ["/.claude/", "/@anthropic-ai/claude-code/"],
+            locations: [
+                .init(path: ".claude", category: .appData)
+            ]
+        ),
+        AIToolDefinition(
+            id: "chatgpt",
+            name: "ChatGPT",
+            symbolName: "message",
+            processNames: ["chatgpt"],
+            pathFragments: ["/chatgpt.app/"],
+            locations: [
+                .init(path: "Library/Application Support/com.openai.chat", category: .appData),
+                .init(path: "Library/Caches/com.openai.chat", category: .caches)
+            ]
+        ),
+        AIToolDefinition(
+            id: "codex",
+            name: "Codex CLI",
+            symbolName: "terminal",
+            processNames: ["codex"],
+            pathFragments: ["/@openai/codex/"],
+            locations: [
+                .init(path: ".codex", category: .appData)
+            ]
+        ),
+        AIToolDefinition(
+            id: "gemini",
+            name: "Gemini CLI",
+            symbolName: "sparkle",
+            processNames: ["gemini"],
+            pathFragments: ["/@google/gemini-cli/"],
+            locations: [
+                .init(path: ".gemini", category: .appData)
+            ]
+        ),
+        AIToolDefinition(
+            id: "jan",
+            name: "Jan",
+            symbolName: "tray.full",
+            processNames: ["jan"],
+            pathFragments: ["/jan.app/"],
+            knownPorts: [1337],
+            locations: [
+                .init(path: "jan/models", category: .models),
+                .init(path: "Library/Application Support/Jan", category: .appData)
+            ]
+        ),
+        AIToolDefinition(
+            id: "gpt4all",
+            name: "GPT4All",
+            symbolName: "square.grid.3x3",
+            processNames: ["gpt4all"],
+            pathFragments: ["/gpt4all.app/"],
+            knownPorts: [4891],
+            locations: [
+                .init(path: ".cache/gpt4all", category: .models),
+                .init(path: "Library/Application Support/nomic.ai/GPT4All", category: .appData)
+            ]
+        ),
+        AIToolDefinition(
+            id: "huggingface",
+            name: "Hugging Face",
+            symbolName: "face.smiling",
+            locations: [
+                .init(path: ".cache/huggingface", category: .models)
+            ]
+        ),
+        AIToolDefinition(
+            id: "llamacpp",
+            name: "llama.cpp",
+            symbolName: "cpu",
+            processNames: ["llama-server", "llama-cli", "llamafile"],
+            pathFragments: ["/llama.cpp/"],
+            knownPorts: [8080],
+            locations: [
+                .init(path: ".cache/llama.cpp", category: .models)
+            ]
+        )
+    ]
+
+    nonisolated static func tool(id: String) -> AIToolDefinition? {
+        tools.first { $0.id == id }
+    }
+
+    nonisolated static func resolveURL(
+        for location: AIToolLocationDefinition,
+        home: URL
+    ) -> URL {
+        if location.path.hasPrefix("/") {
+            return URL(filePath: location.path)
+        }
+        return home.appending(path: location.path)
+    }
+
+    /// Matches a running process against a tool using its name or executable path.
+    nonisolated static func matchesProcess(
+        _ tool: AIToolDefinition,
+        processName: String,
+        executablePath: String
+    ) -> Bool {
+        let name = processName.lowercased()
+        let path = executablePath.lowercased()
+        if !name.isEmpty, tool.processNames.contains(where: { name.hasPrefix($0) }) {
+            return true
+        }
+        if !path.isEmpty, tool.pathFragments.contains(where: { path.contains($0) }) {
+            return true
+        }
+        return false
+    }
+
+    /// Tools that claim a process, in catalog order. A process may match more
+    /// than one tool (for example the Claude desktop app and Claude Code share
+    /// a name prefix); callers decide how to present overlapping matches.
+    nonisolated static func matchingTools(
+        processName: String,
+        executablePath: String
+    ) -> [AIToolDefinition] {
+        tools.filter { matchesProcess($0, processName: processName, executablePath: executablePath) }
+    }
+}

@@ -36,7 +36,8 @@ struct TreemapTooltipContentTests {
         )
 
         #expect(content.title == "Documents")
-        #expect(content.sizeAndSignificance.contains("40.0% of Macintosh HD"))
+        let folderSignificance = try #require(RadixFormatters.percentage(part: 400, total: 1000))
+        #expect(content.sizeAndSignificance.contains("\(folderSignificance) of Macintosh HD"))
         #expect(content.location == "Macintosh HD")
         #expect(content.metadata == "2 files")
         #expect(content.status == nil)
@@ -93,7 +94,8 @@ struct TreemapTooltipContentTests {
         )
 
         #expect(content.title == "annual.pdf")
-        #expect(content.sizeAndSignificance.contains("10.0% of Macintosh HD"))
+        let fileSignificance = try #require(RadixFormatters.percentage(part: 100, total: 1000))
+        #expect(content.sizeAndSignificance.contains("\(fileSignificance) of Macintosh HD"))
         #expect(content.location == "Macintosh HD › Documents › Reports")
         #expect(content.metadata == "Modified \(RadixFormatters.date(modified))")
     }

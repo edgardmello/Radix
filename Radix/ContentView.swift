@@ -31,32 +31,10 @@ struct ContentView: View {
             )
                 .navigationSplitViewColumnWidth(min: 230, ideal: 260, max: 320)
         } detail: {
-            WorkspaceDetailView(
-                scanState: appModel.scanState,
-                navigation: appModel.navigation,
-                scanComparison: appModel.scanComparison,
-                isInspectorPresented: inspectorPresentation,
-                focusedWorkspaceTarget: $focusedWorkspaceTarget,
-                visualizationMode: Binding(
-                    get: { appModel.scanVisualizationMode },
-                    set: { appModel.setScanVisualizationModeAfterViewUpdate($0) }
-                ),
-                maxRenderedDepth: appModel.maxRenderedDepth,
-                showFreeSpaceInDiskMaps: appModel.showFreeSpaceInDiskMaps,
-                discardPileRootNodeIDs: appModel.discardPileRootNodeIDs,
-                movingToTrashRootNodeIDs: appModel.movingToTrashRootNodeIDs,
-                startupDiskTarget: appModel.startupDiskTarget,
-                fullDiskAccessStatus: appModel.fullDiskAccessStatus,
-                closeScanComparison: {
-                    appModel.closeScanComparison()
-                },
-                comparisonRowActions: comparisonRowActions,
-                actions: workspaceActions
-            )
-            .background { WindowAnchor(source: scanPanelSource).frame(width: 0, height: 0) }
-            .id(appModel.workspaceTourSessionID)
-            .overlay(alignment: .topTrailing) {
-                WorkspaceTourCard(tour: appModel.workspaceTour, presentation: tourPresentation)
+            if let activeTool = appModel.activeTool {
+                toolDetailView(for: activeTool)
+            } else {
+                scanWorkspaceDetail
             }
         }
         .navigationSplitViewStyle(.balanced)
@@ -117,6 +95,9 @@ struct ContentView: View {
         }
         .onReceive(appModel.scanState.$snapshot) { snapshot in
             updateInspectorPresentation(hasSnapshot: snapshot != nil)
+        }
+        .onChange(of: appModel.activeTool) { _, _ in
+            updateInspectorPresentation(hasSnapshot: appModel.scanState.snapshot != nil)
         }
         .onChange(of: appModel.scanComparison != nil) { _, isComparing in
             if isComparing {
@@ -711,6 +692,86 @@ private struct WorkspaceDetailView: View {
 }
 
 private extension ContentView {
+    private var scanWorkspaceDetail: some View {
+        WorkspaceDetailView(
+            scanState: appModel.scanState,
+            navigation: appModel.navigation,
+            scanComparison: appModel.scanComparison,
+            isInspectorPresented: inspectorPresentation,
+            focusedWorkspaceTarget: $focusedWorkspaceTarget,
+            visualizationMode: Binding(
+                get: { appModel.scanVisualizationMode },
+                set: { appModel.setScanVisualizationModeAfterViewUpdate($0) }
+            ),
+            maxRenderedDepth: appModel.maxRenderedDepth,
+            showFreeSpaceInDiskMaps: appModel.showFreeSpaceInDiskMaps,
+            discardPileRootNodeIDs: appModel.discardPileRootNodeIDs,
+            movingToTrashRootNodeIDs: appModel.movingToTrashRootNodeIDs,
+            startupDiskTarget: appModel.startupDiskTarget,
+            fullDiskAccessStatus: appModel.fullDiskAccessStatus,
+            closeScanComparison: {
+                appModel.closeScanComparison()
+            },
+            comparisonRowActions: comparisonRowActions,
+            actions: workspaceActions
+        )
+        .background { WindowAnchor(source: scanPanelSource).frame(width: 0, height: 0) }
+        .id(appModel.workspaceTourSessionID)
+        .overlay(alignment: .topTrailing) {
+            WorkspaceTourCard(tour: appModel.workspaceTour, presentation: tourPresentation)
+        }
+    }
+
+    @ViewBuilder
+    private func toolDetailView(for tool: WorkspaceTool) -> some View {
+        switch tool {
+        case .clean:
+            CleanView(
+                model: appModel.clean,
+                revealInFinder: { url in
+                    appModel.revealTargetInFinder(ScanTarget(url: url))
+                },
+                scanFolder: { url in
+                    appModel.startScan(ScanTarget(url: url))
+                },
+                trash: { urls in
+                    await appModel.trashFiles(urls)
+                },
+                close: { appModel.selectTool(nil) }
+            )
+        case .aiUsage:
+            AIUsageView(
+                model: appModel.aiUsage,
+                revealInFinder: { url in
+                    appModel.revealTargetInFinder(ScanTarget(url: url))
+                },
+                scanFolder: { url in
+                    appModel.startScan(ScanTarget(url: url))
+                },
+                close: { appModel.selectTool(nil) }
+            )
+        case .systemMonitor:
+            MonitorView(
+                model: appModel.systemMonitor,
+                close: { appModel.selectTool(nil) }
+            )
+        case .largeFiles:
+            LargeFilesView(
+                model: appModel.largeFiles,
+                revealInFinder: { url in
+                    appModel.revealTargetInFinder(ScanTarget(url: url))
+                },
+                scanFolder: { url in
+                    appModel.startScan(ScanTarget(url: url))
+                },
+                trash: { urls in
+                    await appModel.trashFiles(urls)
+                },
+                close: { appModel.selectTool(nil) }
+            )
+        }
+    }
+
     var workspaceColumnVisibility: Binding<NavigationSplitViewVisibility> {
         Binding(
             get: {
@@ -737,11 +798,13 @@ private extension ContentView {
 
     var canPresentInspector: Bool {
         appModel.scanState.snapshot != nil && appModel.scanComparison == nil
+            && appModel.activeTool == nil
     }
 
     func updateInspectorPresentation(hasSnapshot: Bool) {
         setInspectorPresented(
             prefersInspectorPresented && hasSnapshot && appModel.scanComparison == nil
+                && appModel.activeTool == nil
         )
     }
 
