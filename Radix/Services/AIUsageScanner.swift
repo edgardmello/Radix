@@ -168,7 +168,7 @@ nonisolated enum AIUsageScanner {
             let toolProcesses = matches[definition.id] ?? []
             let modelsOverride = AIUsageOverrides.modelsDirectory(
                 toolID: definition.id, home: home, environment: env
-            )
+            ) ?? AIUsageConfigOverrides.modelsDirectory(toolID: definition.id, home: home)
             var locations: [AIUsageLocation] = []
             var modelsDirectory: URL?
             for location in definition.locations {

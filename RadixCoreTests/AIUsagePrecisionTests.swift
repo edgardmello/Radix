@@ -166,4 +166,45 @@ struct AIUsagePrecisionTests {
         #expect(tool.models.contains { $0.name == "model.gguf" })
         #expect(AIUsageCleanup.canTrash(tool.locations[0], toolRunning: false))
     }
+
+    @Test func lmStudioConfigParsesDownloadsFolder() throws {
+        let json = Data(#"{"downloadsFolder":"/tmp/LMModels"}"#.utf8)
+        #expect(AIUsageConfigOverrides.lmStudioModelsDirectory(settings: json)?.path == "/tmp/LMModels")
+        #expect(AIUsageConfigOverrides.lmStudioModelsDirectory(settings: Data("{}".utf8)) == nil)
+        #expect(AIUsageConfigOverrides.lmStudioModelsDirectory(settings: Data(#"{"downloadsFolder":""}"#.utf8)) == nil)
+        #expect(AIUsageConfigOverrides.lmStudioModelsDirectory(settings: Data(#"{"downloadsFolder":42}"#.utf8)) == nil)
+        #expect(AIUsageConfigOverrides.lmStudioModelsDirectory(settings: Data("not json".utf8)) == nil)
+    }
+
+    @Test func configModelsDirectoryReadsUnderHome() throws {
+        let home = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: home) }
+        let models = home.appendingPathComponent("LMModels", isDirectory: true)
+        try FileManager.default.createDirectory(at: models, withIntermediateDirectories: true)
+        let configDir = home.appendingPathComponent(".lmstudio", isDirectory: true)
+        try FileManager.default.createDirectory(at: configDir, withIntermediateDirectories: true)
+        let json = Data("{\"downloadsFolder\":\"\(models.path)\"}".utf8)
+        try json.write(to: configDir.appendingPathComponent("settings.json"))
+
+        let resolved = AIUsageConfigOverrides.modelsDirectory(toolID: "lmstudio", home: home)
+        #expect(resolved?.path == models.standardizedFileURL.path)
+        #expect(AIUsageConfigOverrides.modelsDirectory(toolID: "ollama", home: home) == nil)
+    }
+
+    @Test func scanHonorsLMStudioConfigFolder() async throws {
+        let home = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: home) }
+        let models = home.appendingPathComponent("LMModels", isDirectory: true)
+        try FileManager.default.createDirectory(at: models, withIntermediateDirectories: true)
+        try Data(repeating: 0x49, count: 8192).write(to: models.appendingPathComponent("m.gguf"))
+        let configDir = home.appendingPathComponent(".lmstudio", isDirectory: true)
+        try FileManager.default.createDirectory(at: configDir, withIntermediateDirectories: true)
+        try Data("{\"downloadsFolder\":\"\(models.path)\"}".utf8)
+            .write(to: configDir.appendingPathComponent("settings.json"))
+
+        let snapshot = try await AIUsageScanner.scan(home: home, processes: [], environment: [:])
+        let tool = try #require(snapshot.tools.first { $0.id == "lmstudio" })
+        #expect(tool.locations.contains { $0.category == .models && $0.url.path == models.standardizedFileURL.path })
+        #expect(tool.models.contains { $0.name == "m.gguf" })
+    }
 }

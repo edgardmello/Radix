@@ -47,7 +47,8 @@ host machine.
 - **Settings ▸ AI custom paths:** done — users add arbitrary model folders
   (persisted in UserDefaults); the scanner measures them under a synthetic
   "Custom folders" tool with the GGUF breakdown and location-level cleanup.
-- **Config-file overrides:** read tool config (e.g. LM Studio settings) in
-  addition to environment variables.
+- **Config-file overrides:** done for LM Studio — reads `downloadsFolder` from
+  `~/.lmstudio/settings.json` as a fallback when no environment override applies.
+  Other tools' config files can be added to `AIUsageConfigOverrides`.
 - **Safe per-model Ollama removal:** shell out to `ollama rm <model>` so shared
   blobs are reference-counted correctly, instead of location-level Trash moves.
