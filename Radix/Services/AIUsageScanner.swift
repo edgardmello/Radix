@@ -154,7 +154,8 @@ nonisolated enum AIUsageScanner {
     nonisolated static func scan(
         home: URL = FileManager.default.homeDirectoryForCurrentUser,
         processes: [SystemProcessInfo]? = nil,
-        environment: [String: String]? = nil
+        environment: [String: String]? = nil,
+        customPaths: [URL] = []
     ) async throws -> AIUsageSnapshot {
         let runningProcesses = processes ?? SystemProcessList.allProcesses()
         let env = environment ?? AIUsageOverrides.liveEnvironment()
@@ -199,6 +200,38 @@ nonisolated enum AIUsageScanner {
             }
             tools.append(
                 AIToolUsage(definition: definition, locations: locations, processes: toolProcesses, models: models)
+            )
+        }
+        // User-added custom model folders, grouped under a synthetic tool.
+        var customLocations: [AIUsageLocation] = []
+        for url in AIUsageCustomPaths.normalized(customPaths) {
+            try Task.checkCancellation()
+            guard FileManager.default.fileExists(atPath: url.path) else { continue }
+            let measurement = try DirectorySizeMeasurer.measure(url)
+            customLocations.append(
+                AIUsageLocation(
+                    toolID: AIToolCatalog.customDefinition.id,
+                    url: url,
+                    category: .models,
+                    allocatedSize: measurement.allocatedSize,
+                    fileCount: measurement.fileCount
+                )
+            )
+        }
+        if !customLocations.isEmpty {
+            customLocations.sort { $0.allocatedSize > $1.allocatedSize }
+            var customModels: [AIModelEntry] = []
+            for location in customLocations {
+                customModels += GGUFModelScanner.models(modelsDirectory: location.url)
+            }
+            customModels.sort { $0.allocatedSize > $1.allocatedSize }
+            tools.append(
+                AIToolUsage(
+                    definition: AIToolCatalog.customDefinition,
+                    locations: customLocations,
+                    processes: [],
+                    models: customModels
+                )
             )
         }
         tools.sort { $0.totalAllocatedSize > $1.totalAllocatedSize }

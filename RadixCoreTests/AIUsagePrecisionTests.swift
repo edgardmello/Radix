@@ -124,4 +124,46 @@ struct AIUsagePrecisionTests {
         let rootLoc = try #require(tool.locations.first { $0.category == .appData })
         #expect(!AIUsageCleanup.canTrash(rootLoc, toolRunning: false))
     }
+
+    @Test func customPathsNormalizedDeduplicates() throws {
+        let a = URL(fileURLWithPath: "/tmp/Models", isDirectory: true)
+        let b = URL(fileURLWithPath: "/tmp/models/", isDirectory: true)
+        let c = URL(fileURLWithPath: "/tmp/Other", isDirectory: true)
+        let root = URL(fileURLWithPath: "/", isDirectory: true)
+        let result = AIUsageCustomPaths.normalized([a, b, c, root])
+        #expect(result.count == 2)
+        #expect(result.contains { $0.path == "/tmp/Models" })
+        #expect(result.contains { $0.path == "/tmp/Other" })
+    }
+
+    @Test func customPathsStoreRoundTrips() throws {
+        let suite = "AIUsageCustomPathsTests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = UserDefaultsAIUsageCustomPathsStore(defaults: defaults)
+        #expect(store.load().isEmpty)
+        let urls = [
+            URL(fileURLWithPath: "/tmp/A", isDirectory: true),
+            URL(fileURLWithPath: "/tmp/B", isDirectory: true),
+        ]
+        store.save(urls)
+        #expect(store.load().map(\.path) == ["/tmp/A", "/tmp/B"])
+        store.save([])
+        #expect(store.load().isEmpty)
+    }
+
+    @Test func scanIncludesCustomFolders() async throws {
+        let home = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: home) }
+        let custom = home.appendingPathComponent("PortableModels", isDirectory: true)
+        try FileManager.default.createDirectory(at: custom, withIntermediateDirectories: true)
+        try Data(repeating: 0x48, count: 8192).write(to: custom.appendingPathComponent("model.gguf"))
+
+        let snapshot = try await AIUsageScanner.scan(home: home, processes: [], environment: [:], customPaths: [custom])
+        let tool = try #require(snapshot.tools.first { $0.id == "custom" })
+        #expect(tool.locations.count == 1)
+        #expect(tool.locations[0].category == .models)
+        #expect(tool.models.contains { $0.name == "model.gguf" })
+        #expect(AIUsageCleanup.canTrash(tool.locations[0], toolRunning: false))
+    }
 }

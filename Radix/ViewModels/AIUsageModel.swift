@@ -20,9 +20,14 @@ final class AIUsageModel: ObservableObject {
     private var liveUpdateTask: Task<Void, Never>?
     /// Previous cumulative CPU time per pid, for percent-of-one-core deltas.
     private var cpuSamples: [Int32: (nanos: UInt64, date: Date)] = [:]
+    private let customPathsStore: UserDefaultsAIUsageCustomPathsStore
 
-    init(liveUpdateInterval: Duration = .seconds(10)) {
+    init(
+        liveUpdateInterval: Duration = .seconds(10),
+        customPathsStore: UserDefaultsAIUsageCustomPathsStore = UserDefaultsAIUsageCustomPathsStore()
+    ) {
         self.liveUpdateInterval = liveUpdateInterval
+        self.customPathsStore = customPathsStore
     }
 
     deinit {
@@ -35,8 +40,9 @@ final class AIUsageModel: ObservableObject {
         scanTask?.cancel()
         isScanning = true
         selectedURLs = []
+        let customPaths = customPathsStore.load()
         scanTask = Task { [weak self] in
-            let result = try? await AIUsageScanner.scan()
+            let result = try? await AIUsageScanner.scan(customPaths: customPaths)
             let extras = await Self.sampleSystemExtras()
             guard let self, !Task.isCancelled else { return }
             if let result {

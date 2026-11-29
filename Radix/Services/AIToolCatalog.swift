@@ -232,6 +232,16 @@ nonisolated enum AIToolCatalog {
         )
     ]
 
+    /// Synthetic tool grouping user-added custom model folders. Its name is a
+    /// localized key ("Custom folders") resolved by the UI.
+    nonisolated static let customDefinition = AIToolDefinition(
+        id: "custom",
+        name: "Custom folders",
+        symbolName: "folder",
+        locations: [],
+        modelLayout: .ggufTree
+    )
+
     nonisolated static func tool(id: String) -> AIToolDefinition? {
         tools.first { $0.id == id }
     }

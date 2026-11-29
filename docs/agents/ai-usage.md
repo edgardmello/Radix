@@ -44,8 +44,9 @@ host machine.
   now share the generic `.ggufTree` breakdown. Still to add: ComfyUI, Open WebUI,
   text-generation-webui, KoboldCpp (portable installs with user-chosen paths —
   best served by custom paths below).
-- **Settings ▸ AI custom paths:** let users add arbitrary model directories and
-  persist them; feed them into the same override resolution.
+- **Settings ▸ AI custom paths:** done — users add arbitrary model folders
+  (persisted in UserDefaults); the scanner measures them under a synthetic
+  "Custom folders" tool with the GGUF breakdown and location-level cleanup.
 - **Config-file overrides:** read tool config (e.g. LM Studio settings) in
   addition to environment variables.
 - **Safe per-model Ollama removal:** shell out to `ollama rm <model>` so shared
