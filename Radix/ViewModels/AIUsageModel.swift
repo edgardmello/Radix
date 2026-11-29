@@ -11,6 +11,9 @@ final class AIUsageModel: ObservableObject {
     @Published private(set) var isRefreshingProcesses = false
     @Published private(set) var systemListeningCount: Int?
     @Published private(set) var gpuUsage: Double?
+    /// Locations checked for removal; cleared on every fresh measurement so
+    /// stale URLs are never sent to the Trash.
+    @Published private(set) var selectedURLs: Set<URL> = []
 
     let liveUpdateInterval: Duration
     private var scanTask: Task<Void, Never>?
@@ -31,6 +34,7 @@ final class AIUsageModel: ObservableObject {
     func refresh() {
         scanTask?.cancel()
         isScanning = true
+        selectedURLs = []
         scanTask = Task { [weak self] in
             let result = try? await AIUsageScanner.scan()
             let extras = await Self.sampleSystemExtras()
@@ -161,5 +165,50 @@ final class AIUsageModel: ObservableObject {
             samples[process.pid] = (process.cpuTimeNanos, now)
         }
         return samples
+    }
+
+    // MARK: - Cleanup selection
+
+    func toolRunning(id: String) -> Bool {
+        snapshot?.tools.first { $0.id == id }?.isRunning ?? false
+    }
+
+    /// Whether a location may be checked for removal right now. Models of a
+    /// running tool are blocked; caches are always selectable.
+    func canSelect(_ location: AIUsageLocation) -> Bool {
+        AIUsageCleanup.canTrash(location, toolRunning: toolRunning(id: location.toolID))
+    }
+
+    func toggleSelection(_ url: URL) {
+        if selectedURLs.contains(url) {
+            selectedURLs.remove(url)
+        } else {
+            selectedURLs.insert(url)
+        }
+    }
+
+    func selectAllCaches() {
+        guard let snapshot else { return }
+        for location in AIUsageCleanup.reclaimableLocations(of: snapshot) where location.category == .caches {
+            selectedURLs.insert(location.url)
+        }
+    }
+
+    func clearSelection() {
+        selectedURLs = []
+    }
+
+    var selectedLocations: [AIUsageLocation] {
+        guard let snapshot else { return [] }
+        return AIUsageCleanup.reclaimableLocations(of: snapshot).filter { selectedURLs.contains($0.url) }
+    }
+
+    var selectedSize: Int64 {
+        selectedLocations.reduce(0) { $0 + $1.allocatedSize }
+    }
+
+    /// Selected URLs that are still safe to trash (re-checks running state).
+    func trashableSelectedURLs() -> [URL] {
+        selectedLocations.filter { canSelect($0) }.map(\.url)
     }
 }

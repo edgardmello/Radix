@@ -2,14 +2,18 @@ import SwiftUI
 
 /// Shows what AI tools cost this Mac: disk usage by tool and model, live
 /// memory/CPU/GPU pressure, local servers, and every running AI process
-/// (tools and MCP servers).
+/// (tools and MCP servers). Reclaimable caches and models can be selected
+/// and moved to the Trash (recoverable); application data is never cleanable.
 struct AIUsageView: View {
     @ObservedObject var model: AIUsageModel
     let revealInFinder: (URL) -> Void
     let scanFolder: (URL) -> Void
+    let trash: ([URL]) async -> [URL]
     let close: () -> Void
 
     @State private var runningFilter: RunningFilter = .all
+    @State private var isConfirmingTrash = false
+    @State private var isMovingToTrash = false
 
     enum RunningFilter: String, CaseIterable, Identifiable {
         case all
@@ -32,9 +36,32 @@ struct AIUsageView: View {
             header
             Divider()
             content
+            if let snapshot = model.snapshot, !AIUsageCleanup.reclaimableLocations(of: snapshot).isEmpty {
+                Divider()
+                footer
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .navigationTitle(WorkspaceTool.aiUsage.title)
+        .confirmationDialog(
+            String(
+                format: String(localized: "Move %lld items to the Trash?", comment: "Confirmation title for trashing selected AI caches/models."),
+                model.selectedLocations.count
+            ),
+            isPresented: $isConfirmingTrash,
+            titleVisibility: .visible
+        ) {
+            Button(String(localized: "Move to Trash", comment: "Confirm button for trashing selected large files."), role: .destructive) {
+                moveToTrash()
+            }
+        } message: {
+            Text(
+                String(
+                    format: String(localized: "%@ will be moved to the Trash. Models must be downloaded again; you can restore them from the Trash.", comment: "Confirmation message for trashing selected AI caches/models."),
+                    RadixFormatters.size(model.selectedSize)
+                )
+            )
+        }
     }
 
     private var header: some View {
@@ -120,6 +147,11 @@ struct AIUsageView: View {
                 )
             )
             metricCard(
+                label: String(localized: "Reclaimable", comment: "AI metric card: space that can be freed by trashing caches and models."),
+                value: RadixFormatters.size(AIUsageCleanup.reclaimableSize(of: snapshot)),
+                detail: String(localized: "Caches + models", comment: "AI reclaimable metric detail: what counts toward reclaimable space.")
+            )
+            metricCard(
                 label: String(localized: "Memory Now", comment: "AI metric card: resident memory of running AI processes."),
                 value: RadixFormatters.size(Int64(clamping: snapshot.totalResidentBytes)),
                 detail: String(
@@ -178,21 +210,88 @@ struct AIUsageView: View {
     private func diskList(snapshot: AIUsageSnapshot) -> some View {
         ScrollView {
             LazyVStack(spacing: 12) {
-                Text("On Disk")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                HStack(spacing: 6) {
+                    Text("On Disk")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Text(
+                        String(
+                            format: String(localized: "Scanned %@", comment: "AI disk list header: relative time of the last storage measurement."),
+                            RadixFormatters.date(snapshot.scannedAt)
+                        )
+                    )
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                    Spacer()
+                }
                 ForEach(snapshot.tools) { usage in
                     AIToolUsageCard(
                         usage: usage,
                         revealInFinder: revealInFinder,
-                        scanFolder: scanFolder
+                        scanFolder: scanFolder,
+                        isSelected: { model.selectedURLs.contains($0) },
+                        canSelect: { model.canSelect($0) },
+                        toggleSelection: { model.toggleSelection($0) }
                     )
                 }
             }
             .padding(16)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    // MARK: - Cleanup footer
+
+    private var footer: some View {
+        HStack(spacing: 10) {
+            Button(String(localized: "Select all caches", comment: "AI cleanup button: select every tool's caches for trashing.")) {
+                model.selectAllCaches()
+            }
+            .font(.callout)
+            if !model.selectedLocations.isEmpty {
+                Text(
+                    String(
+                        format: String(localized: "%lld selected · %@", comment: "Selection summary: count and total size."),
+                        model.selectedLocations.count, RadixFormatters.size(model.selectedSize)
+                    )
+                )
+                .font(.callout.monospacedDigit())
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+                .background(.quaternary, in: Capsule())
+            }
+            Spacer()
+            Button(String(localized: "Clear", comment: "Button to clear the large files selection.")) {
+                model.clearSelection()
+            }
+            .disabled(model.selectedLocations.isEmpty)
+            Button {
+                isConfirmingTrash = true
+            } label: {
+                if isMovingToTrash {
+                    ProgressView()
+                        .controlSize(.small)
+                } else {
+                    Label(String(localized: "Move to Trash", comment: "Confirm button for trashing selected large files."), systemImage: "trash")
+                }
+            }
+            .disabled(model.trashableSelectedURLs().isEmpty || isMovingToTrash)
+            .keyboardShortcut(.delete, modifiers: [])
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+    }
+
+    private func moveToTrash() {
+        let urls = model.trashableSelectedURLs()
+        guard !urls.isEmpty else { return }
+        isMovingToTrash = true
+        Task {
+            _ = await trash(urls)
+            model.clearSelection()
+            model.refresh()
+            isMovingToTrash = false
+        }
     }
 
     // MARK: - Running now
@@ -292,6 +391,9 @@ private struct AIToolUsageCard: View {
     let usage: AIToolUsage
     let revealInFinder: (URL) -> Void
     let scanFolder: (URL) -> Void
+    let isSelected: (URL) -> Bool
+    let canSelect: (AIUsageLocation) -> Bool
+    let toggleSelection: (URL) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -318,6 +420,24 @@ private struct AIToolUsageCard: View {
 
             ForEach(usage.locations) { location in
                 HStack(spacing: 8) {
+                    if AIUsageCleanup.isCleanable(location.category) {
+                        Toggle(
+                            isOn: Binding(
+                                get: { isSelected(location.url) },
+                                set: { _ in toggleSelection(location.url) }
+                            )
+                        ) {
+                            EmptyView()
+                        }
+                        .toggleStyle(.checkbox)
+                        .labelsHidden()
+                        .disabled(!canSelect(location))
+                        .help(
+                            canSelect(location)
+                                ? String(localized: "Select to move to the Trash", comment: "Tooltip for an AI location cleanup checkbox.")
+                                : String(localized: "Models can't be removed while the tool is running. Quit it first.", comment: "Tooltip explaining why a running tool's models cannot be trashed.")
+                        )
+                    }
                     Text(location.category.title)
                         .font(.caption)
                         .padding(.horizontal, 6)

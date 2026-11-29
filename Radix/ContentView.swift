@@ -757,6 +757,9 @@ private extension ContentView {
                 scanFolder: { url in
                     appModel.startScan(ScanTarget(url: url))
                 },
+                trash: { urls in
+                    await appModel.trashFiles(urls)
+                },
                 close: { appModel.selectTool(nil) }
             )
         case .systemMonitor:
