@@ -33,16 +33,24 @@ nonisolated enum CleanCategoryID: String, CaseIterable, Sendable {
     case iosBackups
     case xcodeArchives
     case dockerData
+    case buildArtifacts
+    case dependencies
+    case trackedBuildOutput
 
     nonisolated var risk: CleanRisk {
         switch self {
-        case .userCaches, .browserCaches, .systemLogs, .xcodeDerivedData, .packageCaches:
+        case .userCaches, .browserCaches, .systemLogs, .xcodeDerivedData, .packageCaches, .buildArtifacts:
             .safe
-        case .oldDownloads, .duplicateDownloads:
+        case .oldDownloads, .duplicateDownloads, .dependencies, .trackedBuildOutput:
             .review
         case .iosBackups, .xcodeArchives, .dockerData:
             .care
         }
+    }
+
+    /// Categories whose items are grouped by project root in the UI.
+    nonisolated var isBuildCategory: Bool {
+        self == .buildArtifacts || self == .dependencies || self == .trackedBuildOutput
     }
 }
 
@@ -52,13 +60,22 @@ nonisolated struct CleanItem: Equatable, Identifiable, Sendable {
     let allocatedSize: Int64
     let modifiedAt: Date?
     let category: CleanCategoryID
+    /// Project root that owns this build artifact/dependency (nil for other categories).
+    let projectRoot: URL?
+    /// Short technical label for the artifact kind (e.g. "Rust/Maven target").
+    let detail: String?
 
-    nonisolated init(url: URL, name: String, allocatedSize: Int64, modifiedAt: Date?, category: CleanCategoryID) {
+    nonisolated init(
+        url: URL, name: String, allocatedSize: Int64, modifiedAt: Date?,
+        category: CleanCategoryID, projectRoot: URL? = nil, detail: String? = nil
+    ) {
         self.url = url
         self.name = name
         self.allocatedSize = allocatedSize
         self.modifiedAt = modifiedAt
         self.category = category
+        self.projectRoot = projectRoot
+        self.detail = detail
     }
 
     nonisolated var id: URL { url }
@@ -70,6 +87,13 @@ nonisolated struct CleanCategoryResult: Sendable {
 
     nonisolated var totalSize: Int64 { items.reduce(0) { $0 + $1.allocatedSize } }
     nonisolated var risk: CleanRisk { id.risk }
+}
+
+/// Full clean scan output: the risk-grouped categories plus any build tools
+/// detected running (used to warn before cleaning regenerable build output).
+nonisolated struct CleanScanResult: Sendable {
+    let categories: [CleanCategoryResult]
+    let runningBuildTools: [String]
 }
 
 /// Scans well-known regenerable and personal data locations and groups them
@@ -105,8 +129,10 @@ nonisolated enum CleanScanner {
     nonisolated static func scan(
         home: URL = FileManager.default.homeDirectoryForCurrentUser,
         now: Date = Date(),
+        devRoots: [URL] = [],
+        processes: [SystemProcessInfo]? = nil,
         progress: (@Sendable (Int) -> Void)? = nil
-    ) async throws -> [CleanCategoryResult] {
+    ) async throws -> CleanScanResult {
         var examined = 0
         let tick: () throws -> Void = {
             examined += 1
@@ -188,8 +214,27 @@ nonisolated enum CleanScanner {
 
         results.append(try directoryCategory(.dockerData, roots: [home.appendingPathComponent("Library/Containers/com.docker.docker/Data/vms")], tick: tick))
 
+        // Build artifacts and dependencies inside user-defined developer roots.
+        var runningTools: [String] = []
+        if !devRoots.isEmpty {
+            let base = examined
+            let builds = try await BuildArtifactScanner.scan(roots: devRoots, processes: processes) { count in
+                progress?(base + count)
+            }
+            runningTools = builds.runningTools
+            if !builds.output.isEmpty {
+                results.append(CleanCategoryResult(id: .buildArtifacts, items: builds.output))
+            }
+            if !builds.dependencies.isEmpty {
+                results.append(CleanCategoryResult(id: .dependencies, items: builds.dependencies))
+            }
+            if !builds.trackedOutput.isEmpty {
+                results.append(CleanCategoryResult(id: .trackedBuildOutput, items: builds.trackedOutput))
+            }
+        }
+
         progress?(examined)
-        return results
+        return CleanScanResult(categories: results, runningBuildTools: runningTools)
     }
 
     // MARK: - Helpers

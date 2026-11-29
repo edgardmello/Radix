@@ -123,12 +123,33 @@ struct CleanView: View {
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    buildToolWarning
                     ForEach(CleanRisk.allCases, id: \.self) { risk in
                         riskSection(risk)
                     }
                 }
                 .padding(16)
             }
+        }
+    }
+
+    @ViewBuilder
+    private var buildToolWarning: some View {
+        if !model.runningBuildTools.isEmpty {
+            HStack(spacing: 8) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+                Text(
+                    String(
+                        format: String(localized: "A build tool is running (%@). Cleaning build output now may interrupt it.", comment: "Warning shown when a build tool process is detected during a clean scan."),
+                        model.runningBuildTools.joined(separator: ", ")
+                    )
+                )
+                .font(.callout)
+                Spacer()
+            }
+            .padding(10)
+            .background(.orange.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
         }
     }
 
@@ -215,15 +236,85 @@ struct CleanView: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 Divider()
-                ForEach(category.items) { item in
-                    itemRow(item)
-                    if item.id != category.items.last?.id {
-                        Divider().padding(.leading, 40)
+                if category.id.isBuildCategory {
+                    ForEach(projectGroups(category.items), id: \.root.path) { group in
+                        projectHeader(group)
+                        ForEach(group.items) { item in
+                            itemRow(item)
+                            if item.id != group.items.last?.id {
+                                Divider().padding(.leading, 40)
+                            }
+                        }
+                    }
+                } else {
+                    ForEach(category.items) { item in
+                        itemRow(item)
+                        if item.id != category.items.last?.id {
+                            Divider().padding(.leading, 40)
+                        }
                     }
                 }
             }
         }
         .background(.quaternary.opacity(0.4), in: RoundedRectangle(cornerRadius: 8))
+    }
+
+    private struct ProjectGroup {
+        let root: URL
+        let items: [CleanItem]
+        var totalSize: Int64 { items.reduce(0) { $0 + $1.allocatedSize } }
+    }
+
+    /// Groups build items by their project root, preserving the scanner's order
+    /// (project path, then size). Items without a project root fall back to their
+    /// parent directory so the grouping never drops a candidate.
+    private func projectGroups(_ items: [CleanItem]) -> [ProjectGroup] {
+        var order: [URL] = []
+        var byRoot: [String: [CleanItem]] = [:]
+        for item in items {
+            let root = item.projectRoot ?? item.url.deletingLastPathComponent()
+            let key = root.path
+            if byRoot[key] == nil { order.append(root) }
+            byRoot[key, default: []].append(item)
+        }
+        return order.map { root in ProjectGroup(root: root, items: byRoot[root.path] ?? []) }
+    }
+
+    private func projectHeader(_ group: ProjectGroup) -> some View {
+        let urls = group.items.map(\.url)
+        let allSelected = urls.allSatisfy { model.selectedIDs.contains($0) }
+        return HStack(spacing: 8) {
+            Toggle(
+                isOn: Binding(
+                    get: { allSelected },
+                    set: { model.setSelection($0, for: urls) }
+                )
+            ) {
+                EmptyView()
+            }
+            .toggleStyle(.checkbox)
+            .labelsHidden()
+            Image(systemName: "folder")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(group.root.lastPathComponent)
+                    .font(.caption.weight(.semibold))
+                    .lineLimit(1)
+                Text((group.root.path as NSString).abbreviatingWithTildeInPath)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+            Spacer()
+            Text(RadixFormatters.size(group.totalSize))
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 5)
+        .background(.quaternary.opacity(0.3))
     }
 
     private func itemRow(_ item: CleanItem) -> some View {
@@ -239,9 +330,19 @@ struct CleanView: View {
             .toggleStyle(.checkbox)
             .labelsHidden()
             VStack(alignment: .leading, spacing: 1) {
-                Text(item.name)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
+                HStack(spacing: 6) {
+                    Text(item.name)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    if let detail = item.detail {
+                        Text(detail)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 1)
+                            .background(.quaternary, in: Capsule())
+                    }
+                }
                 Text((item.url.deletingLastPathComponent().path as NSString).abbreviatingWithTildeInPath)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -378,6 +479,12 @@ extension CleanCategoryID {
             String(localized: "Xcode Archives", comment: "Clean category for Xcode app archives.")
         case .dockerData:
             String(localized: "Docker Data", comment: "Clean category for Docker virtual machine data.")
+        case .buildArtifacts:
+            String(localized: "Build Artifacts", comment: "Clean category for regenerable build output in developer projects.")
+        case .dependencies:
+            String(localized: "Dependencies", comment: "Clean category for installed dependencies such as node_modules and virtual environments.")
+        case .trackedBuildOutput:
+            String(localized: "Committed Build Output", comment: "Clean category for build output that is committed to git.")
         }
     }
 
@@ -393,6 +500,9 @@ extension CleanCategoryID {
         case .iosBackups: "iphone"
         case .xcodeArchives: "archivebox"
         case .dockerData: "cube"
+        case .buildArtifacts: "hammer.circle"
+        case .dependencies: "shippingbox.circle"
+        case .trackedBuildOutput: "arrow.triangle.branch"
         }
     }
 }

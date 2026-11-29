@@ -29,8 +29,8 @@ struct CleanScannerTests {
 
     @Test
     func mapsEveryCategoryToItsRiskGroup() {
-        let safe: [CleanCategoryID] = [.userCaches, .browserCaches, .systemLogs, .xcodeDerivedData, .packageCaches]
-        let review: [CleanCategoryID] = [.oldDownloads, .duplicateDownloads]
+        let safe: [CleanCategoryID] = [.userCaches, .browserCaches, .systemLogs, .xcodeDerivedData, .packageCaches, .buildArtifacts]
+        let review: [CleanCategoryID] = [.oldDownloads, .duplicateDownloads, .dependencies, .trackedBuildOutput]
         let care: [CleanCategoryID] = [.iosBackups, .xcodeArchives, .dockerData]
         for id in safe { #expect(id.risk == .safe) }
         for id in review { #expect(id.risk == .review) }
@@ -49,8 +49,8 @@ struct CleanScannerTests {
         try write(2_048, to: home.appendingPathComponent("Library/Logs/app.log"))
         try write(16_384, to: home.appendingPathComponent("Library/Developer/Xcode/DerivedData/Proj-abc/Build/obj.o"))
 
-        let results = try await CleanScanner.scan(home: home)
-        #expect(results.count == CleanCategoryID.allCases.count)
+        let results = try await CleanScanner.scan(home: home).categories
+        #expect(results.count == CleanCategoryID.allCases.filter { !$0.isBuildCategory }.count)
 
         let userCaches = result(results, .userCaches)
         #expect(userCaches.items.map(\.name) == ["com.example.app"])
@@ -73,7 +73,7 @@ struct CleanScannerTests {
         try write(1_024, to: home.appendingPathComponent("Downloads/ancient.dmg"), modifiedAt: now.addingTimeInterval(-120 * 24 * 60 * 60))
         try write(1_024, to: home.appendingPathComponent("Downloads/fresh.dmg"), modifiedAt: now.addingTimeInterval(-2 * 24 * 60 * 60))
 
-        let results = try await CleanScanner.scan(home: home, now: now)
+        let results = try await CleanScanner.scan(home: home, now: now).categories
         #expect(result(results, .oldDownloads).items.map(\.name) == ["ancient.dmg"])
     }
 
@@ -87,7 +87,7 @@ struct CleanScannerTests {
         try write(2_048, to: downloads.appendingPathComponent("copy-new.pdf"), modifiedAt: now.addingTimeInterval(-1 * 24 * 60 * 60), repeating: 0x41)
         try write(2_048, to: downloads.appendingPathComponent("same-size.pdf"), modifiedAt: now.addingTimeInterval(-2 * 24 * 60 * 60), repeating: 0x42)
 
-        let results = try await CleanScanner.scan(home: home, now: now)
+        let results = try await CleanScanner.scan(home: home, now: now).categories
         let duplicates = result(results, .duplicateDownloads)
         #expect(duplicates.items.map(\.name) == ["copy-old.pdf"])
     }
@@ -100,7 +100,7 @@ struct CleanScannerTests {
         try write(4_096, to: home.appendingPathComponent("Library/Caches/Homebrew/downloads/pkg.tar.gz"))
         try write(4_096, to: home.appendingPathComponent("Library/Caches/com.example.app/data.bin"))
 
-        let results = try await CleanScanner.scan(home: home)
+        let results = try await CleanScanner.scan(home: home).categories
         let package = result(results, .packageCaches)
         #expect(package.items.contains { $0.url.path.hasSuffix(".npm/_cacache") })
         #expect(package.items.contains { $0.url.lastPathComponent == "Homebrew" })
@@ -112,8 +112,8 @@ struct CleanScannerTests {
     func emptyHomeReturnsEveryCategoryEmpty() async throws {
         let home = try makeHome()
         defer { try? FileManager.default.removeItem(at: home) }
-        let results = try await CleanScanner.scan(home: home)
-        #expect(results.count == CleanCategoryID.allCases.count)
+        let results = try await CleanScanner.scan(home: home).categories
+        #expect(results.count == CleanCategoryID.allCases.filter { !$0.isBuildCategory }.count)
         #expect(results.allSatisfy { $0.items.isEmpty && $0.totalSize == 0 })
     }
 
@@ -125,7 +125,7 @@ struct CleanScannerTests {
         try write(8_192, to: home.appendingPathComponent("Library/Developer/Xcode/Archives/2026-01-01/App.xcarchive/Info.plist"))
         try write(8_192, to: home.appendingPathComponent("Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw"))
 
-        let results = try await CleanScanner.scan(home: home)
+        let results = try await CleanScanner.scan(home: home).categories
         #expect(result(results, .iosBackups).items.map(\.name) == ["00008110-abc"])
         #expect(result(results, .xcodeArchives).items.map(\.name) == ["App.xcarchive"])
         #expect(result(results, .dockerData).items.map(\.name) == ["0"])

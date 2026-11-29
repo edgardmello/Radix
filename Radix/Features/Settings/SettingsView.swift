@@ -25,6 +25,10 @@ struct SettingsView: View {
                 .tabItem { Label("AI", systemImage: "sparkles") }
                 .tag(SettingsTab.ai)
 
+            CleanSettingsPane()
+                .tabItem { Label("Clean", systemImage: "trash") }
+                .tag(SettingsTab.clean)
+
             GeneralSettingsPane(softwareUpdates: softwareUpdates)
                 .tabItem { Label("General", systemImage: "gearshape") }
                 .tag(SettingsTab.general)
@@ -38,6 +42,7 @@ private enum SettingsTab: String {
     case diskMaps
     case stats
     case ai
+    case clean
     case general
 }
 
@@ -359,6 +364,79 @@ private enum SettingsResetAction {
         case .recents:
             "Removes recent locations from the sidebar. Your files and saved scan snapshots are kept."
         }
+    }
+}
+
+private struct CleanSettingsPane: View {
+    private let store = CleanDevRootsStore()
+    @State private var roots: [URL] = CleanDevRootsStore().load()
+    @State private var choosingFolder = false
+
+    var body: some View {
+        Form {
+            Section {
+                if roots.isEmpty {
+                    Text("No developer folders yet. Add the folders that contain your projects.")
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(roots, id: \.path) { root in
+                        LabeledContent {
+                            Button("Remove", role: .destructive) { remove(root) }
+                                .controlSize(.small)
+                        } label: {
+                            Text(verbatim: root.path)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                                .help(root.path)
+                        }
+                    }
+                }
+                Button("Add Folder…") { choosingFolder = true }
+            } header: {
+                Text("Developer Folders")
+            } footer: {
+                Text("Sektora scans these folders for regenerable build output (target, .build, dist) and installed dependencies (node_modules, venvs). Everything is moved to the Trash, never deleted directly.")
+            }
+
+            Section("Suggestions") {
+                ForEach(CleanDevRoots.suggestedRoots(), id: \.path) { suggestion in
+                    let alreadyAdded = roots.contains { $0.path == suggestion.path }
+                    Button {
+                        add(suggestion)
+                    } label: {
+                        HStack {
+                            Text(verbatim: (suggestion.path as NSString).abbreviatingWithTildeInPath)
+                            Spacer()
+                            Image(systemName: alreadyAdded ? "checkmark" : "plus")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .disabled(alreadyAdded)
+                }
+            }
+        }
+        .formStyle(.grouped)
+        .fileImporter(isPresented: $choosingFolder, allowedContentTypes: [.folder]) { result in
+            guard case .success(let folder) = result else { return }
+            add(folder)
+        }
+        .fileDialogMessage("Developer Folder")
+        .fileDialogConfirmationLabel("Add")
+    }
+
+    private func add(_ url: URL) {
+        var current = store.load()
+        current.append(url)
+        current = CleanDevRoots.normalized(current.map(\.path))
+        store.save(current)
+        roots = current
+    }
+
+    private func remove(_ url: URL) {
+        var current = store.load()
+        current.removeAll { $0.path == url.path }
+        store.save(current)
+        roots = current
     }
 }
 

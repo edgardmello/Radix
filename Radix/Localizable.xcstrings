@@ -44397,6 +44397,476 @@
           }
         }
       }
+    },
+    "A build tool is running (%@). Cleaning build output now may interrupt it.": {
+      "comment": "Warning shown when a build tool process is detected during a clean scan.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Build-Tool wird ausgeführt (%@). Das Bereinigen von Build-Ausgaben kann es jetzt unterbrechen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se está ejecutando una herramienta de compilación (%@). Limpiar la salida de compilación ahora puede interrumpirla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un outil de compilation est en cours d’exécution (%@). Nettoyer la sortie de compilation maintenant peut l’interrompre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È in esecuzione uno strumento di build (%@). Pulire l’output di build ora potrebbe interromperlo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ビルドツール（%@）が実行中です。今ビルド出力をクリーンアップすると中断される可能性があります。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выполняется инструмент сборки (%@). Очистка результатов сборки сейчас может прервать его."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "构建工具（%@）正在运行。现在清理构建输出可能会中断它。"
+          }
+        }
+      }
+    },
+    "Add": {
+      "comment": "Clean settings: file dialog confirmation button to add a developer folder.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加"
+          }
+        }
+      }
+    },
+    "Build Artifacts": {
+      "comment": "Clean category for regenerable build output in developer projects.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build-Artefakte"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artefactos de compilación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artefacts de compilation"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artefatti di build"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ビルド成果物"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Артефакты сборки"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "构建产物"
+          }
+        }
+      }
+    },
+    "Committed Build Output": {
+      "comment": "Clean category for build output that is committed to git.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eingecheckte Build-Ausgaben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salida de compilación confirmada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortie de compilation validée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Output di build committato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コミット済みのビルド出力"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закоммиченные результаты сборки"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已提交的构建输出"
+          }
+        }
+      }
+    },
+    "Dependencies": {
+      "comment": "Clean category for installed dependencies such as node_modules and virtual environments.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abhängigkeiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dependencias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépendances"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dipendenze"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依存関係"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зависимости"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依赖项"
+          }
+        }
+      }
+    },
+    "Developer Folder": {
+      "comment": "Clean settings: file dialog message for choosing a developer folder.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwicklerordner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta de desarrollo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier de développement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartella di sviluppo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発フォルダ"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папка разработчика"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开发者文件夹"
+          }
+        }
+      }
+    },
+    "Developer Folders": {
+      "comment": "Clean settings: section header for the developer root folders list.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwicklerordner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpetas de desarrollo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers de développement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartelle di sviluppo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発フォルダ"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папки разработчика"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开发者文件夹"
+          }
+        }
+      }
+    },
+    "No developer folders yet. Add the folders that contain your projects.": {
+      "comment": "Clean settings: empty state for the developer folders list.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Entwicklerordner. Fügen Sie die Ordner hinzu, die Ihre Projekte enthalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay carpetas de desarrollo. Añada las carpetas que contienen sus proyectos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun dossier de développement pour le moment. Ajoutez les dossiers qui contiennent vos projets."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessuna cartella di sviluppo. Aggiungi le cartelle che contengono i tuoi progetti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発フォルダがまだありません。プロジェクトを含むフォルダを追加してください。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папок разработчика пока нет. Добавьте папки, содержащие ваши проекты."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还没有开发者文件夹。请添加包含您项目的文件夹。"
+          }
+        }
+      }
+    },
+    "Sektora scans these folders for regenerable build output (target, .build, dist) and installed dependencies (node_modules, venvs). Everything is moved to the Trash, never deleted directly.": {
+      "comment": "Clean settings: footer explaining what the developer folders are scanned for.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sektora durchsucht diese Ordner nach regenerierbaren Build-Ausgaben (target, .build, dist) und installierten Abhängigkeiten (node_modules, venvs). Alles wird in den Papierkorb verschoben, nie direkt gelöscht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sektora analiza estas carpetas en busca de salida de compilación regenerable (target, .build, dist) y dependencias instaladas (node_modules, venvs). Todo se mueve a la Papelera, nunca se elimina directamente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sektora analyse ces dossiers à la recherche de sorties de compilation régénérables (target, .build, dist) et de dépendances installées (node_modules, venvs). Tout est déplacé vers la corbeille, jamais supprimé directement."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sektora analizza queste cartelle alla ricerca di output di build rigenerabile (target, .build, dist) e dipendenze installate (node_modules, venvs). Tutto viene spostato nel Cestino, mai eliminato direttamente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sektora はこれらのフォルダをスキャンし、再生成可能なビルド出力（target、.build、dist）とインストール済みの依存関係（node_modules、venv）を検出します。すべてゴミ箱に移動され、直接削除されることはありません。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sektora сканирует эти папки в поисках воспроизводимых результатов сборки (target, .build, dist) и установленных зависимостей (node_modules, venvs). Всё перемещается в Корзину и никогда не удаляется напрямую."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sektora 会扫描这些文件夹，查找可重新生成的构建输出（target、.build、dist）和已安装的依赖项（node_modules、venv）。所有内容都会移到废纸篓，绝不会直接删除。"
+          }
+        }
+      }
+    },
+    "Suggestions": {
+      "comment": "Clean settings: section header for suggested developer folders.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschläge"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sugerencias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggerimenti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "候補"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предложения"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建议"
+          }
+        }
+      }
     }
   }
 }

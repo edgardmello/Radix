@@ -11,8 +11,14 @@ final class CleanModel: ObservableObject {
     @Published private(set) var examinedItemCount = 0
     @Published var selectedIDs: Set<URL> = []
     @Published var expandedCategory: CleanCategoryID?
+    @Published private(set) var runningBuildTools: [String] = []
 
+    let devRootsStore: CleanDevRootsStore
     private var scanTask: Task<Void, Never>?
+
+    init(devRootsStore: CleanDevRootsStore = CleanDevRootsStore()) {
+        self.devRootsStore = devRootsStore
+    }
 
     deinit {
         scanTask?.cancel()
@@ -43,18 +49,20 @@ final class CleanModel: ObservableObject {
     func refresh() {
         scanTask?.cancel()
         isScanning = true
+        let devRoots = devRootsStore.load()
         scanTask = Task { [weak self] in
             let model = self
-            let result = try? await CleanScanner.scan { count in
+            let result = try? await CleanScanner.scan(devRoots: devRoots) { count in
                 Task { @MainActor in
                     model?.examinedItemCount = count
                 }
             }
             guard let self, !Task.isCancelled else { return }
             if let result {
-                self.categories = result
+                self.categories = result.categories
+                self.runningBuildTools = result.runningBuildTools
                 self.scannedAt = Date()
-                let live = Set(result.flatMap(\.items).map(\.url))
+                let live = Set(result.categories.flatMap(\.items).map(\.url))
                 self.selectedIDs.formIntersection(live)
             }
             self.isScanning = false
@@ -77,6 +85,15 @@ final class CleanModel: ObservableObject {
     func clearSelection(in category: CleanCategoryID) {
         guard let result = categories.first(where: { $0.id == category }) else { return }
         selectedIDs.subtract(result.items.map(\.url))
+    }
+
+    /// Selects or deselects an explicit set of items (used by project grouping).
+    func setSelection(_ selected: Bool, for urls: [URL]) {
+        if selected {
+            selectedIDs.formUnion(urls)
+        } else {
+            selectedIDs.subtract(urls)
+        }
     }
 
     func clearSelection() {
