@@ -186,7 +186,7 @@ struct AIUsageScannerTests {
         try FileManager.default.createDirectory(at: models, withIntermediateDirectories: true)
         try Data(repeating: 0x43, count: 16384).write(to: models.appending(path: "blob.bin"))
 
-        let snapshot = try await AIUsageScanner.scan(home: home, processes: [])
+        let snapshot = try await AIUsageScanner.scan(home: home, processes: [], environment: [:])
         let ollama = try #require(snapshot.tools.first { $0.id == "ollama" })
         #expect(ollama.totalAllocatedSize >= 16384)
         #expect(!ollama.isRunning)
@@ -201,7 +201,7 @@ struct AIUsageScannerTests {
         let process = SystemProcessInfo(
             pid: 4242, name: "ollama", executablePath: "/usr/local/bin/ollama"
         )
-        let snapshot = try await AIUsageScanner.scan(home: home, processes: [process])
+        let snapshot = try await AIUsageScanner.scan(home: home, processes: [process], environment: [:])
         let ollama = try #require(snapshot.tools.first { $0.id == "ollama" })
         #expect(ollama.isRunning)
         #expect(ollama.locations.isEmpty)
@@ -212,7 +212,7 @@ struct AIUsageScannerTests {
     func testScanEmptyHomeProducesNoTools() async throws {
         let home = try makeAITemporaryDirectory()
         defer { try? FileManager.default.removeItem(at: home) }
-        let snapshot = try await AIUsageScanner.scan(home: home, processes: [])
+        let snapshot = try await AIUsageScanner.scan(home: home, processes: [], environment: [:])
         #expect(snapshot.tools.isEmpty)
         #expect(snapshot.totalAllocatedSize == 0)
     }

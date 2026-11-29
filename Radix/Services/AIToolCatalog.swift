@@ -21,6 +21,15 @@ nonisolated struct AIToolLocationDefinition: Equatable, Sendable {
     }
 }
 
+/// How a tool lays out downloaded models on disk, so the scanner can offer a
+/// per-model breakdown. Tools without a known layout report locations only.
+nonisolated enum AIModelLayout: String, Equatable, Sendable {
+    /// Ollama: manifests/<registry>/<namespace>/<model>/<tag> referencing blobs.
+    case ollamaManifests
+    /// LM Studio: a tree of .gguf weight files under the models directory.
+    case lmstudioGGUF
+}
+
 nonisolated struct AIToolDefinition: Equatable, Identifiable, Sendable {
     let id: String
     let name: String
@@ -30,6 +39,8 @@ nonisolated struct AIToolDefinition: Equatable, Identifiable, Sendable {
     /// Executable-path fragments that identify the tool (compared case-insensitively).
     let pathFragments: [String]
     let locations: [AIToolLocationDefinition]
+    /// Optional per-model breakdown layout for this tool's models directory.
+    let modelLayout: AIModelLayout?
 
     nonisolated init(
         id: String,
@@ -37,7 +48,8 @@ nonisolated struct AIToolDefinition: Equatable, Identifiable, Sendable {
         symbolName: String,
         processNames: [String] = [],
         pathFragments: [String] = [],
-        locations: [AIToolLocationDefinition]
+        locations: [AIToolLocationDefinition],
+        modelLayout: AIModelLayout? = nil
     ) {
         self.id = id
         self.name = name
@@ -45,6 +57,7 @@ nonisolated struct AIToolDefinition: Equatable, Identifiable, Sendable {
         self.processNames = processNames
         self.pathFragments = pathFragments
         self.locations = locations
+        self.modelLayout = modelLayout
     }
 }
 
@@ -60,7 +73,8 @@ nonisolated enum AIToolCatalog {
             locations: [
                 .init(path: ".ollama/models", category: .models),
                 .init(path: ".ollama/logs", category: .caches)
-            ]
+            ],
+            modelLayout: .ollamaManifests
         ),
         AIToolDefinition(
             id: "lmstudio",
@@ -72,7 +86,8 @@ nonisolated enum AIToolCatalog {
                 .init(path: ".lmstudio/models", category: .models),
                 .init(path: ".cache/lm-studio", category: .caches),
                 .init(path: "Library/Application Support/LM Studio", category: .appData)
-            ]
+            ],
+            modelLayout: .lmstudioGGUF
         ),
         AIToolDefinition(
             id: "cursor",

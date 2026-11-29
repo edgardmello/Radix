@@ -153,9 +153,11 @@ nonisolated enum AIUsageScanner {
     /// from a detached task; checks cancellation between directories.
     nonisolated static func scan(
         home: URL = FileManager.default.homeDirectoryForCurrentUser,
-        processes: [SystemProcessInfo]? = nil
+        processes: [SystemProcessInfo]? = nil,
+        environment: [String: String]? = nil
     ) async throws -> AIUsageSnapshot {
         let runningProcesses = processes ?? SystemProcessList.allProcesses()
+        let env = environment ?? AIUsageOverrides.liveEnvironment()
         let classifyResult = matchAndClassify(runningProcesses)
         let matches = classifyResult.tools
 
@@ -163,10 +165,20 @@ nonisolated enum AIUsageScanner {
         for definition in AIToolCatalog.tools {
             try Task.checkCancellation()
             let toolProcesses = matches[definition.id] ?? []
+            let modelsOverride = AIUsageOverrides.modelsDirectory(
+                toolID: definition.id, home: home, environment: env
+            )
             var locations: [AIUsageLocation] = []
+            var modelsDirectory: URL?
             for location in definition.locations {
                 try Task.checkCancellation()
-                let url = AIToolCatalog.resolveURL(for: location, home: home)
+                var url = AIToolCatalog.resolveURL(for: location, home: home)
+                if location.category == .models {
+                    // Honor OLLAMA_MODELS / HF_HOME when set, so both the measured
+                    // location and the per-model breakdown point at real storage.
+                    if let modelsOverride { url = modelsOverride }
+                    modelsDirectory = url
+                }
                 guard FileManager.default.fileExists(atPath: url.path) else { continue }
                 let measurement = try DirectorySizeMeasurer.measure(url)
                 locations.append(
@@ -182,10 +194,8 @@ nonisolated enum AIUsageScanner {
             guard !locations.isEmpty || !toolProcesses.isEmpty else { continue }
             locations.sort { $0.allocatedSize > $1.allocatedSize }
             var models: [AIModelEntry] = []
-            if definition.id == "ollama" {
-                models = OllamaModelScanner.models(
-                    modelsDirectory: home.appendingPathComponent(".ollama/models", isDirectory: true)
-                )
+            if let layout = definition.modelLayout, let modelsDirectory {
+                models = AIModelScanner.models(layout: layout, modelsDirectory: modelsDirectory)
             }
             tools.append(
                 AIToolUsage(definition: definition, locations: locations, processes: toolProcesses, models: models)
