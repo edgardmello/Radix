@@ -31,6 +31,7 @@ nonisolated enum CleanCategoryID: String, CaseIterable, Sendable {
     case oldDownloads
     case duplicateDownloads
     case largeOldFiles
+    case duplicateFiles
     case iosBackups
     case xcodeArchives
     case dockerData
@@ -42,7 +43,7 @@ nonisolated enum CleanCategoryID: String, CaseIterable, Sendable {
         switch self {
         case .userCaches, .browserCaches, .systemLogs, .xcodeDerivedData, .packageCaches, .buildArtifacts:
             .safe
-        case .oldDownloads, .duplicateDownloads, .largeOldFiles, .dependencies, .trackedBuildOutput:
+        case .oldDownloads, .duplicateDownloads, .largeOldFiles, .duplicateFiles, .dependencies, .trackedBuildOutput:
             .review
         case .iosBackups, .xcodeArchives, .dockerData:
             .care
@@ -109,6 +110,10 @@ nonisolated enum CleanScanner {
     nonisolated static let largeFileAge: TimeInterval = 180 * 24 * 60 * 60
     /// …and larger than this (allocated bytes) to be offered for review.
     nonisolated static let largeFileSize: Int64 = 100 * 1024 * 1024
+
+    /// Extended duplicates only consider files at least this large, so tiny
+    /// files are never hashed across developer roots.
+    nonisolated static let duplicateFileMinSize: Int64 = 1 * 1024 * 1024
 
     /// Cache folders under ~/Library/Caches that belong to dedicated
     /// categories (browsers, package managers) and must not be double-counted
@@ -196,7 +201,7 @@ nonisolated enum CleanScanner {
             .filter { ($0.modifiedAt ?? now) < cutoff }
             .map { CleanItem(url: $0.url, name: $0.url.lastPathComponent, allocatedSize: $0.size, modifiedAt: $0.modifiedAt, category: .oldDownloads) }
         results.append(CleanCategoryResult(id: .oldDownloads, items: sorted(oldItems)))
-        let duplicateDownloadItems = try duplicateItems(in: downloadFiles, tick: tick)
+        let duplicateDownloadItems = try duplicateItems(in: downloadFiles, category: .duplicateDownloads, tick: tick)
         results.append(CleanCategoryResult(id: .duplicateDownloads, items: duplicateDownloadItems))
 
         results.append(try directoryCategory(.iosBackups, roots: [home.appendingPathComponent("Library/Application Support/MobileSync/Backup")], tick: tick))
@@ -246,9 +251,16 @@ nonisolated enum CleanScanner {
         // are excluded so nothing is counted or trashed twice.
         var alreadyOffered = Set(oldItems.map { $0.url.standardizedFileURL })
         alreadyOffered.formUnion(duplicateDownloadItems.map { $0.url.standardizedFileURL })
-        let largeOldRoots = CleanDevRoots.normalized(devRoots.map(\.path)) + [downloads]
-        let largeOld = try largeOldItems(in: largeOldRoots, now: now, excluding: alreadyOffered, tick: tick)
+        let personalRoots = CleanDevRoots.normalized(devRoots.map(\.path)) + [downloads]
+        let largeOld = try largeOldItems(in: personalRoots, now: now, excluding: alreadyOffered, tick: tick)
         results.append(CleanCategoryResult(id: .largeOldFiles, items: largeOld))
+
+        // Extended duplicates across the same roots (>=1 MB), keeping the newest
+        // copy and excluding files already offered above so nothing counts twice.
+        var duplicateExclusions = alreadyOffered
+        duplicateExclusions.formUnion(largeOld.map { $0.url.standardizedFileURL })
+        let duplicateFiles = try extendedDuplicateItems(in: personalRoots, excluding: duplicateExclusions, tick: tick)
+        results.append(CleanCategoryResult(id: .duplicateFiles, items: duplicateFiles))
 
         progress?(examined)
         return CleanScanResult(categories: results, runningBuildTools: runningTools)
@@ -361,21 +373,17 @@ nonisolated enum CleanScanner {
         return records
     }
 
-    /// Large old personal files across the given roots. Prunes regenerable
-    /// build/dependency directories (so they are never double-counted with the
-    /// build categories) and skips files already offered elsewhere. Thresholds
-    /// are injectable for tests; production uses `largeFileSize`/`largeFileAge`.
-    nonisolated static func largeOldItems(
+    /// Regular files larger than `minSize` under `roots`, walking each tree once
+    /// while pruning regenerable build/dependency directories (they belong to
+    /// their own categories), never following symlinks, skipping hidden files,
+    /// and deduplicating overlapping roots by path.
+    private nonisolated static func prunedRegularFiles(
         in roots: [URL],
-        now: Date,
-        minSize: Int64 = largeFileSize,
-        maxAge: TimeInterval = largeFileAge,
-        excluding: Set<URL> = [],
+        minSize: Int64,
         tick: () throws -> Void
-    ) throws -> [CleanItem] {
-        let cutoff = now.addingTimeInterval(-maxAge)
+    ) throws -> [FileRecord] {
         let keys: Set<URLResourceKey> = [.isRegularFileKey, .isDirectoryKey, .isSymbolicLinkKey, .totalFileAllocatedSizeKey, .fileAllocatedSizeKey, .contentModificationDateKey]
-        var items: [CleanItem] = []
+        var records: [FileRecord] = []
         var seen: Set<String> = []
         for root in roots {
             try Task.checkCancellation()
@@ -400,22 +408,53 @@ nonisolated enum CleanScanner {
                 guard values.isRegularFile == true else { continue }
                 let size = Int64(values.totalFileAllocatedSize ?? values.fileAllocatedSize ?? 0)
                 guard size > minSize else { continue }
-                guard let modified = values.contentModificationDate, modified < cutoff else { continue }
-                let standardized = url.standardizedFileURL
-                guard !excluding.contains(standardized) else { continue }
-                let key = standardized.path.lowercased()
+                let key = url.standardizedFileURL.path.lowercased()
                 guard !seen.contains(key) else { continue }
                 seen.insert(key)
-                items.append(CleanItem(url: url, name: url.lastPathComponent, allocatedSize: size, modifiedAt: modified, category: .largeOldFiles))
+                records.append(FileRecord(url: url, size: size, modifiedAt: values.contentModificationDate))
             }
         }
+        return records
+    }
+
+    /// Large old personal files across the given roots, excluding files already
+    /// offered elsewhere. Thresholds are injectable for tests; production uses
+    /// `largeFileSize`/`largeFileAge`.
+    nonisolated static func largeOldItems(
+        in roots: [URL],
+        now: Date,
+        minSize: Int64 = largeFileSize,
+        maxAge: TimeInterval = largeFileAge,
+        excluding: Set<URL> = [],
+        tick: () throws -> Void
+    ) throws -> [CleanItem] {
+        let cutoff = now.addingTimeInterval(-maxAge)
+        let files = try prunedRegularFiles(in: roots, minSize: minSize, tick: tick)
+        let items = files
+            .filter { ($0.modifiedAt ?? now) < cutoff && !excluding.contains($0.url.standardizedFileURL) }
+            .map { CleanItem(url: $0.url, name: $0.url.lastPathComponent, allocatedSize: $0.size, modifiedAt: $0.modifiedAt, category: .largeOldFiles) }
         return sorted(items)
     }
 
-    /// Same-content files inside Downloads: group by size, confirm with
-    /// SHA-256, keep the newest copy and offer the rest.
+    /// Same-content copies across the developer roots and Downloads, at least
+    /// `minSize` bytes, keeping the newest copy of each group. Build/dependency
+    /// trees are pruned and files already offered elsewhere are excluded.
+    nonisolated static func extendedDuplicateItems(
+        in roots: [URL],
+        minSize: Int64 = duplicateFileMinSize,
+        excluding: Set<URL> = [],
+        tick: () throws -> Void
+    ) throws -> [CleanItem] {
+        let candidates = try prunedRegularFiles(in: roots, minSize: minSize, tick: tick)
+        return try duplicateItems(in: candidates, category: .duplicateFiles, tick: tick)
+            .filter { !excluding.contains($0.url.standardizedFileURL) }
+    }
+
+    /// Same-content files: group by size, confirm with SHA-256, keep the newest
+    /// copy and offer the rest under `category`.
     private nonisolated static func duplicateItems(
         in files: [FileRecord],
+        category: CleanCategoryID,
         tick: () throws -> Void
     ) throws -> [CleanItem] {
         var bySize: [Int64: [FileRecord]] = [:]
@@ -434,7 +473,7 @@ nonisolated enum CleanScanner {
             for (_, copies) in byDigest where copies.count > 1 {
                 let keep = copies.max { ($0.modifiedAt ?? .distantPast) < ($1.modifiedAt ?? .distantPast) }
                 for copy in copies where copy.url != keep?.url {
-                    items.append(CleanItem(url: copy.url, name: copy.url.lastPathComponent, allocatedSize: copy.size, modifiedAt: copy.modifiedAt, category: .duplicateDownloads))
+                    items.append(CleanItem(url: copy.url, name: copy.url.lastPathComponent, allocatedSize: copy.size, modifiedAt: copy.modifiedAt, category: category))
                 }
             }
         }

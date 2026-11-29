@@ -475,6 +475,8 @@ extension CleanCategoryID {
             String(localized: "Duplicate Downloads", comment: "Clean category for same-content files in Downloads.")
         case .largeOldFiles:
             String(localized: "Large Old Files", comment: "Clean category for personal files older than 180 days and larger than 100 MB.")
+        case .duplicateFiles:
+            String(localized: "Duplicate Files", comment: "Clean category for same-content files across developer folders and Downloads.")
         case .iosBackups:
             String(localized: "iOS Backups", comment: "Clean category for local iPhone and iPad backups.")
         case .xcodeArchives:
@@ -500,6 +502,7 @@ extension CleanCategoryID {
         case .oldDownloads: "arrow.down.circle"
         case .duplicateDownloads: "doc.on.doc"
         case .largeOldFiles: "clock.arrow.circlepath"
+        case .duplicateFiles: "doc.on.doc.fill"
         case .iosBackups: "iphone"
         case .xcodeArchives: "archivebox"
         case .dockerData: "cube"
