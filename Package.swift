@@ -19,7 +19,6 @@ let package = Package(
             path: "Radix",
             exclude: [
                 "App",
-                "AppIcon.icon",
                 "Assets.xcassets",
                 "ContentView.swift",
                 "Features",

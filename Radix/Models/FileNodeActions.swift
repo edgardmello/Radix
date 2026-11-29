@@ -77,19 +77,22 @@ nonisolated struct FileNodeActionAvailability: Equatable, Sendable {
     let canRevealInFinder: Bool
     let canCopyPath: Bool
     let canMoveToTrash: Bool
+    let canExplainWithAI: Bool
 
     init(
         canOpen: Bool,
         canPreviewWithQuickLook: Bool,
         canRevealInFinder: Bool,
         canCopyPath: Bool,
-        canMoveToTrash: Bool
+        canMoveToTrash: Bool,
+        canExplainWithAI: Bool = false
     ) {
         self.canOpen = canOpen
         self.canPreviewWithQuickLook = canPreviewWithQuickLook
         self.canRevealInFinder = canRevealInFinder
         self.canCopyPath = canCopyPath
         self.canMoveToTrash = canMoveToTrash
+        self.canExplainWithAI = canExplainWithAI
     }
 
     init(
@@ -108,7 +111,8 @@ nonisolated struct FileNodeActionAvailability: Equatable, Sendable {
             canMoveToTrash: node?.supportsMoveToTrash(
                 activeTarget: activeTarget,
                 trashSafetyPolicy: trashSafetyPolicy
-            ) == true && snapshotSource.allowsFileMutation && !isReadOnlyMode
+            ) == true && snapshotSource.allowsFileMutation && !isReadOnlyMode,
+            canExplainWithAI: node.map { $0.isDirectory && $0.supportsFileActions && !$0.isSymbolicLink } ?? false
         )
     }
 
@@ -125,7 +129,8 @@ nonisolated struct FileNodeActionAvailability: Equatable, Sendable {
                 canPreviewWithQuickLook: false,
                 canRevealInFinder: false,
                 canCopyPath: false,
-                canMoveToTrash: false
+                canMoveToTrash: false,
+                canExplainWithAI: false
             )
             return
         }
@@ -151,7 +156,8 @@ nonisolated struct FileNodeActionAvailability: Equatable, Sendable {
                     activeTarget: activeTarget,
                     trashSafetyPolicy: trashSafetyPolicy
                 )
-            } && snapshotSource.allowsFileMutation && !isReadOnlyMode
+            } && snapshotSource.allowsFileMutation && !isReadOnlyMode,
+            canExplainWithAI: false
         )
     }
 }

@@ -8,6 +8,7 @@ struct FileBrowserActions {
     let expandSummarizedNode: (FileNodeRecord) -> Void
     let zoomIntoSelection: () -> Void
     let rescanFolder: (FileNodeRecord.ID) -> Void
+    let explainWithAI: (FileNodeRecord.ID) -> Void
     let selectedFileActions: SelectedFileActions
     let bulkFileActions: BulkFileActions
     let setDiscardPileDragActive: (Bool) -> Void
@@ -388,6 +389,11 @@ struct FileBrowserTableView: View {
                     actions.rescanFolder(id)
                 }
                 .disabled(!scanState.canRescanFolder(id: id))
+
+                Button("Explain with AI", systemImage: "sparkles") {
+                    actions.explainWithAI(id)
+                }
+                .disabled(!selection.actionAvailability.canExplainWithAI)
             }
 
             Divider()

@@ -120,4 +120,21 @@ struct AppPresentationCoordinatorTests {
         #expect(coordinator.cancel(kind: .onboarding, canStartArchiveImport: true) == nil)
         #expect(coordinator.activeDestination == nil)
     }
+
+    @Test
+    func testFolderInsightsRequestsAreDistinctAndCancelAdvancesQueue() {
+        let snapshotID = UUID()
+        let treeContentID = UUID()
+        let first = FolderInsightsRequest(snapshotID: snapshotID, treeContentID: treeContentID, nodeID: "/data/docs")
+        let second = FolderInsightsRequest(snapshotID: snapshotID, treeContentID: treeContentID, nodeID: "/data/docs")
+        #expect(first.id != second.id)
+
+        let coordinator = AppPresentationCoordinator(initialDestination: .sheet(.onboarding))
+        coordinator.present(.sheet(.folderInsights(first)))
+        coordinator.present(.sheet(.folderInsights(second)))
+        #expect(coordinator.cancel(kind: .onboarding, canStartArchiveImport: true) == nil)
+        #expect(coordinator.activeSheet == .folderInsights(second))
+        #expect(coordinator.cancel(kind: .folderInsights, canStartArchiveImport: true) == nil)
+        #expect(coordinator.activeDestination == nil)
+    }
 }

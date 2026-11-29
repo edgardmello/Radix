@@ -133,6 +133,7 @@ struct ActiveWorkspaceView: View {
             expandSummarizedNode: actions.expandSummarizedNode,
             zoomIntoSelection: actions.zoomIntoSelection,
             rescanFolder: actions.rescanFolder,
+            explainWithAI: actions.explainWithAI,
             selectedFileActions: actions.selectedFileActions,
             bulkFileActions: actions.bulkFileActions,
             setDiscardPileDragActive: actions.setDiscardPileDragActive

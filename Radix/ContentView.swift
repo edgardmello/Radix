@@ -166,6 +166,15 @@ struct ContentView: View {
                         }
                     )
                 }
+            case .folderInsights(let request):
+                if let snapshot = appModel.scanState.snapshot,
+                   snapshot.id == request.snapshotID, snapshot.treeStore.contentID == request.treeContentID {
+                    FolderInsightsSheet(
+                        model: appModel.folderInsights,
+                        onStart: { appModel.folderInsights.explain(nodeID: request.nodeID, in: snapshot.treeStore) },
+                        onCancel: { appModel.dismissFolderInsights() }
+                    )
+                }
             case .onboarding:
                 OnboardingView()
             case .discardPileReview:
@@ -826,6 +835,7 @@ private extension ContentView {
             stopScan: { appModel.stopScan() },
             rescan: { appModel.rescan() },
             rescanFolder: { appModel.rescanFolder(id: $0) },
+            explainWithAI: { appModel.presentFolderInsights(nodeID: $0) },
             canRescanCurrentFolder: { appModel.canRescanCurrentFolder },
             compareScans: { appModel.compareScanSnapshots() },
             canCompareScans: { appModel.canCompareScanSnapshots },

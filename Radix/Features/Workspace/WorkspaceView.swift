@@ -11,6 +11,7 @@ struct WorkspaceActions {
     let stopScan: () -> Void
     let rescan: () -> Void
     let rescanFolder: (FileNodeRecord.ID) -> Void
+    let explainWithAI: (FileNodeRecord.ID) -> Void
     let canRescanCurrentFolder: () -> Bool
     let compareScans: () -> Void
     let canCompareScans: () -> Bool

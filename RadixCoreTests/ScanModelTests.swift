@@ -21,6 +21,25 @@ struct ScanModelTests {
     }
 
     @Test
+    func testExplainWithAIAvailabilityRequiresSingleRealDirectory() {
+        let directory = makeNode(id: "/data/docs", isDirectory: true, isSynthetic: false, isAccessible: true)
+        let file = makeNode(id: "/data/readme.txt", isDirectory: false, isSynthetic: false, isAccessible: true)
+        let synthetic = makeNode(id: "/data/system", isDirectory: true, isSynthetic: true, isAccessible: true)
+        let symlink = makeNode(id: "/data/link", isDirectory: true, isSymbolicLink: true, isSynthetic: false, isAccessible: true)
+
+        #expect(FileNodeActionAvailability(node: directory, activeTarget: nil).canExplainWithAI)
+        #expect(!FileNodeActionAvailability(node: file, activeTarget: nil).canExplainWithAI)
+        #expect(!FileNodeActionAvailability(node: synthetic, activeTarget: nil).canExplainWithAI)
+        #expect(!FileNodeActionAvailability(node: symlink, activeTarget: nil).canExplainWithAI)
+        #expect(!FileNodeActionAvailability(node: nil, activeTarget: nil).canExplainWithAI)
+        #expect(!FileNodeActionAvailability(nodes: [directory, directory], activeTarget: nil).canExplainWithAI)
+        #expect(!FileNodeActionAvailability(nodes: [], activeTarget: nil).canExplainWithAI)
+        #expect(FileNodeActionAvailability(nodes: [directory], activeTarget: nil).canExplainWithAI)
+        // Analysis is in-memory, so read-only mode must not disable it.
+        #expect(FileNodeActionAvailability(node: directory, activeTarget: nil, isReadOnlyMode: true).canExplainWithAI)
+    }
+
+    @Test
     func testScanMetricsCurrentItemNameIsNilForEmptyPath() {
         let metrics = ScanMetrics()
 

@@ -8,11 +8,19 @@ struct GoToPathRequest: Hashable, Sendable {
     let directoryID: FileNodeRecord.ID
 }
 
+struct FolderInsightsRequest: Hashable, Sendable {
+    let id = UUID()
+    let snapshotID: UUID
+    let treeContentID: UUID
+    let nodeID: FileNodeRecord.ID
+}
+
 @MainActor
 final class AppPresentationCoordinator: ObservableObject {
     enum Sheet: Hashable, Identifiable {
         case onboarding
         case goToPath(GoToPathRequest)
+        case folderInsights(FolderInsightsRequest)
         case discardPileReview
         case importPreview(URL)
         case comparisonSetup(UUID)
@@ -21,6 +29,8 @@ final class AppPresentationCoordinator: ObservableObject {
             switch self {
             case .goToPath(let request):
                 "go-to-path-\(request.id)"
+            case .folderInsights(let request):
+                "folder-insights-\(request.id)"
             case .onboarding:
                 "onboarding"
             case .discardPileReview:
@@ -35,6 +45,7 @@ final class AppPresentationCoordinator: ObservableObject {
         fileprivate var kind: DestinationKind {
             switch self {
             case .goToPath: .goToPath
+            case .folderInsights: .folderInsights
             case .onboarding: .onboarding
             case .discardPileReview: .discardPileReview
             case .importPreview: .importPreview
@@ -76,6 +87,7 @@ final class AppPresentationCoordinator: ObservableObject {
 
     enum DestinationKind: Hashable {
         case goToPath
+        case folderInsights
         case onboarding
         case discardPileReview
         case importPreview

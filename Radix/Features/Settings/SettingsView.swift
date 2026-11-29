@@ -21,6 +21,10 @@ struct SettingsView: View {
                 .tabItem { Label("Stats", systemImage: "chart.bar") }
                 .tag(SettingsTab.stats)
 
+            AISettingsPane()
+                .tabItem { Label("AI", systemImage: "sparkles") }
+                .tag(SettingsTab.ai)
+
             GeneralSettingsPane(softwareUpdates: softwareUpdates)
                 .tabItem { Label("General", systemImage: "gearshape") }
                 .tag(SettingsTab.general)
@@ -33,6 +37,7 @@ private enum SettingsTab: String {
     case scanning
     case diskMaps
     case stats
+    case ai
     case general
 }
 

@@ -237,6 +237,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var activeTool: WorkspaceTool?
     let clean = CleanModel()
     let aiUsage = AIUsageModel()
+    let folderInsights = FolderInsightsModel()
     let largeFiles = LargeFilesModel()
     let systemMonitor = SystemMonitorModel()
     private var menuBarHealthEnabled = false
@@ -770,6 +771,8 @@ final class AppModel: ObservableObject {
         switch presentationCoordinator.activeSheet {
         case .goToPath:
             dismissGoToPath()
+        case .folderInsights:
+            dismissFolderInsights()
         case .onboarding:
             dismissOnboarding()
         case .discardPileReview:
@@ -1971,6 +1974,26 @@ final class AppModel: ObservableObject {
 
     func dismissGoToPath() {
         dismissPresentation(.goToPath)
+    }
+
+    func presentFolderInsights(nodeID: FileNodeRecord.ID) {
+        guard let snapshot = scanCoordinator.snapshot,
+              !scanCoordinator.isForegroundScanOperationInProgress,
+              !isArchiveOperationInProgress,
+              !workspaceTour.isActive,
+              let node = snapshot.treeStore.node(id: nodeID),
+              node.isDirectory, !node.isSynthetic, !node.isSymbolicLink else { return }
+        folderInsights.reset()
+        presentationCoordinator.present(.sheet(.folderInsights(FolderInsightsRequest(
+            snapshotID: snapshot.id,
+            treeContentID: snapshot.treeStore.contentID,
+            nodeID: nodeID
+        ))))
+    }
+
+    func dismissFolderInsights() {
+        folderInsights.cancel()
+        dismissPresentation(.folderInsights)
     }
 
     func goToPath(
