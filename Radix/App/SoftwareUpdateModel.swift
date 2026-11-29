@@ -11,6 +11,11 @@ final class SoftwareUpdateModel: ObservableObject {
 
     private let updater: SPUUpdater
 
+    /// Sparkle is only usable when the bundle declares an appcast feed.
+    var isUpdateFeedConfigured: Bool {
+        Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil
+    }
+
     init(updater: SPUUpdater) {
         self.updater = updater
         canCheckForUpdates = updater.canCheckForUpdates

@@ -252,7 +252,7 @@ struct CleanView: View {
                 Button(String(localized: "Reveal in Finder", comment: "Context menu item to show a file in Finder.")) {
                     revealInFinder(item.url)
                 }
-                Button(String(localized: "Scan in Radix", comment: "Context menu item to scan a folder in Radix.")) {
+                Button(String(localized: "Scan in Sektora", comment: "Context menu item to scan a folder in Sektora.")) {
                     scanFolder(item.url.deletingLastPathComponent())
                 }
             }

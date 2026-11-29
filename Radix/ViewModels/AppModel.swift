@@ -66,24 +66,24 @@ nonisolated enum FileActionError: LocalizedError, Sendable {
         case .changedSinceScan(let path):
             return String(localized: "The item at \(path) changed since this scan. Rescan and select it again.", comment: "Safety error shown when a selected item changed after scanning.")
         case .missingScannedIdentity(let path):
-            return String(localized: "Radix could not verify the scanned identity for \(path). Rescan the item and try again.", comment: "Safety error shown when a scanned file identity cannot be verified.")
+            return String(localized: "Sektora could not verify the scanned identity for \(path). Rescan the item and try again.", comment: "Safety error shown when a scanned file identity cannot be verified.")
         case .currentIdentityUnavailable(let path, let reason):
-            return String(localized: "Radix could not verify the current identity for \(path): \(reason)", comment: "Safety error shown when the current file identity cannot be verified.")
+            return String(localized: "Sektora could not verify the current identity for \(path): \(reason)", comment: "Safety error shown when the current file identity cannot be verified.")
         case .unsupported:
             return String(localized: "This item does not support that action.", comment: "Error shown when a selected item cannot perform the requested action.")
         case .directoryRequired:
             return String(localized: "Choose a folder with contents to zoom in.", comment: "Error shown when zooming requires a directory.")
         case .packageContentsHidden(let settingEnabled):
             if settingEnabled {
-                return String(localized: "Radix scanned this package before package contents were expanded. Rescan this location to zoom into it.", comment: "Error shown when a package needs to be rescanned after enabling package expansion.")
+                return String(localized: "Sektora scanned this package before package contents were expanded. Rescan this location to zoom into it.", comment: "Error shown when a package needs to be rescanned after enabling package expansion.")
             }
-            return String(localized: "Radix scanned this package as a single item. To zoom into it, turn on “Expand packages” in Settings, then rescan this location.", comment: "Error explaining how to enable package expansion before zooming into a package.")
+            return String(localized: "Sektora scanned this package as a single item. To zoom into it, turn on “Expand packages” in Settings, then rescan this location.", comment: "Error explaining how to enable package expansion before zooming into a package.")
         case .folderRequiredForDrop:
             return String(localized: "Drop a folder or mounted volume to start a scan.", comment: "Error shown when a dropped item is not a folder or volume.")
         case .snapshotFolderUnavailable(let path):
             return String(localized: "The snapshot folder “\(path)” is unavailable. Reconnect the drive or choose another folder in Settings.", comment: "Autosave failed because the selected destination folder is unavailable.")
         case .fullDiskAccessSettingsUnavailable:
-            return String(localized: "Radix could not open Full Disk Access settings.", comment: "Error shown when System Settings cannot open Full Disk Access.")
+            return String(localized: "Sektora could not open Full Disk Access settings.", comment: "Error shown when System Settings cannot open Full Disk Access.")
         case .readOnlySnapshot:
             return String(localized: "Imported snapshots are read-only.", comment: "Error shown when a file action is attempted on an imported snapshot.")
         case .readOnlyMode:
@@ -1145,7 +1145,7 @@ final class AppModel: ObservableObject {
         if pendingImportPreview != nil {
             return String(localized: "Finish or cancel the current import preview before importing another snapshot.", comment: "Error shown when a second import is attempted during import preview.")
         }
-        return String(localized: "Radix cannot import a snapshot right now.", comment: "Fallback error shown when importing is unavailable.")
+        return String(localized: "Sektora cannot import a snapshot right now.", comment: "Fallback error shown when importing is unavailable.")
     }
 
     private var comparisonUnavailableMessage: String {
@@ -1164,7 +1164,7 @@ final class AppModel: ObservableObject {
         if pendingImportPreview != nil {
             return String(localized: "Finish or cancel the current import preview before comparing snapshots.", comment: "Error shown when comparison is attempted during import preview.")
         }
-        return String(localized: "Radix cannot compare snapshots right now.", comment: "Fallback error shown when comparison is unavailable.")
+        return String(localized: "Sektora cannot compare snapshots right now.", comment: "Fallback error shown when comparison is unavailable.")
     }
 
     func compareScanSnapshots() {
@@ -1182,7 +1182,7 @@ final class AppModel: ObservableObject {
             return
         }
         guard sourceURLs.count == 2 else {
-            presentErrorMessage(String(localized: "Choose exactly two Radix scan snapshots to compare.", comment: "Error shown when comparison is given the wrong number of snapshots."))
+            presentErrorMessage(String(localized: "Choose exactly two Sektora scan snapshots to compare.", comment: "Error shown when comparison is given the wrong number of snapshots."))
             return
         }
 
@@ -3545,9 +3545,9 @@ final class AppModel: ObservableObject {
         let sanitizedName = components.joined(separator: "-").trimmingCharacters(in: .whitespacesAndNewlines)
         // The temporary archive also appends a UUID to the timestamped filename.
         guard !sanitizedName.isEmpty, sanitizedName.utf8.count <= 175 else {
-            return String(localized: "Radix Scan", comment: "Fallback filename for an exported scan.")
+            return String(localized: "Sektora Scan", comment: "Fallback filename for an exported scan.")
         }
-        return sanitizedName.hasPrefix(".") ? "Radix \(sanitizedName)" : sanitizedName
+        return sanitizedName.hasPrefix(".") ? "Sektora \(sanitizedName)" : sanitizedName
     }
 
     private static func currentAppVersion() -> String {

@@ -1,647 +1,647 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "Attempts to load the disk map again.": {
-      "comment": "Accessibility hint for retrying a failed disk-map layout.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versucht erneut, die Datenträgerkarte zu laden."
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Attempts to load the disk map again." : {
+      "comment" : "Accessibility hint for retrying a failed disk-map layout.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versucht erneut, die Datenträgerkarte zu laden."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Intenta cargar de nuevo el mapa de disco."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intenta cargar de nuevo el mapa de disco."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tente de charger à nouveau la carte du disque."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tente de charger à nouveau la carte du disque."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tenta di caricare nuovamente la mappa del disco."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenta di caricare nuovamente la mappa del disco."
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ディスクマップを再度読み込みます。"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスクマップを再度読み込みます。"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "再次尝试加载磁盘图。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再次尝试加载磁盘图。"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Повторная попытка загрузить карту диска."
-          }
-        }
-      }
-    },
-    "Couldn’t Load Disk Map": {
-      "comment": "Heading shown when a disk-map layout could not be generated.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Datenträgerkarte konnte nicht geladen werden"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo cargar el mapa de disco"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossible de charger la carte du disque"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossibile caricare la mappa del disco"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ディスクマップを読み込めませんでした"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法加载磁盘图"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось загрузить карту диска"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторная попытка загрузить карту диска."
           }
         }
       }
     },
-    "Disk map layout failed": {
-      "comment": "Accessibility label for a failed disk-map layout banner.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Layout der Datenträgerkarte fehlgeschlagen"
+    "Couldn’t Load Disk Map" : {
+      "comment" : "Heading shown when a disk-map layout could not be generated.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenträgerkarte konnte nicht geladen werden"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Error en el diseño del mapa de disco"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo cargar el mapa de disco"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Échec de la disposition de la carte du disque"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger la carte du disque"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Layout della mappa del disco non riuscito"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile caricare la mappa del disco"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ディスクマップのレイアウトに失敗しました"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスクマップを読み込めませんでした"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "磁盘图布局失败"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法加载磁盘图"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось построить карту диска"
-          }
-        }
-      }
-    },
-    "Loading changes…": {
-      "comment": "Progress message shown while comparison changes are loading.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Änderungen werden geladen …"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cargando cambios…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chargement des modifications…"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Caricamento delle modifiche…"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "変更を読み込み中…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在加载更改…"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Загрузка изменений…"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить карту диска"
           }
         }
       }
     },
-    "No net change": {
-      "comment": "Accessibility label for a comparison aggregate whose net size change is zero.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine Nettoänderung"
+    "Disk map layout failed" : {
+      "comment" : "Accessibility label for a failed disk-map layout banner.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layout der Datenträgerkarte fehlgeschlagen"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin cambio neto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error en el diseño del mapa de disco"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun changement net"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec de la disposition de la carte du disque"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessuna variazione netta"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layout della mappa del disco non riuscito"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正味の増減なし"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスクマップのレイアウトに失敗しました"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无净变化"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "磁盘图布局失败"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Итогового изменения нет"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось построить карту диска"
           }
         }
       }
     },
-    "Refreshing comparison": {
-      "comment": "Accessibility label for the progress indicator shown while comparison results refresh.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vergleich wird aktualisiert"
+    "Loading changes…" : {
+      "comment" : "Progress message shown while comparison changes are loading.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen werden geladen …"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actualizando comparación"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargando cambios…"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Actualisation de la comparaison"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des modifications…"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiornamento del confronto"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento delle modifiche…"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "比較結果を更新中"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更を読み込み中…"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在刷新比较"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在加载更改…"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обновление сравнения"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка изменений…"
           }
         }
       }
     },
-    "Retry": {
-      "comment": "Button that retries a failed disk-map layout.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erneut versuchen"
+    "No net change" : {
+      "comment" : "Accessibility label for a comparison aggregate whose net size change is zero.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Nettoänderung"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reintentar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin cambio neto"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réessayer"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun changement net"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Riprova"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna variazione netta"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "再試行"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正味の増減なし"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重试"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无净变化"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Повторить"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Итогового изменения нет"
           }
         }
       }
     },
-    "–": {
-      "comment": "Placeholder shown when a comparison aggregate has no net size change.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "–"
+    "Refreshing comparison" : {
+      "comment" : "Accessibility label for the progress indicator shown while comparison results refresh.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergleich wird aktualisiert"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "–"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizando comparación"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "–"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualisation de la comparaison"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "–"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornamento del confronto"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "–"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "比較結果を更新中"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "–"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在刷新比较"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "–"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновление сравнения"
           }
         }
       }
     },
-    "Read-only mode": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read-only mode"
+    "Retry" : {
+      "comment" : "Button that retries a failed disk-map layout.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nur-Lese-Modus"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modo de solo lectura"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mode lecture seule"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modalità di sola lettura"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "読み取り専用モード"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重试"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Режим только для чтения"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "只读模式"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
           }
         }
       }
     },
-    "Disable file cleanup actions while browsing.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disable file cleanup actions while browsing."
+    "–" : {
+      "comment" : "Placeholder shown when a comparison aggregate has no net size change.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "–"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deaktiviert Aktionen zur Dateibereinigung beim Durchsuchen."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "–"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desactiva las acciones de limpieza de archivos mientras exploras."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "–"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Désactive les actions de nettoyage des fichiers pendant la navigation."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "–"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disabilita le azioni di pulizia dei file durante la navigazione."
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "–"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "閲覧中はファイルの整理機能を無効にします。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "–"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Отключает действия по очистке файлов при просмотре."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "浏览时禁用文件清理操作。"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "–"
           }
         }
       }
     },
-    "File Cleanup": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "File Cleanup"
+    "Read-only mode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read-only mode"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dateibereinigung"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur-Lese-Modus"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Limpieza de archivos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo de solo lectura"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nettoyage des fichiers"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode lecture seule"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pulizia dei file"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità di sola lettura"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ファイルの整理"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み取り専用モード"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Очистка файлов"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Режим только для чтения"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文件清理"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只读模式"
           }
         }
       }
     },
-    "Read-only": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read-only"
+    "Disable file cleanup actions while browsing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disable file cleanup actions while browsing."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nur Lesen"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deaktiviert Aktionen zur Dateibereinigung beim Durchsuchen."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo lectura"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactiva las acciones de limpieza de archivos mientras exploras."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lecture seule"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactive les actions de nettoyage des fichiers pendant la navigation."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sola lettura"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disabilita le azioni di pulizia dei file durante la navigazione."
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "読み取り専用"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閲覧中はファイルの整理機能を無効にします。"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Только чтение"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключает действия по очистке файлов при просмотре."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "只读"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "浏览时禁用文件清理操作。"
           }
         }
       }
     },
-    "File cleanup actions are disabled.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "File cleanup actions are disabled."
+    "File Cleanup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File Cleanup"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktionen zur Dateibereinigung sind deaktiviert."
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateibereinigung"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las acciones de limpieza de archivos están desactivadas."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limpieza de archivos"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les actions de nettoyage des fichiers sont désactivées."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nettoyage des fichiers"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le azioni di pulizia dei file sono disabilitate."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pulizia dei file"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ファイルの整理機能は無効です。"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルの整理"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Действия по очистке файлов отключены."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистка файлов"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文件清理操作已禁用。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件清理"
+          }
+        }
+      }
+    },
+    "Read-only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read-only"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Lesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo lectura"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture seule"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sola lettura"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み取り専用"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только чтение"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只读"
+          }
+        }
+      }
+    },
+    "File cleanup actions are disabled." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File cleanup actions are disabled."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktionen zur Dateibereinigung sind deaktiviert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las acciones de limpieza de archivos están desactivadas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les actions de nettoyage des fichiers sont désactivées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le azioni di pulizia dei file sono disabilitate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルの整理機能は無効です。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Действия по очистке файлов отключены."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文件清理操作已禁用。"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

@@ -197,32 +197,36 @@ private struct GeneralSettingsPane: View {
                         .accessibilityHidden(true)
 
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Radix").font(.headline)
+                        Text("Sektora").font(.headline)
                         Text("Version \(version) (\(build))").foregroundStyle(.secondary)
                     }
                     Spacer()
-                    CheckForUpdatesView(softwareUpdates: softwareUpdates)
-                        .labelStyle(.titleOnly)
+                    if softwareUpdates.isUpdateFeedConfigured {
+                        CheckForUpdatesView(softwareUpdates: softwareUpdates)
+                            .labelStyle(.titleOnly)
+                    }
                 }
                 .padding(.vertical, 5)
 
-                Toggle(
-                    "Automatically check for updates",
-                    isOn: Binding(
-                        get: { softwareUpdates.automaticallyChecksForUpdates },
-                        set: { softwareUpdates.setAutomaticallyChecksForUpdates($0) }
+                if softwareUpdates.isUpdateFeedConfigured {
+                    Toggle(
+                        "Automatically check for updates",
+                        isOn: Binding(
+                            get: { softwareUpdates.automaticallyChecksForUpdates },
+                            set: { softwareUpdates.setAutomaticallyChecksForUpdates($0) }
+                        )
                     )
-                )
 
-                Group {
-                    if let lastCheck = softwareUpdates.lastUpdateCheckDate {
-                        Text("Last checked \(lastCheck.formatted(date: .abbreviated, time: .shortened))")
-                    } else {
-                        Text("No update checks yet.")
+                    Group {
+                        if let lastCheck = softwareUpdates.lastUpdateCheckDate {
+                            Text("Last checked \(lastCheck.formatted(date: .abbreviated, time: .shortened))")
+                        } else {
+                            Text("No update checks yet.")
+                        }
                     }
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
                 }
-                .font(.callout)
-                .foregroundStyle(.secondary)
             }
 
             Section {
@@ -252,7 +256,7 @@ private struct GeneralSettingsPane: View {
                 .foregroundStyle(appModel.fullDiskAccessStatus.fullDiskAccessColor)
                 .font(.callout)
 
-                Text("Allow Radix to scan protected locations such as Mail, Messages, and Safari data.")
+                Text("Allow Sektora to scan protected locations such as Mail, Messages, and Safari data.")
                     .foregroundStyle(.secondary)
 
                 HStack {
@@ -268,7 +272,7 @@ private struct GeneralSettingsPane: View {
             Section("Welcome") {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Get to know Radix")
+                        Text("Get to know Sektora")
                         Text("Revisit the welcome screen and guided tour.")
                             .font(.callout)
                             .foregroundStyle(.secondary)

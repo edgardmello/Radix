@@ -9,7 +9,7 @@ struct RadixApp: App {
     @AppStorage(AppAppearance.storageKey) private var appearance = AppAppearance.system
     @AppStorage(MenuBarHealthPreference.storageKey) private var showsMenuBarHealth = MenuBarHealthPreference.defaultValue
     private let updaterController: SPUStandardUpdaterController
-    private let issueReportURL = URL(string: "https://github.com/colinvkim/Radix/issues/new/choose")
+    private let issueReportURL = URL(string: "https://github.com/edgardmello/Sektora/issues/new/choose")
 
     init() {
         let updaterController = SPUStandardUpdaterController(
@@ -22,7 +22,7 @@ struct RadixApp: App {
     }
 
     var body: some Scene {
-        Window("Radix", id: "main") {
+        Window("Sektora", id: "main") {
             ContentView()
                 .environmentObject(appModel)
                 .frame(minWidth: 1180, maxWidth: .infinity, minHeight: 620, maxHeight: .infinity)
@@ -42,7 +42,9 @@ struct RadixApp: App {
             )
 
             CommandGroup(after: .appInfo) {
-                CheckForUpdatesView(softwareUpdates: softwareUpdates)
+                if softwareUpdates.isUpdateFeedConfigured {
+                    CheckForUpdatesView(softwareUpdates: softwareUpdates)
+                }
             }
 
             CommandGroup(after: .help) {
@@ -60,7 +62,7 @@ struct RadixApp: App {
         }
 
         MenuBarExtra(
-            "Radix Health",
+            "Sektora Health",
             systemImage: "gauge.with.dots.needle.67percent",
             isInserted: $showsMenuBarHealth
         ) {
