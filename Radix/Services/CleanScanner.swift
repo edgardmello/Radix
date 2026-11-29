@@ -30,6 +30,7 @@ nonisolated enum CleanCategoryID: String, CaseIterable, Sendable {
     case packageCaches
     case oldDownloads
     case duplicateDownloads
+    case largeOldFiles
     case iosBackups
     case xcodeArchives
     case dockerData
@@ -41,7 +42,7 @@ nonisolated enum CleanCategoryID: String, CaseIterable, Sendable {
         switch self {
         case .userCaches, .browserCaches, .systemLogs, .xcodeDerivedData, .packageCaches, .buildArtifacts:
             .safe
-        case .oldDownloads, .duplicateDownloads, .dependencies, .trackedBuildOutput:
+        case .oldDownloads, .duplicateDownloads, .largeOldFiles, .dependencies, .trackedBuildOutput:
             .review
         case .iosBackups, .xcodeArchives, .dockerData:
             .care
@@ -103,6 +104,11 @@ nonisolated struct CleanScanResult: Sendable {
 nonisolated enum CleanScanner {
     /// Downloads older than this are offered in the "review" group.
     nonisolated static let oldDownloadAge: TimeInterval = 90 * 24 * 60 * 60
+
+    /// Large-old-files: a personal file must be both older than this…
+    nonisolated static let largeFileAge: TimeInterval = 180 * 24 * 60 * 60
+    /// …and larger than this (allocated bytes) to be offered for review.
+    nonisolated static let largeFileSize: Int64 = 100 * 1024 * 1024
 
     /// Cache folders under ~/Library/Caches that belong to dedicated
     /// categories (browsers, package managers) and must not be double-counted
@@ -190,7 +196,8 @@ nonisolated enum CleanScanner {
             .filter { ($0.modifiedAt ?? now) < cutoff }
             .map { CleanItem(url: $0.url, name: $0.url.lastPathComponent, allocatedSize: $0.size, modifiedAt: $0.modifiedAt, category: .oldDownloads) }
         results.append(CleanCategoryResult(id: .oldDownloads, items: sorted(oldItems)))
-        results.append(CleanCategoryResult(id: .duplicateDownloads, items: try duplicateItems(in: downloadFiles, tick: tick)))
+        let duplicateDownloadItems = try duplicateItems(in: downloadFiles, tick: tick)
+        results.append(CleanCategoryResult(id: .duplicateDownloads, items: duplicateDownloadItems))
 
         results.append(try directoryCategory(.iosBackups, roots: [home.appendingPathComponent("Library/Application Support/MobileSync/Backup")], tick: tick))
 
@@ -232,6 +239,16 @@ nonisolated enum CleanScanner {
                 results.append(CleanCategoryResult(id: .trackedBuildOutput, items: builds.trackedOutput))
             }
         }
+
+        // Large old personal files (>180 days and >100 MB) across developer
+        // roots and Downloads. Regenerable build/deps directories are pruned
+        // during the walk, and files already offered as old/duplicate downloads
+        // are excluded so nothing is counted or trashed twice.
+        var alreadyOffered = Set(oldItems.map { $0.url.standardizedFileURL })
+        alreadyOffered.formUnion(duplicateDownloadItems.map { $0.url.standardizedFileURL })
+        let largeOldRoots = CleanDevRoots.normalized(devRoots.map(\.path)) + [downloads]
+        let largeOld = try largeOldItems(in: largeOldRoots, now: now, excluding: alreadyOffered, tick: tick)
+        results.append(CleanCategoryResult(id: .largeOldFiles, items: largeOld))
 
         progress?(examined)
         return CleanScanResult(categories: results, runningBuildTools: runningTools)
@@ -342,6 +359,57 @@ nonisolated enum CleanScanner {
             records.append(FileRecord(url: fileURL, size: size, modifiedAt: values.contentModificationDate))
         }
         return records
+    }
+
+    /// Large old personal files across the given roots. Prunes regenerable
+    /// build/dependency directories (so they are never double-counted with the
+    /// build categories) and skips files already offered elsewhere. Thresholds
+    /// are injectable for tests; production uses `largeFileSize`/`largeFileAge`.
+    nonisolated static func largeOldItems(
+        in roots: [URL],
+        now: Date,
+        minSize: Int64 = largeFileSize,
+        maxAge: TimeInterval = largeFileAge,
+        excluding: Set<URL> = [],
+        tick: () throws -> Void
+    ) throws -> [CleanItem] {
+        let cutoff = now.addingTimeInterval(-maxAge)
+        let keys: Set<URLResourceKey> = [.isRegularFileKey, .isDirectoryKey, .isSymbolicLinkKey, .totalFileAllocatedSizeKey, .fileAllocatedSizeKey, .contentModificationDateKey]
+        var items: [CleanItem] = []
+        var seen: Set<String> = []
+        for root in roots {
+            try Task.checkCancellation()
+            guard FileManager.default.fileExists(atPath: root.path) else { continue }
+            guard let enumerator = FileManager.default.enumerator(
+                at: root, includingPropertiesForKeys: Array(keys),
+                options: [.skipsHiddenFiles], errorHandler: { _, _ in true }
+            ) else { continue }
+            while let url = enumerator.nextObject() as? URL {
+                try tick()
+                guard let values = try? url.resourceValues(forKeys: keys) else { continue }
+                if values.isSymbolicLink == true {
+                    enumerator.skipDescendants()
+                    continue
+                }
+                if values.isDirectory == true {
+                    if BuildArtifactScanner.isArtifactDirectoryName(url.lastPathComponent) {
+                        enumerator.skipDescendants()
+                    }
+                    continue
+                }
+                guard values.isRegularFile == true else { continue }
+                let size = Int64(values.totalFileAllocatedSize ?? values.fileAllocatedSize ?? 0)
+                guard size > minSize else { continue }
+                guard let modified = values.contentModificationDate, modified < cutoff else { continue }
+                let standardized = url.standardizedFileURL
+                guard !excluding.contains(standardized) else { continue }
+                let key = standardized.path.lowercased()
+                guard !seen.contains(key) else { continue }
+                seen.insert(key)
+                items.append(CleanItem(url: url, name: url.lastPathComponent, allocatedSize: size, modifiedAt: modified, category: .largeOldFiles))
+            }
+        }
+        return sorted(items)
     }
 
     /// Same-content files inside Downloads: group by size, confirm with

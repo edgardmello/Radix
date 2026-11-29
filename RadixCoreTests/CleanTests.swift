@@ -30,7 +30,7 @@ struct CleanScannerTests {
     @Test
     func mapsEveryCategoryToItsRiskGroup() {
         let safe: [CleanCategoryID] = [.userCaches, .browserCaches, .systemLogs, .xcodeDerivedData, .packageCaches, .buildArtifacts]
-        let review: [CleanCategoryID] = [.oldDownloads, .duplicateDownloads, .dependencies, .trackedBuildOutput]
+        let review: [CleanCategoryID] = [.oldDownloads, .duplicateDownloads, .largeOldFiles, .dependencies, .trackedBuildOutput]
         let care: [CleanCategoryID] = [.iosBackups, .xcodeArchives, .dockerData]
         for id in safe { #expect(id.risk == .safe) }
         for id in review { #expect(id.risk == .review) }

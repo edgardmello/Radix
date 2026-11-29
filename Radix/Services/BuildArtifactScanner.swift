@@ -82,6 +82,15 @@ nonisolated enum BuildArtifactScanner {
         rules.first { $0.matches(name) && !$0.markers.isDisjoint(with: markers) }
     }
 
+    /// True when a directory name matches any build/dependency rule. Used to
+    /// prune regenerable trees from other scans (e.g. large-old-files) so they
+    /// are neither traversed twice nor double-counted. Marker-independent on
+    /// purpose: a folder named `target` or `node_modules` is never a place to
+    /// surface individual personal files.
+    nonisolated static func isArtifactDirectoryName(_ name: String) -> Bool {
+        rules.contains { $0.matches(name) }
+    }
+
     nonisolated static func markers(in directory: URL, fileManager: FileManager = .default) -> Set<String> {
         var present: Set<String> = []
         for marker in markerFiles
