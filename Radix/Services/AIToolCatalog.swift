@@ -26,8 +26,8 @@ nonisolated struct AIToolLocationDefinition: Equatable, Sendable {
 nonisolated enum AIModelLayout: String, Equatable, Sendable {
     /// Ollama: manifests/<registry>/<namespace>/<model>/<tag> referencing blobs.
     case ollamaManifests
-    /// LM Studio: a tree of .gguf weight files under the models directory.
-    case lmstudioGGUF
+    /// A tree of .gguf weight files (LM Studio, Jan, GPT4All, llama.cpp, AnythingLLM).
+    case ggufTree
 }
 
 nonisolated struct AIToolDefinition: Equatable, Identifiable, Sendable {
@@ -87,7 +87,7 @@ nonisolated enum AIToolCatalog {
                 .init(path: ".cache/lm-studio", category: .caches),
                 .init(path: "Library/Application Support/LM Studio", category: .appData)
             ],
-            modelLayout: .lmstudioGGUF
+            modelLayout: .ggufTree
         ),
         AIToolDefinition(
             id: "cursor",
@@ -167,7 +167,8 @@ nonisolated enum AIToolCatalog {
             locations: [
                 .init(path: "jan/models", category: .models),
                 .init(path: "Library/Application Support/Jan", category: .appData)
-            ]
+            ],
+            modelLayout: .ggufTree
         ),
         AIToolDefinition(
             id: "gpt4all",
@@ -178,7 +179,8 @@ nonisolated enum AIToolCatalog {
             locations: [
                 .init(path: ".cache/gpt4all", category: .models),
                 .init(path: "Library/Application Support/nomic.ai/GPT4All", category: .appData)
-            ]
+            ],
+            modelLayout: .ggufTree
         ),
         AIToolDefinition(
             id: "huggingface",
@@ -196,7 +198,37 @@ nonisolated enum AIToolCatalog {
             pathFragments: ["/llama.cpp/"],
             locations: [
                 .init(path: ".cache/llama.cpp", category: .models)
-            ]
+            ],
+            modelLayout: .ggufTree
+        ),
+        AIToolDefinition(
+            id: "anythingllm",
+            name: "AnythingLLM",
+            symbolName: "doc.text.magnifyingglass",
+            processNames: ["anythingllm"],
+            pathFragments: ["/anythingllm.app/"],
+            locations: [
+                .init(path: "Library/Application Support/anythingllm-desktop/storage/models", category: .models),
+                .init(path: "Library/Application Support/anythingllm-desktop/storage/vector-cache", category: .caches),
+                .init(path: "Library/Application Support/anythingllm-desktop/storage/tmp", category: .caches),
+                .init(path: "Library/Application Support/anythingllm-desktop/storage", category: .appData)
+            ],
+            modelLayout: .ggufTree
+        ),
+        AIToolDefinition(
+            id: "msty",
+            name: "Msty",
+            symbolName: "paintpalette",
+            processNames: ["msty"],
+            pathFragments: ["/msty.app/", "/mstystudio.app/"],
+            locations: [
+                .init(path: ".msty/models", category: .models),
+                .init(path: "Library/Application Support/Msty", category: .appData),
+                .init(path: "Library/Application Support/MstyStudio", category: .appData),
+                .init(path: "Library/Logs/Msty", category: .caches),
+                .init(path: "Library/Logs/MstyStudio", category: .caches)
+            ],
+            modelLayout: .ggufTree
         )
     ]
 

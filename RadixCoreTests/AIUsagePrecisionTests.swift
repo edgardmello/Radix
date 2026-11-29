@@ -24,7 +24,7 @@ struct AIUsagePrecisionTests {
         try Data(repeating: 0x42, count: 1024).write(to: small)
         try Data("ignore".utf8).write(to: ignored)
 
-        let entries = LMStudioModelScanner.models(modelsDirectory: root)
+        let entries = GGUFModelScanner.models(modelsDirectory: root)
         #expect(entries.count == 2)
         #expect(entries.first?.name == "publisher/repo/big.gguf")
         #expect(entries.first?.allocatedSize ?? 0 >= 4096)
@@ -59,7 +59,7 @@ struct AIUsagePrecisionTests {
         let root = try makeTempDir()
         defer { try? FileManager.default.removeItem(at: root) }
         try Data(repeating: 0x43, count: 2048).write(to: root.appendingPathComponent("m.gguf"))
-        let lm = AIModelScanner.models(layout: .lmstudioGGUF, modelsDirectory: root)
+        let lm = AIModelScanner.models(layout: .ggufTree, modelsDirectory: root)
         #expect(lm.count == 1)
         // Ollama layout on a directory without manifests yields nothing.
         #expect(AIModelScanner.models(layout: .ollamaManifests, modelsDirectory: root).isEmpty)
@@ -91,5 +91,37 @@ struct AIUsagePrecisionTests {
         #expect(ollama.models.contains { $0.name == "testmodel:latest" && $0.allocatedSize == 3000 })
         // The measured models location points at the override, not ~/.ollama/models.
         #expect(ollama.locations.contains { $0.category == .models && $0.url.path == models.standardizedFileURL.path })
+    }
+
+    @Test func ggufLayoutAssignedToGGUFTools() throws {
+        for id in ["lmstudio", "jan", "gpt4all", "llamacpp", "anythingllm", "msty"] {
+            let tool = try #require(AIToolCatalog.tool(id: id))
+            #expect(tool.modelLayout == .ggufTree)
+        }
+        #expect(AIToolCatalog.tool(id: "ollama")?.modelLayout == .ollamaManifests)
+        #expect(AIToolCatalog.tool(id: "cursor")?.modelLayout == nil)
+    }
+
+    @Test func anythingLLMNestedStorageCountsOnce() async throws {
+        let home = try makeTempDir()
+        defer { try? FileManager.default.removeItem(at: home) }
+        let storage = home.appendingPathComponent(
+            "Library/Application Support/anythingllm-desktop/storage", isDirectory: true
+        )
+        let models = storage.appendingPathComponent("models", isDirectory: true)
+        try FileManager.default.createDirectory(at: models, withIntermediateDirectories: true)
+        try Data(repeating: 0x46, count: 8192).write(to: models.appendingPathComponent("m.gguf"))
+        try Data(repeating: 0x47, count: 4096).write(to: storage.appendingPathComponent("anythingllm.db"))
+
+        let snapshot = try await AIUsageScanner.scan(home: home, processes: [], environment: [:])
+        let tool = try #require(snapshot.tools.first { $0.id == "anythingllm" })
+        // storage (appData) nests models; the total must not double count.
+        #expect(tool.totalAllocatedSize >= 8192 + 4096)
+        #expect(tool.models.contains { $0.name == "m.gguf" })
+        // Models and caches are reclaimable; the appData root is not.
+        let modelsLoc = try #require(tool.locations.first { $0.category == .models })
+        #expect(AIUsageCleanup.canTrash(modelsLoc, toolRunning: false))
+        let rootLoc = try #require(tool.locations.first { $0.category == .appData })
+        #expect(!AIUsageCleanup.canTrash(rootLoc, toolRunning: false))
     }
 }

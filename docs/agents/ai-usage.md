@@ -40,11 +40,10 @@ host machine.
 
 ## Roadmap
 
-- **More tools:** ComfyUI (models + custom_nodes), AnythingLLM, Msty, Open WebUI,
-  text-generation-webui, KoboldCpp. Add catalog entries; reuse existing layouts
-  or add a new `AIModelLayout` where the on-disk format differs.
-- **Jan / GPT4All / llama.cpp breakdown:** they expose `.models` locations but no
-  per-model layout yet; add GGUF/manifest scanners as appropriate.
+- **More tools:** AnythingLLM and Msty are catalogued; Jan, GPT4All and llama.cpp
+  now share the generic `.ggufTree` breakdown. Still to add: ComfyUI, Open WebUI,
+  text-generation-webui, KoboldCpp (portable installs with user-chosen paths —
+  best served by custom paths below).
 - **Settings ▸ AI custom paths:** let users add arbitrary model directories and
   persist them; feed them into the same override resolution.
 - **Config-file overrides:** read tool config (e.g. LM Studio settings) in

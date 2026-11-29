@@ -1,8 +1,9 @@
 import Foundation
 
-/// Reports each installed LM Studio model: a tree of `.gguf` weight files under
-/// the models directory (commonly `<publisher>/<repo>/<file>.gguf`).
-nonisolated enum LMStudioModelScanner {
+/// Reports each installed model in a tree of `.gguf` weight files (commonly
+/// `<publisher>/<repo>/<file>.gguf`). Used by LM Studio, Jan, GPT4All,
+/// llama.cpp and AnythingLLM, which all store GGUF weights on disk.
+nonisolated enum GGUFModelScanner {
     nonisolated static func models(modelsDirectory: URL) -> [AIModelEntry] {
         let keys: Set<URLResourceKey> = [
             .isRegularFileKey,
@@ -48,8 +49,8 @@ nonisolated enum AIModelScanner {
         switch layout {
         case .ollamaManifests:
             return OllamaModelScanner.models(modelsDirectory: modelsDirectory)
-        case .lmstudioGGUF:
-            return LMStudioModelScanner.models(modelsDirectory: modelsDirectory)
+        case .ggufTree:
+            return GGUFModelScanner.models(modelsDirectory: modelsDirectory)
         }
     }
 }
