@@ -50,5 +50,8 @@ host machine.
 - **Config-file overrides:** done for LM Studio — reads `downloadsFolder` from
   `~/.lmstudio/settings.json` as a fallback when no environment override applies.
   Other tools' config files can be added to `AIUsageConfigOverrides`.
-- **Safe per-model Ollama removal:** shell out to `ollama rm <model>` so shared
-  blobs are reference-counted correctly, instead of location-level Trash moves.
+- **Safe per-model Ollama removal:** intentionally not implemented. `ollama rm`
+  reference-counts shared blobs correctly but permanently deletes (not Trash-
+  recoverable), which conflicts with the recoverable-cleanup design. Decision:
+  keep location-level Trash cleanup as the only removal path; users who want
+  per-model removal can run `ollama rm <model>` themselves.
