@@ -359,7 +359,7 @@ final class TrashFlowController {
                 let result = hasIdentity ? verifyIdentity(node) : .missingScannedIdentity
                 switch result {
                 case .mismatch, .missingScannedIdentity:
-                    message = String(localized: "Radix can’t verify this mark. Scan the item and mark it again.")
+                    message = String(localized: "Sektora can’t verify this mark. Scan the item and mark it again.")
                 default:
                     message = Self.fileActionError(for: result, node: node)?.localizedDescription
                 }

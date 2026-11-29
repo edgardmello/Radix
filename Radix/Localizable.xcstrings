@@ -552,49 +552,49 @@
         }
       }
     },
-    "%@ logical size. Radix counts shared bytes once across clones, so deleting this file may free less than its apparent size." : {
+    "%@ logical size. Sektora counts shared bytes once across clones, so deleting this file may free less than its apparent size." : {
       "comment" : "Inspector explanation for an APFS clone's logical size and attributed allocated storage.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ logische Größe. Radix zählt gemeinsam genutzte Bytes klonübergreifend nur einmal, daher gibt das Löschen dieser Datei möglicherweise weniger als ihre scheinbare Größe frei."
+            "value" : "%@ logische Größe. Sektora zählt gemeinsam genutzte Bytes klonübergreifend nur einmal, daher gibt das Löschen dieser Datei möglicherweise weniger als ihre scheinbare Größe frei."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ de tamaño lógico. Radix cuenta los bytes compartidos una sola vez entre los clones, por lo que eliminar este archivo puede liberar menos que su tamaño aparente."
+            "value" : "%@ de tamaño lógico. Sektora cuenta los bytes compartidos una sola vez entre los clones, por lo que eliminar este archivo puede liberar menos que su tamaño aparente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ de taille logique. Radix ne compte qu’une fois les octets partagés entre les clones ; supprimer ce fichier peut donc libérer moins que sa taille apparente."
+            "value" : "%@ de taille logique. Sektora ne compte qu’une fois les octets partagés entre les clones ; supprimer ce fichier peut donc libérer moins que sa taille apparente."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ di dimensione logica. Radix conta una sola volta i byte condivisi tra i cloni, quindi eliminare questo file potrebbe liberare meno della sua dimensione apparente."
+            "value" : "%@ di dimensione logica. Sektora conta una sola volta i byte condivisi tra i cloni, quindi eliminare questo file potrebbe liberare meno della sua dimensione apparente."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "論理サイズは%@です。Radixはクローン間で共有している領域を一度だけ計上するため、このファイルを削除しても、表示サイズほどの空き容量が増えない場合があります。"
+            "value" : "論理サイズは%@です。Sektoraはクローン間で共有している領域を一度だけ計上するため、このファイルを削除しても、表示サイズほどの空き容量が増えない場合があります。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Логический размер — %@. Radix учитывает общие байты клонов только один раз, поэтому удаление этого файла может освободить меньше места, чем показывает его размер."
+            "value" : "Логический размер — %@. Sektora учитывает общие байты клонов только один раз, поэтому удаление этого файла может освободить меньше места, чем показывает его размер."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "逻辑大小为 %@。Radix 对克隆间共享的字节只计算一次，因此删除此文件释放的空间可能小于其显示大小。"
+            "value" : "逻辑大小为 %@。Sektora 对克隆间共享的字节只计算一次，因此删除此文件释放的空间可能小于其显示大小。"
           }
         }
       }
@@ -4445,54 +4445,54 @@
         }
       }
     },
-    "Allow Radix to scan protected locations such as Mail, Messages, and Safari data." : {
+    "Allow Sektora to scan protected locations such as Mail, Messages, and Safari data." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix erlauben, geschützte Speicherorte wie Mail-, Nachrichten- und Safari-Daten zu scannen."
+            "value" : "Sektora erlauben, geschützte Speicherorte wie Mail-, Nachrichten- und Safari-Daten zu scannen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allow Radix to scan protected locations such as Mail, Messages, and Safari data."
+            "value" : "Allow Sektora to scan protected locations such as Mail, Messages, and Safari data."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite que Radix analice ubicaciones protegidas, como los datos de Mail, Mensajes y Safari."
+            "value" : "Permite que Sektora analice ubicaciones protegidas, como los datos de Mail, Mensajes y Safari."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorisez Radix à analyser les emplacements protégés, comme les données de Mail, Messages et Safari."
+            "value" : "Autorisez Sektora à analyser les emplacements protégés, comme les données de Mail, Messages et Safari."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consenti a Radix di scansionare posizioni protette come i dati di Mail, Messaggi e Safari."
+            "value" : "Consenti a Sektora di scansionare posizioni protette come i dati di Mail, Messaggi e Safari."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radixがメール、メッセージ、Safariのデータなど、保護された場所をスキャンできるようにします。"
+            "value" : "Sektoraがメール、メッセージ、Safariのデータなど、保護された場所をスキャンできるようにします。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разрешите Radix сканировать защищённые данные, например Почты, Сообщений и Safari."
+            "value" : "Разрешите Sektora сканировать защищённые данные, например Почты, Сообщений и Safari."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "允许 Radix 扫描受保护的位置，例如邮件、信息和 Safari 数据。"
+            "value" : "允许 Sektora 扫描受保护的位置，例如邮件、信息和 Safari 数据。"
           }
         }
       }
@@ -4649,55 +4649,55 @@
         }
       }
     },
-    "APFS lets files share storage, but Finder may show the full file size for every clone. Radix counts shared bytes once, so one file carries the allocated size and the others may show zero. That file is only an accounting representative, not an original. Deleting one clone may not free the displayed amount." : {
-      "comment" : "Inspector explanation for a full APFS clone, Finder's size display, and Radix's shared-storage accounting.",
+    "APFS lets files share storage, but Finder may show the full file size for every clone. Sektora counts shared bytes once, so one file carries the allocated size and the others may show zero. That file is only an accounting representative, not an original. Deleting one clone may not free the displayed amount." : {
+      "comment" : "Inspector explanation for a full APFS clone, Finder's size display, and Sektora's shared-storage accounting.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "APFS ermöglicht es Dateien, Speicher gemeinsam zu nutzen, aber der Finder zeigt möglicherweise für jeden Klon die vollständige Dateigröße an. Radix zählt gemeinsam genutzte Bytes nur einmal, sodass eine Datei die zugeordnete Größe trägt und die anderen möglicherweise null anzeigen. Diese Datei ist nur ein Repräsentant für die Speicherzuordnung, nicht das Original. Durch das Löschen eines Klons wird möglicherweise nicht der angezeigte Speicherplatz freigegeben."
+            "value" : "APFS ermöglicht es Dateien, Speicher gemeinsam zu nutzen, aber der Finder zeigt möglicherweise für jeden Klon die vollständige Dateigröße an. Sektora zählt gemeinsam genutzte Bytes nur einmal, sodass eine Datei die zugeordnete Größe trägt und die anderen möglicherweise null anzeigen. Diese Datei ist nur ein Repräsentant für die Speicherzuordnung, nicht das Original. Durch das Löschen eines Klons wird möglicherweise nicht der angezeigte Speicherplatz freigegeben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "APFS lets files share storage, but Finder may show the full file size for every clone. Radix counts shared bytes once, so one file carries the allocated size and the others may show zero. That file is only an accounting representative, not an original. Deleting one clone may not free the displayed amount."
+            "value" : "APFS lets files share storage, but Finder may show the full file size for every clone. Sektora counts shared bytes once, so one file carries the allocated size and the others may show zero. That file is only an accounting representative, not an original. Deleting one clone may not free the displayed amount."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "APFS permite que los archivos compartan almacenamiento, pero Finder puede mostrar el tamaño completo de cada clon. Radix cuenta los bytes compartidos una sola vez, por lo que un archivo muestra el tamaño asignado y los demás pueden mostrar cero. Ese archivo es solo un representante contable, no el original. Eliminar un clon puede no liberar la cantidad mostrada."
+            "value" : "APFS permite que los archivos compartan almacenamiento, pero Finder puede mostrar el tamaño completo de cada clon. Sektora cuenta los bytes compartidos una sola vez, por lo que un archivo muestra el tamaño asignado y los demás pueden mostrar cero. Ese archivo es solo un representante contable, no el original. Eliminar un clon puede no liberar la cantidad mostrada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "APFS permet aux fichiers de partager de l’espace de stockage, mais le Finder peut afficher la taille complète de chaque clone. Radix ne compte les octets partagés qu’une seule fois : un fichier porte donc la taille allouée et les autres peuvent afficher zéro. Ce fichier est uniquement un représentant comptable, pas l’original. La suppression d’un clone peut ne pas libérer la quantité affichée."
+            "value" : "APFS permet aux fichiers de partager de l’espace de stockage, mais le Finder peut afficher la taille complète de chaque clone. Sektora ne compte les octets partagés qu’une seule fois : un fichier porte donc la taille allouée et les autres peuvent afficher zéro. Ce fichier est uniquement un représentant comptable, pas l’original. La suppression d’un clone peut ne pas libérer la quantité affichée."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "APFS consente ai file di condividere spazio di archiviazione, ma il Finder potrebbe mostrare la dimensione completa di ogni clone. Radix conta i byte condivisi una sola volta, quindi un file riporta la dimensione allocata e gli altri possono mostrare zero. Quel file è solo un riferimento contabile, non l’originale. L’eliminazione di un clone potrebbe non liberare la quantità indicata."
+            "value" : "APFS consente ai file di condividere spazio di archiviazione, ma il Finder potrebbe mostrare la dimensione completa di ogni clone. Sektora conta i byte condivisi una sola volta, quindi un file riporta la dimensione allocata e gli altri possono mostrare zero. Quel file è solo un riferimento contabile, non l’originale. L’eliminazione di un clone potrebbe non liberare la quantità indicata."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "APFSでは複数のファイルでストレージを共有できますが、Finderでは各クローンにファイル全体のサイズが表示されることがあります。Radixは共有領域を一度だけ計上するため、割り当てサイズは1つのファイルにまとめて表示され、ほかのファイルはゼロと表示されることがあります。サイズを表示するファイルは集計上の代表であり、元のファイルを示すものではありません。クローンを1つ削除しても、表示された容量がすべて解放されるとは限りません。"
+            "value" : "APFSでは複数のファイルでストレージを共有できますが、Finderでは各クローンにファイル全体のサイズが表示されることがあります。Sektoraは共有領域を一度だけ計上するため、割り当てサイズは1つのファイルにまとめて表示され、ほかのファイルはゼロと表示されることがあります。サイズを表示するファイルは集計上の代表であり、元のファイルを示すものではありません。クローンを1つ削除しても、表示された容量がすべて解放されるとは限りません。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "APFS позволяет файлам совместно использовать место, но Finder может показывать полный размер каждого клона. Radix учитывает общие байты только один раз, поэтому занимаемый размер относится к одному файлу, а у остальных может отображаться ноль. Этот файл выбран только для учёта и не является «оригиналом». Удаление одного клона может освободить меньше места, чем указано."
+            "value" : "APFS позволяет файлам совместно использовать место, но Finder может показывать полный размер каждого клона. Sektora учитывает общие байты только один раз, поэтому занимаемый размер относится к одному файлу, а у остальных может отображаться ноль. Этот файл выбран только для учёта и не является «оригиналом». Удаление одного клона может освободить меньше места, чем указано."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "APFS 允许文件共享存储空间，但“访达”可能会显示每个克隆文件的完整大小。Radix 只计算一次共享字节，因此一个文件会显示已分配大小，而其他文件可能显示为零。该文件只是记账代表，并非原始文件。删除一个克隆文件不一定会释放所显示的空间。"
+            "value" : "APFS 允许文件共享存储空间，但“访达”可能会显示每个克隆文件的完整大小。Sektora 只计算一次共享字节，因此一个文件会显示已分配大小，而其他文件可能显示为零。该文件只是记账代表，并非原始文件。删除一个克隆文件不一定会释放所显示的空间。"
           }
         }
       }
@@ -5089,31 +5089,31 @@
         }
       }
     },
-    "Archive stats did not match node payload. Radix repaired totals during import." : {
+    "Archive stats did not match node payload. Sektora repaired totals during import." : {
       "comment" : "Warning shown when imported archive statistics are repaired.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Archivstatistiken stimmten nicht mit den Knotendaten überein. Radix hat die Summen beim Import repariert."
+            "value" : "Die Archivstatistiken stimmten nicht mit den Knotendaten überein. Sektora hat die Summen beim Import repariert."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las estadísticas del archivo no coincidían con los datos de los nodos. Radix reparó los totales durante la importación."
+            "value" : "Las estadísticas del archivo no coincidían con los datos de los nodos. Sektora reparó los totales durante la importación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les statistiques de l’archive ne correspondaient pas aux données des nœuds. Radix a réparé les totaux pendant l’importation."
+            "value" : "Les statistiques de l’archive ne correspondaient pas aux données des nœuds. Sektora a réparé les totaux pendant l’importation."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le statistiche dell'archivio non corrispondevano ai dati dei nodi. Radix ha riparato i totali durante l'importazione."
+            "value" : "Le statistiche dell'archivio non corrispondevano ai dati dei nodi. Sektora ha riparato i totali durante l'importazione."
           }
         },
         "ja" : {
@@ -5125,13 +5125,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Статистика архива не совпала с данными узлов. Radix исправил итоговые значения при импорте."
+            "value" : "Статистика архива не совпала с данными узлов. Sektora исправил итоговые значения при импорте."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "归档统计信息与节点数据不一致。Radix 已在导入时修复总计。"
+            "value" : "归档统计信息与节点数据不一致。Sektora 已在导入时修复总计。"
           }
         }
       }
@@ -5844,7 +5844,7 @@
       }
     },
     "Checking for changes in %@" : {
-      "comment" : "Progress title while Radix prepares an incremental rescan.",
+      "comment" : "Progress title while Sektora prepares an incremental rescan.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5891,7 +5891,7 @@
       }
     },
     "Checking Marked Items" : {
-      "comment" : "Accessibility label while Radix checks which Discard Pile items can move to Trash.",
+      "comment" : "Accessibility label while Sektora checks which Discard Pile items can move to Trash.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6561,49 +6561,49 @@
         }
       }
     },
-    "Choose a Radix scan snapshot." : {
+    "Choose a Sektora scan snapshot." : {
       "comment" : "Open panel instruction for selecting a saved scan snapshot.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wählen Sie einen Radix-Scan-Snapshot aus."
+            "value" : "Wählen Sie einen Sektora-Scan-Snapshot aus."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige una instantánea de análisis de Radix."
+            "value" : "Elige una instantánea de análisis de Sektora."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez un instantané d’analyse Radix."
+            "value" : "Choisissez un instantané d’analyse Sektora."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegli un'istantanea di scansione di Radix."
+            "value" : "Scegli un'istantanea di scansione di Sektora."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radixのスキャンスナップショットを選択してください。"
+            "value" : "Sektoraのスキャンスナップショットを選択してください。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите снимок сканирования Radix."
+            "value" : "Выберите снимок сканирования Sektora."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择 Radix 扫描快照。"
+            "value" : "选择 Sektora 扫描快照。"
           }
         }
       }
@@ -6755,49 +6755,49 @@
         }
       }
     },
-    "Choose exactly two Radix scan snapshots to compare." : {
+    "Choose exactly two Sektora scan snapshots to compare." : {
       "comment" : "Error shown when comparison is given the wrong number of snapshots.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wählen Sie genau zwei Radix-Scan-Snapshots zum Vergleichen aus."
+            "value" : "Wählen Sie genau zwei Sektora-Scan-Snapshots zum Vergleichen aus."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige exactamente dos instantáneas de análisis de Radix para compararlas."
+            "value" : "Elige exactamente dos instantáneas de análisis de Sektora para compararlas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez exactement deux instantanés d’analyse Radix à comparer."
+            "value" : "Choisissez exactement deux instantanés d’analyse Sektora à comparer."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegli esattamente due istantanee di scansione di Radix da confrontare."
+            "value" : "Scegli esattamente due istantanee di scansione di Sektora da confrontare."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "比較するRadixのスキャンスナップショットを2つ選択してください。"
+            "value" : "比較するSektoraのスキャンスナップショットを2つ選択してください。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для сравнения выберите ровно два снимка сканирования Radix."
+            "value" : "Для сравнения выберите ровно два снимка сканирования Sektora."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请选择两个 Radix 扫描快照进行比较。"
+            "value" : "请选择两个 Sektora 扫描快照进行比较。"
           }
         }
       }
@@ -11267,102 +11267,102 @@
         }
       }
     },
-    "Enable Full Disk Access for Radix, then rescan to include these locations." : {
+    "Enable Full Disk Access for Sektora, then rescan to include these locations." : {
       "comment" : "Inspector warning popover instructions when Full Disk Access may help.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktivieren Sie den Festplattenvollzugriff für Radix und scannen Sie anschließend erneut, um diese Orte einzubeziehen."
+            "value" : "Aktivieren Sie den Festplattenvollzugriff für Sektora und scannen Sie anschließend erneut, um diese Orte einzubeziehen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activa el acceso total al disco para Radix y vuelve a analizar para incluir estas ubicaciones."
+            "value" : "Activa el acceso total al disco para Sektora y vuelve a analizar para incluir estas ubicaciones."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez l’accès complet au disque pour Radix, puis relancez l’analyse pour inclure ces emplacements."
+            "value" : "Activez l’accès complet au disque pour Sektora, puis relancez l’analyse pour inclure ces emplacements."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abilita Accesso completo al disco per Radix, quindi esegui nuovamente la scansione per includere queste posizioni."
+            "value" : "Abilita Accesso completo al disco per Sektora, quindi esegui nuovamente la scansione per includere queste posizioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radixにフルディスクアクセスを許可してから再スキャンすると、これらの場所も対象になります。"
+            "value" : "Sektoraにフルディスクアクセスを許可してから再スキャンすると、これらの場所も対象になります。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Включите для Radix полный доступ к диску, затем выполните повторное сканирование, чтобы включить эти расположения."
+            "value" : "Включите для Sektora полный доступ к диску, затем выполните повторное сканирование, чтобы включить эти расположения."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "为 Radix 启用完全磁盘访问权限，然后重新扫描以包含这些位置。"
+            "value" : "为 Sektora 启用完全磁盘访问权限，然后重新扫描以包含这些位置。"
           }
         }
       }
     },
-    "Enable Radix under Full Disk Access in System Settings." : {
+    "Enable Sektora under Full Disk Access in System Settings." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktivieren Sie Radix in den Systemeinstellungen unter „Festplattenvollzugriff“."
+            "value" : "Aktivieren Sie Sektora in den Systemeinstellungen unter „Festplattenvollzugriff“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enable Radix under Full Disk Access in System Settings."
+            "value" : "Enable Sektora under Full Disk Access in System Settings."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activa Radix en Acceso total al disco dentro de Ajustes del Sistema."
+            "value" : "Activa Sektora en Acceso total al disco dentro de Ajustes del Sistema."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez Radix dans Accès complet au disque dans les Réglages Système."
+            "value" : "Activez Sektora dans Accès complet au disque dans les Réglages Système."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Attiva Radix in Accesso completo al disco nelle Impostazioni di Sistema."
+            "value" : "Attiva Sektora in Accesso completo al disco nelle Impostazioni di Sistema."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "システム設定の「フルディスクアクセス」でRadixをオンにしてください。"
+            "value" : "システム設定の「フルディスクアクセス」でSektoraをオンにしてください。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разрешите Radix полный доступ к диску в Системных настройках."
+            "value" : "Разрешите Sektora полный доступ к диску в Системных настройках."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在“系统设置”的“完全磁盘访问权限”中启用 Radix。"
+            "value" : "在“系统设置”的“完全磁盘访问权限”中启用 Sektora。"
           }
         }
       }
@@ -11461,48 +11461,48 @@
         }
       }
     },
-    "Estimated storage that macOS reports as used but that Radix could not attribute to a regular file path." : {
+    "Estimated storage that macOS reports as used but that Sektora could not attribute to a regular file path." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geschätzter Speicherplatz, den macOS als belegt meldet, den Radix jedoch keinem regulären Dateipfad zuordnen konnte."
+            "value" : "Geschätzter Speicherplatz, den macOS als belegt meldet, den Sektora jedoch keinem regulären Dateipfad zuordnen konnte."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Almacenamiento estimado que macOS informa como usado pero que Radix no pudo atribuir a una ruta de archivo normal."
+            "value" : "Almacenamiento estimado que macOS informa como usado pero que Sektora no pudo atribuir a una ruta de archivo normal."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Espace estimé que macOS indique comme utilisé, mais que Radix n’a pas pu attribuer à un chemin de fichier standard."
+            "value" : "Espace estimé que macOS indique comme utilisé, mais que Sektora n’a pas pu attribuer à un chemin de fichier standard."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Spazio stimato che macOS segnala come utilizzato, ma che Radix non ha potuto attribuire a un percorso di file standard."
+            "value" : "Spazio stimato che macOS segnala come utilizzato, ma che Sektora non ha potuto attribuire a un percorso di file standard."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOSが使用中と報告した容量のうち、Radixが通常のファイルパスに対応付けられなかった分の推定値です。"
+            "value" : "macOSが使用中と報告した容量のうち、Sektoraが通常のファイルパスに対応付けられなかった分の推定値です。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Оценочный объём, который macOS считает занятым, но который Radix не смог связать с обычным путём файловой системы."
+            "value" : "Оценочный объём, который macOS считает занятым, но который Sektora не смог связать с обычным путём файловой системы."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS 报告为已用但 Radix 无法归因到普通文件路径的估计存储空间。"
+            "value" : "macOS 报告为已用但 Sektora 无法归因到普通文件路径的估计存储空间。"
           }
         }
       }
@@ -12129,55 +12129,55 @@
         }
       }
     },
-    "Explore Radix with sample files. Get to know the controls, then try the Discard Pile." : {
+    "Explore Sektora with sample files. Get to know the controls, then try the Discard Pile." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erkunden Sie Radix mit Beispieldateien. Lernen Sie die Bedienelemente kennen und probieren Sie dann die Löschliste aus."
+            "value" : "Erkunden Sie Sektora mit Beispieldateien. Lernen Sie die Bedienelemente kennen und probieren Sie dann die Löschliste aus."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Explore Radix with sample files. Get to know the controls, then try the Discard Pile."
+            "value" : "Explore Sektora with sample files. Get to know the controls, then try the Discard Pile."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Explora Radix con archivos de ejemplo. Conoce los controles y prueba la pila de descarte."
+            "value" : "Explora Sektora con archivos de ejemplo. Conoce los controles y prueba la pila de descarte."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Explorez Radix avec des fichiers d’exemple. Découvrez les commandes, puis essayez la pile de suppression."
+            "value" : "Explorez Sektora avec des fichiers d’exemple. Découvrez les commandes, puis essayez la pile de suppression."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esplora Radix con file di esempio. Scopri i comandi, poi prova l’elenco di eliminazione."
+            "value" : "Esplora Sektora con file di esempio. Scopri i comandi, poi prova l’elenco di eliminazione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "サンプルファイルでRadixを体験できます。基本操作を覚えたら、「削除候補」を試してみましょう。"
+            "value" : "サンプルファイルでSektoraを体験できます。基本操作を覚えたら、「削除候補」を試してみましょう。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Познакомьтесь с Radix на примере тестовых файлов. Освойте элементы управления, а затем попробуйте список на удаление."
+            "value" : "Познакомьтесь с Sektora на примере тестовых файлов. Освойте элементы управления, а затем попробуйте список на удаление."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用示例文件探索 Radix。了解各个控件，然后试用待处理列表。"
+            "value" : "使用示例文件探索 Sektora。了解各个控件，然后试用待处理列表。"
           }
         }
       }
@@ -14385,54 +14385,54 @@
         }
       }
     },
-    "Get to know Radix" : {
+    "Get to know Sektora" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix kennenlernen"
+            "value" : "Sektora kennenlernen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Get to know Radix"
+            "value" : "Get to know Sektora"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conoce Radix"
+            "value" : "Conoce Sektora"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Découvrez Radix"
+            "value" : "Découvrez Sektora"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scopri Radix"
+            "value" : "Scopri Sektora"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radixを使ってみましょう"
+            "value" : "Sektoraを使ってみましょう"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Знакомство с Radix"
+            "value" : "Знакомство с Sektora"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "了解 Radix"
+            "value" : "了解 Sektora"
           }
         }
       }
@@ -16755,55 +16755,55 @@
         }
       }
     },
-    "Let Radix scan protected folders for a more complete view of your disk." : {
+    "Let Sektora scan protected folders for a more complete view of your disk." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lassen Sie Radix geschützte Ordner scannen, um einen vollständigeren Überblick über Ihren Datenträger zu erhalten."
+            "value" : "Lassen Sie Sektora geschützte Ordner scannen, um einen vollständigeren Überblick über Ihren Datenträger zu erhalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Let Radix scan protected folders for a more complete view of your disk."
+            "value" : "Let Sektora scan protected folders for a more complete view of your disk."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permite a Radix analizar carpetas protegidas para obtener una visión más completa de tu disco."
+            "value" : "Permite a Sektora analizar carpetas protegidas para obtener una visión más completa de tu disco."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorisez Radix à analyser les dossiers protégés pour obtenir une vue plus complète de votre disque."
+            "value" : "Autorisez Sektora à analyser les dossiers protégés pour obtenir une vue plus complète de votre disque."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consenti a Radix di analizzare le cartelle protette per una visione più completa del disco."
+            "value" : "Consenti a Sektora di analizzare le cartelle protette per una visione più completa del disco."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "保護されたフォルダのスキャンをRadixに許可すると、ディスクの使用状況をより詳しく確認できます。"
+            "value" : "保護されたフォルダのスキャンをSektoraに許可すると、ディスクの使用状況をより詳しく確認できます。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разрешите Radix сканировать защищённые папки, чтобы получить более полную картину использования диска."
+            "value" : "Разрешите Sektora сканировать защищённые папки, чтобы получить более полную картину использования диска."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "允许 Radix 扫描受保护的文件夹，以更全面地了解磁盘空间使用情况。"
+            "value" : "允许 Sektora 扫描受保护的文件夹，以更全面地了解磁盘空间使用情况。"
           }
         }
       }
@@ -17670,7 +17670,7 @@
       }
     },
     "manifest expected %lld nodes, exceeding the supported node count" : {
-      "comment" : "Error message when a scan archive declares more nodes than Radix supports.",
+      "comment" : "Error message when a scan archive declares more nodes than Sektora supports.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21971,37 +21971,37 @@
         }
       }
     },
-    "Parts of this file may share APFS storage. macOS does not expose enough information for Radix to calculate exact shared or reclaimable bytes." : {
+    "Parts of this file may share APFS storage. macOS does not expose enough information for Sektora to calculate exact shared or reclaimable bytes." : {
       "comment" : "Inspector explanation for a file that may still share some APFS data blocks.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Teile dieser Datei nutzen möglicherweise APFS-Speicher gemeinsam. macOS stellt Radix nicht genügend Informationen bereit, um die genaue Anzahl gemeinsam genutzter oder freigebbarer Bytes zu berechnen."
+            "value" : "Teile dieser Datei nutzen möglicherweise APFS-Speicher gemeinsam. macOS stellt Sektora nicht genügend Informationen bereit, um die genaue Anzahl gemeinsam genutzter oder freigebbarer Bytes zu berechnen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parts of this file may share APFS storage. macOS does not expose enough information for Radix to calculate exact shared or reclaimable bytes."
+            "value" : "Parts of this file may share APFS storage. macOS does not expose enough information for Sektora to calculate exact shared or reclaimable bytes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es posible que partes de este archivo compartan almacenamiento APFS. macOS no proporciona a Radix suficiente información para calcular con exactitud los bytes compartidos o recuperables."
+            "value" : "Es posible que partes de este archivo compartan almacenamiento APFS. macOS no proporciona a Sektora suficiente información para calcular con exactitud los bytes compartidos o recuperables."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certaines parties de ce fichier peuvent partager du stockage APFS. macOS ne fournit pas à Radix suffisamment d’informations pour calculer précisément les octets partagés ou récupérables."
+            "value" : "Certaines parties de ce fichier peuvent partager du stockage APFS. macOS ne fournit pas à Sektora suffisamment d’informations pour calculer précisément les octets partagés ou récupérables."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Parti di questo file potrebbero condividere spazio APFS. macOS non fornisce a Radix informazioni sufficienti per calcolare con esattezza i byte condivisi o recuperabili."
+            "value" : "Parti di questo file potrebbero condividere spazio APFS. macOS non fornisce a Sektora informazioni sufficienti per calcolare con esattezza i byte condivisi o recuperabili."
           }
         },
         "ja" : {
@@ -22013,13 +22013,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Части этого файла могут совместно использовать хранилище APFS. macOS не предоставляет Radix достаточно данных, чтобы точно определить общий и освобождаемый объём."
+            "value" : "Части этого файла могут совместно использовать хранилище APFS. macOS не предоставляет Sektora достаточно данных, чтобы точно определить общий и освобождаемый объём."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此文件的部分内容可能共享 APFS 存储空间。macOS 未向 Radix 提供足够的信息，无法精确计算共享或可释放的字节数。"
+            "value" : "此文件的部分内容可能共享 APFS 存储空间。macOS 未向 Sektora 提供足够的信息，无法精确计算共享或可释放的字节数。"
           }
         }
       }
@@ -22557,83 +22557,83 @@
         }
       }
     },
-    "Radix" : {
+    "Sektora" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix"
+            "value" : "Sektora"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix"
+            "value" : "Sektora"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix"
+            "value" : "Sektora"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix"
+            "value" : "Sektora"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix"
+            "value" : "Sektora"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix"
+            "value" : "Sektora"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix"
+            "value" : "Sektora"
           }
         }
       }
     },
-    "Radix can’t verify this mark. Scan the item and mark it again." : {
+    "Sektora can’t verify this mark. Scan the item and mark it again." : {
       "comment" : "Reason a Discard Pile item stays marked when its original identity cannot be verified.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix kann diese Markierung nicht überprüfen. Scannen Sie das Objekt und markieren Sie es erneut."
+            "value" : "Sektora kann diese Markierung nicht überprüfen. Scannen Sie das Objekt und markieren Sie es erneut."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix can’t verify this mark. Scan the item and mark it again."
+            "value" : "Sektora can’t verify this mark. Scan the item and mark it again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no puede verificar esta marca. Analiza el elemento y vuelve a marcarlo."
+            "value" : "Sektora no puede verificar esta marca. Analiza el elemento y vuelve a marcarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix ne peut pas vérifier ce marquage. Analysez l’élément et marquez-le à nouveau."
+            "value" : "Sektora ne peut pas vérifier ce marquage. Analysez l’élément et marquez-le à nouveau."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non può verificare questo contrassegno. Scansiona l’elemento e contrassegnalo di nuovo."
+            "value" : "Sektora non può verificare questo contrassegno. Scansiona l’elemento e contrassegnalo di nuovo."
           }
         },
         "ja" : {
@@ -22645,42 +22645,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не может проверить эту отметку. Просканируйте объект и отметьте его снова."
+            "value" : "Sektora не может проверить эту отметку. Просканируйте объект и отметьте его снова."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 无法验证此标记。请扫描该项目并重新标记。"
+            "value" : "Sektora 无法验证此标记。请扫描该项目并重新标记。"
           }
         }
       }
     },
-    "Radix cannot compare snapshots right now." : {
+    "Sektora cannot compare snapshots right now." : {
       "comment" : "Fallback error shown when comparison is unavailable.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix kann Snapshots derzeit nicht vergleichen."
+            "value" : "Sektora kann Snapshots derzeit nicht vergleichen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no puede comparar instantáneas en este momento."
+            "value" : "Sektora no puede comparar instantáneas en este momento."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix ne peut pas comparer les instantanés pour le moment."
+            "value" : "Sektora ne peut pas comparer les instantanés pour le moment."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non può confrontare le istantanee in questo momento."
+            "value" : "Sektora non può confrontare le istantanee in questo momento."
           }
         },
         "ja" : {
@@ -22692,42 +22692,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сейчас Radix не может сравнить снимки."
+            "value" : "Сейчас Sektora не может сравнить снимки."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 目前无法比较快照。"
+            "value" : "Sektora 目前无法比较快照。"
           }
         }
       }
     },
-    "Radix cannot import a snapshot right now." : {
+    "Sektora cannot import a snapshot right now." : {
       "comment" : "Fallback error shown when importing is unavailable.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix kann derzeit keinen Snapshot importieren."
+            "value" : "Sektora kann derzeit keinen Snapshot importieren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no puede importar una instantánea en este momento."
+            "value" : "Sektora no puede importar una instantánea en este momento."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix ne peut pas importer un instantané pour le moment."
+            "value" : "Sektora ne peut pas importer un instantané pour le moment."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non può importare un'istantanea in questo momento."
+            "value" : "Sektora non può importare un'istantanea in questo momento."
           }
         },
         "ja" : {
@@ -22739,42 +22739,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сейчас Radix не может импортировать снимок."
+            "value" : "Сейчас Sektora не может импортировать снимок."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 目前无法导入快照。"
+            "value" : "Sektora 目前无法导入快照。"
           }
         }
       }
     },
-    "Radix could not create an FSEvents history stream." : {
+    "Sektora could not create an FSEvents history stream." : {
       "comment" : "Error shown when an FSEvents history stream cannot be created.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix konnte keinen FSEvents-Verlaufsstream erstellen."
+            "value" : "Sektora konnte keinen FSEvents-Verlaufsstream erstellen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no pudo crear un flujo del historial de FSEvents."
+            "value" : "Sektora no pudo crear un flujo del historial de FSEvents."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix n’a pas pu créer un flux d’historique FSEvents."
+            "value" : "Sektora n’a pas pu créer un flux d’historique FSEvents."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non ha potuto creare un flusso della cronologia di FSEvents."
+            "value" : "Sektora non ha potuto creare un flusso della cronologia di FSEvents."
           }
         },
         "ja" : {
@@ -22786,42 +22786,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не удалось создать поток истории FSEvents."
+            "value" : "Sektora не удалось создать поток истории FSEvents."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 无法创建 FSEvents 历史记录流。"
+            "value" : "Sektora 无法创建 FSEvents 历史记录流。"
           }
         }
       }
     },
-    "Radix could not open Full Disk Access settings." : {
+    "Sektora could not open Full Disk Access settings." : {
       "comment" : "Error shown when System Settings cannot open Full Disk Access.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix konnte die Einstellungen für den Festplattenvollzugriff nicht öffnen."
+            "value" : "Sektora konnte die Einstellungen für den Festplattenvollzugriff nicht öffnen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no pudo abrir los ajustes de Acceso total al disco."
+            "value" : "Sektora no pudo abrir los ajustes de Acceso total al disco."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix n’a pas pu ouvrir les réglages d’accès complet au disque."
+            "value" : "Sektora n’a pas pu ouvrir les réglages d’accès complet au disque."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non ha potuto aprire le impostazioni di Accesso completo al disco."
+            "value" : "Sektora non ha potuto aprire le impostazioni di Accesso completo al disco."
           }
         },
         "ja" : {
@@ -22833,42 +22833,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не удалось открыть настройки полного доступа к диску."
+            "value" : "Sektora не удалось открыть настройки полного доступа к диску."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 无法打开完全磁盘访问权限设置。"
+            "value" : "Sektora 无法打开完全磁盘访问权限设置。"
           }
         }
       }
     },
-    "Radix could not read the scan snapshot manifest: %@" : {
+    "Sektora could not read the scan snapshot manifest: %@" : {
       "comment" : "Error shown when an imported snapshot manifest cannot be read.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix konnte das Manifest des Scan-Snapshots nicht lesen: %@"
+            "value" : "Sektora konnte das Manifest des Scan-Snapshots nicht lesen: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no pudo leer el manifiesto de la instantánea: %@"
+            "value" : "Sektora no pudo leer el manifiesto de la instantánea: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix n’a pas pu lire le manifeste de l’instantané : %@"
+            "value" : "Sektora n’a pas pu lire le manifeste de l’instantané : %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non ha potuto leggere il manifesto dell'istantanea di scansione: %@"
+            "value" : "Sektora non ha potuto leggere il manifesto dell'istantanea di scansione: %@"
           }
         },
         "ja" : {
@@ -22880,42 +22880,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не удалось прочитать манифест снимка сканирования: %@"
+            "value" : "Sektora не удалось прочитать манифест снимка сканирования: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 无法读取扫描快照清单：%@"
+            "value" : "Sektora 无法读取扫描快照清单：%@"
           }
         }
       }
     },
-    "Radix could not read the scan snapshot node payload: %@" : {
+    "Sektora could not read the scan snapshot node payload: %@" : {
       "comment" : "Error shown when imported snapshot node data cannot be read.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix konnte die Knotendaten des Scan-Snapshots nicht lesen: %@"
+            "value" : "Sektora konnte die Knotendaten des Scan-Snapshots nicht lesen: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no pudo leer los datos de nodos de la instantánea: %@"
+            "value" : "Sektora no pudo leer los datos de nodos de la instantánea: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix n’a pas pu lire les données de nœuds de l’instantané : %@"
+            "value" : "Sektora n’a pas pu lire les données de nœuds de l’instantané : %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non ha potuto leggere i dati del nodo dell'istantanea di scansione: %@"
+            "value" : "Sektora non ha potuto leggere i dati del nodo dell'istantanea di scansione: %@"
           }
         },
         "ja" : {
@@ -22927,42 +22927,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не удалось прочитать данные узлов снимка сканирования: %@"
+            "value" : "Sektora не удалось прочитать данные узлов снимка сканирования: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 无法读取扫描快照节点数据：%@"
+            "value" : "Sektora 无法读取扫描快照节点数据：%@"
           }
         }
       }
     },
-    "Radix could not read the scan snapshot stats: %@" : {
+    "Sektora could not read the scan snapshot stats: %@" : {
       "comment" : "Error shown when imported snapshot statistics cannot be read.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix konnte die Statistiken des Scan-Snapshots nicht lesen: %@"
+            "value" : "Sektora konnte die Statistiken des Scan-Snapshots nicht lesen: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no pudo leer las estadísticas de la instantánea: %@"
+            "value" : "Sektora no pudo leer las estadísticas de la instantánea: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix n’a pas pu lire les statistiques de l’instantané : %@"
+            "value" : "Sektora n’a pas pu lire les statistiques de l’instantané : %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non ha potuto leggere le statistiche dell'istantanea di scansione: %@"
+            "value" : "Sektora non ha potuto leggere le statistiche dell'istantanea di scansione: %@"
           }
         },
         "ja" : {
@@ -22974,42 +22974,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не удалось прочитать статистику снимка сканирования: %@"
+            "value" : "Sektora не удалось прочитать статистику снимка сканирования: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 无法读取扫描快照统计信息：%@"
+            "value" : "Sektora 无法读取扫描快照统计信息：%@"
           }
         }
       }
     },
-    "Radix could not read the scan snapshot topology: %@" : {
+    "Sektora could not read the scan snapshot topology: %@" : {
       "comment" : "Error shown when imported snapshot tree topology cannot be read.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix konnte die Topologie des Scan-Snapshots nicht lesen: %@"
+            "value" : "Sektora konnte die Topologie des Scan-Snapshots nicht lesen: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no pudo leer la topología de la instantánea: %@"
+            "value" : "Sektora no pudo leer la topología de la instantánea: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix n’a pas pu lire la topologie de l’instantané : %@"
+            "value" : "Sektora n’a pas pu lire la topologie de l’instantané : %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non ha potuto leggere la topologia dell'istantanea di scansione: %@"
+            "value" : "Sektora non ha potuto leggere la topologia dell'istantanea di scansione: %@"
           }
         },
         "ja" : {
@@ -23021,42 +23021,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не удалось прочитать топологию снимка сканирования: %@"
+            "value" : "Sektora не удалось прочитать топологию снимка сканирования: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 无法读取扫描快照拓扑结构：%@"
+            "value" : "Sektora 无法读取扫描快照拓扑结构：%@"
           }
         }
       }
     },
-    "Radix could not start the FSEvents history stream." : {
+    "Sektora could not start the FSEvents history stream." : {
       "comment" : "Error shown when an FSEvents history stream cannot be started.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix konnte den FSEvents-Verlaufsstream nicht starten."
+            "value" : "Sektora konnte den FSEvents-Verlaufsstream nicht starten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no pudo iniciar el flujo del historial de FSEvents."
+            "value" : "Sektora no pudo iniciar el flujo del historial de FSEvents."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix n’a pas pu démarrer le flux d’historique FSEvents."
+            "value" : "Sektora n’a pas pu démarrer le flux d’historique FSEvents."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non ha potuto avviare il flusso della cronologia di FSEvents."
+            "value" : "Sektora non ha potuto avviare il flusso della cronologia di FSEvents."
           }
         },
         "ja" : {
@@ -23068,48 +23068,48 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не удалось запустить поток истории FSEvents."
+            "value" : "Sektora не удалось запустить поток истории FSEvents."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 无法启动 FSEvents 历史记录流。"
+            "value" : "Sektora 无法启动 FSEvents 历史记录流。"
           }
         }
       }
     },
-    "Radix could not verify the current identity for %@: %@" : {
+    "Sektora could not verify the current identity for %@: %@" : {
       "comment" : "Safety error shown when the current file identity cannot be verified.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix konnte die aktuelle Identität für %@ nicht überprüfen: %@"
+            "value" : "Sektora konnte die aktuelle Identität für %@ nicht überprüfen: %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix could not verify the current identity for %1$@: %2$@"
+            "value" : "Sektora could not verify the current identity for %1$@: %2$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no pudo verificar la identidad actual de %@: %@"
+            "value" : "Sektora no pudo verificar la identidad actual de %@: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix n’a pas pu vérifier l’identité actuelle de %@ : %@"
+            "value" : "Sektora n’a pas pu vérifier l’identité actuelle de %@ : %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non ha potuto verificare l'identità corrente per %1$@: %2$@"
+            "value" : "Sektora non ha potuto verificare l'identità corrente per %1$@: %2$@"
           }
         },
         "ja" : {
@@ -23121,42 +23121,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не удалось проверить текущую идентичность %1$@: %2$@"
+            "value" : "Sektora не удалось проверить текущую идентичность %1$@: %2$@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 无法验证 %@ 的当前身份：%@"
+            "value" : "Sektora 无法验证 %@ 的当前身份：%@"
           }
         }
       }
     },
-    "Radix could not verify the scanned identity for %@. Rescan the item and try again." : {
+    "Sektora could not verify the scanned identity for %@. Rescan the item and try again." : {
       "comment" : "Safety error shown when a scanned file identity cannot be verified.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix konnte die beim Scan erfasste Identität von %@ nicht bestätigen. Scannen Sie das Element erneut und versuchen Sie es noch einmal."
+            "value" : "Sektora konnte die beim Scan erfasste Identität von %@ nicht bestätigen. Scannen Sie das Element erneut und versuchen Sie es noch einmal."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no pudo verificar la identidad de %@ registrada durante el análisis. Vuelve a analizar el elemento e inténtalo de nuevo."
+            "value" : "Sektora no pudo verificar la identidad de %@ registrada durante el análisis. Vuelve a analizar el elemento e inténtalo de nuevo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix n’a pas pu vérifier l’identité de %@ enregistrée lors de l’analyse. Analysez à nouveau l’élément, puis réessayez."
+            "value" : "Sektora n’a pas pu vérifier l’identité de %@ enregistrée lors de l’analyse. Analysez à nouveau l’élément, puis réessayez."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non ha potuto verificare l’identità di %@ registrata durante la scansione. Scansiona di nuovo l’elemento e riprova."
+            "value" : "Sektora non ha potuto verificare l’identità di %@ registrata durante la scansione. Scansiona di nuovo l’elemento e riprova."
           }
         },
         "ja" : {
@@ -23168,41 +23168,41 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не удалось подтвердить идентификатор %@, полученный при сканировании. Просканируйте объект ещё раз и повторите попытку."
+            "value" : "Sektora не удалось подтвердить идентификатор %@, полученный при сканировании. Просканируйте объект ещё раз и повторите попытку."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 无法验证扫描时记录的 %@ 的标识。请重新扫描该项目后再试。"
+            "value" : "Sektora 无法验证扫描时记录的 %@ 的标识。请重新扫描该项目后再试。"
           }
         }
       }
     },
-    "Radix couldn’t safely apply the recent changes." : {
+    "Sektora couldn’t safely apply the recent changes." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix konnte die letzten Änderungen nicht sicher übernehmen."
+            "value" : "Sektora konnte die letzten Änderungen nicht sicher übernehmen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no pudo aplicar de forma segura los cambios recientes."
+            "value" : "Sektora no pudo aplicar de forma segura los cambios recientes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix n’a pas pu appliquer les modifications récentes en toute sécurité."
+            "value" : "Sektora n’a pas pu appliquer les modifications récentes en toute sécurité."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non ha potuto applicare in modo sicuro le modifiche recenti."
+            "value" : "Sektora non ha potuto applicare in modo sicuro le modifiche recenti."
           }
         },
         "ja" : {
@@ -23214,42 +23214,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не удалось безопасно применить последние изменения."
+            "value" : "Sektora не удалось безопасно применить последние изменения."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 无法安全地应用最近的更改。"
+            "value" : "Sektora 无法安全地应用最近的更改。"
           }
         }
       }
     },
-    "Radix grouped this folder during the scan. Expand it to inspect individual items." : {
+    "Sektora grouped this folder during the scan. Expand it to inspect individual items." : {
       "comment" : "Inspector explanation for a summarized folder.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix hat diesen Ordner beim Scan zusammengefasst. Erweitern Sie ihn, um einzelne Elemente zu prüfen."
+            "value" : "Sektora hat diesen Ordner beim Scan zusammengefasst. Erweitern Sie ihn, um einzelne Elemente zu prüfen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix agrupó esta carpeta durante el análisis. Expándela para inspeccionar los elementos individuales."
+            "value" : "Sektora agrupó esta carpeta durante el análisis. Expándela para inspeccionar los elementos individuales."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix a regroupé ce dossier pendant l’analyse. Développez-le pour inspecter les éléments individuellement."
+            "value" : "Sektora a regroupé ce dossier pendant l’analyse. Développez-le pour inspecter les éléments individuellement."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix ha raggruppato questa cartella durante la scansione. Espandila per esaminare i singoli elementi."
+            "value" : "Sektora ha raggruppato questa cartella durante la scansione. Espandila per esaminare i singoli elementi."
           }
         },
         "ja" : {
@@ -23261,41 +23261,41 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Во время сканирования Radix сгруппировал содержимое этой папки. Разверните её, чтобы просмотреть отдельные объекты."
+            "value" : "Во время сканирования Sektora сгруппировал содержимое этой папки. Разверните её, чтобы просмотреть отдельные объекты."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 在扫描期间汇总了此文件夹。展开它即可检查各个项目。"
+            "value" : "Sektora 在扫描期间汇总了此文件夹。展开它即可检查各个项目。"
           }
         }
       }
     },
-    "Radix is scanning the entire location to ensure accurate results." : {
+    "Sektora is scanning the entire location to ensure accurate results." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix scannt den gesamten Speicherort, um genaue Ergebnisse zu gewährleisten."
+            "value" : "Sektora scannt den gesamten Speicherort, um genaue Ergebnisse zu gewährleisten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix está analizando toda la ubicación para garantizar resultados precisos."
+            "value" : "Sektora está analizando toda la ubicación para garantizar resultados precisos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix analyse l’emplacement entier afin de garantir des résultats exacts."
+            "value" : "Sektora analyse l’emplacement entier afin de garantir des résultats exacts."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix sta analizzando l’intera posizione per garantire risultati accurati."
+            "value" : "Sektora sta analizzando l’intera posizione per garantire risultati accurati."
           }
         },
         "ja" : {
@@ -23307,142 +23307,142 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix сканирует всё расположение, чтобы обеспечить точность результатов."
+            "value" : "Sektora сканирует всё расположение, чтобы обеспечить точность результатов."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 正在扫描整个位置，以确保结果准确。"
+            "value" : "Sektora 正在扫描整个位置，以确保结果准确。"
           }
         }
       }
     },
-    "Radix Scan" : {
+    "Sektora Scan" : {
       "comment" : "Fallback filename for an exported scan.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix-Scan"
+            "value" : "Sektora-Scan"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix Scan"
+            "value" : "Sektora Scan"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Análisis de Radix"
+            "value" : "Análisis de Sektora"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Analyse Radix"
+            "value" : "Analyse Sektora"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scansione Radix"
+            "value" : "Scansione Sektora"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radixスキャン"
+            "value" : "Sektoraスキャン"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сканирование Radix"
+            "value" : "Сканирование Sektora"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 扫描"
+            "value" : "Sektora 扫描"
           }
         }
       }
     },
-    "Radix scan snapshot integrity check failed: %@" : {
+    "Sektora scan snapshot integrity check failed: %@" : {
       "comment" : "Error shown when an imported snapshot fails its integrity check.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Integritätsprüfung des Radix-Scan-Snapshots ist fehlgeschlagen: %@"
+            "value" : "Die Integritätsprüfung des Sektora-Scan-Snapshots ist fehlgeschlagen: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La comprobación de integridad de la instantánea de Radix falló: %@"
+            "value" : "La comprobación de integridad de la instantánea de Sektora falló: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La vérification d’intégrité de l’instantané Radix a échoué : %@"
+            "value" : "La vérification d’intégrité de l’instantané Sektora a échoué : %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Controllo di integrità dell'istantanea di scansione di Radix fallito: %@"
+            "value" : "Controllo di integrità dell'istantanea di scansione di Sektora fallito: %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radixスキャンスナップショットの整合性チェックに失敗しました：%@"
+            "value" : "Sektoraスキャンスナップショットの整合性チェックに失敗しました：%@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверка целостности снимка сканирования Radix не пройдена: %@"
+            "value" : "Проверка целостности снимка сканирования Sektora не пройдена: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 扫描快照完整性检查失败：%@"
+            "value" : "Sektora 扫描快照完整性检查失败：%@"
           }
         }
       }
     },
-    "Radix scanned the entire location." : {
+    "Sektora scanned the entire location." : {
       "comment" : "Result shown after an incremental rescan safely completed as a full scan.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix hat den gesamten Speicherort gescannt."
+            "value" : "Sektora hat den gesamten Speicherort gescannt."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix analizó toda la ubicación."
+            "value" : "Sektora analizó toda la ubicación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix a analysé l’emplacement entier."
+            "value" : "Sektora a analysé l’emplacement entier."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix ha analizzato l’intera posizione."
+            "value" : "Sektora ha analizzato l’intera posizione."
           }
         },
         "ja" : {
@@ -23454,48 +23454,48 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix просканировал всё расположение."
+            "value" : "Sektora просканировал всё расположение."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 已扫描整个位置。"
+            "value" : "Sektora 已扫描整个位置。"
           }
         }
       }
     },
-    "Radix scanned this package as a single item. To zoom into it, turn on “Expand packages” in Settings, then rescan this location." : {
+    "Sektora scanned this package as a single item. To zoom into it, turn on “Expand packages” in Settings, then rescan this location." : {
       "comment" : "Error explaining how to enable package expansion before zooming into a package.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix hat dieses Paket als einzelnes Element gescannt. Aktivieren Sie in den Einstellungen „Pakete aufklappen“ und scannen Sie diesen Speicherort erneut, um den Inhalt anzuzeigen."
+            "value" : "Sektora hat dieses Paket als einzelnes Element gescannt. Aktivieren Sie in den Einstellungen „Pakete aufklappen“ und scannen Sie diesen Speicherort erneut, um den Inhalt anzuzeigen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix scanned this package as a single item. To zoom into it, turn on “Expand packages” in Settings, then rescan this location."
+            "value" : "Sektora scanned this package as a single item. To zoom into it, turn on “Expand packages” in Settings, then rescan this location."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix analizó este paquete como un único elemento. Para ver su contenido, activa «Expandir paquetes» en Ajustes y vuelve a analizar esta ubicación."
+            "value" : "Sektora analizó este paquete como un único elemento. Para ver su contenido, activa «Expandir paquetes» en Ajustes y vuelve a analizar esta ubicación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix a analysé ce paquet comme un seul élément. Pour afficher son contenu, activez « Développer les paquets » dans Réglages, puis réanalysez cet emplacement."
+            "value" : "Sektora a analysé ce paquet comme un seul élément. Pour afficher son contenu, activez « Développer les paquets » dans Réglages, puis réanalysez cet emplacement."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix ha scansionato questo pacchetto come un singolo elemento. Per visualizzarne il contenuto, attiva “Espandi pacchetti” nelle Impostazioni, quindi esegui nuovamente la scansione di questa posizione."
+            "value" : "Sektora ha scansionato questo pacchetto come un singolo elemento. Per visualizzarne il contenuto, attiva “Espandi pacchetti” nelle Impostazioni, quindi esegui nuovamente la scansione di questa posizione."
           }
         },
         "ja" : {
@@ -23507,18 +23507,18 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix просканировал этот пакет как единый объект. Чтобы открыть его содержимое на карте, включите «Разворачивать пакеты» в настройках и повторно просканируйте это расположение."
+            "value" : "Sektora просканировал этот пакет как единый объект. Чтобы открыть его содержимое на карте, включите «Разворачивать пакеты» в настройках и повторно просканируйте это расположение."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 将此软件包作为单个项目扫描。若要查看其内容，请在“设置”中打开“展开软件包”，然后重新扫描此位置。"
+            "value" : "Sektora 将此软件包作为单个项目扫描。若要查看其内容，请在“设置”中打开“展开软件包”，然后重新扫描此位置。"
           }
         }
       }
     },
-    "Radix scanned this package before package contents were expanded. Rescan this location to zoom into it." : {
+    "Sektora scanned this package before package contents were expanded. Rescan this location to zoom into it." : {
       "comment" : "Error shown when a package needs to be rescanned after enabling package expansion.",
       "localizations" : {
         "de" : {
@@ -23530,19 +23530,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix analizó este paquete antes de expandir su contenido. Vuelve a analizar esta ubicación para acercarte."
+            "value" : "Sektora analizó este paquete antes de expandir su contenido. Vuelve a analizar esta ubicación para acercarte."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix a analysé ce paquet avant d’en développer le contenu. Réanalysez cet emplacement pour zoomer dessus."
+            "value" : "Sektora a analysé ce paquet avant d’en développer le contenu. Réanalysez cet emplacement pour zoomer dessus."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix ha scansionato questo pacchetto prima che il contenuto del pacchetto venisse espanso. Esegui nuovamente la scansione di questa posizione per ingrandirlo."
+            "value" : "Sektora ha scansionato questo pacchetto prima che il contenuto del pacchetto venisse espanso. Esegui nuovamente la scansione di questa posizione per ingrandirlo."
           }
         },
         "ja" : {
@@ -23554,42 +23554,42 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix просканировал этот пакет до включения разворачивания содержимого. Повторно просканируйте это расположение, чтобы открыть пакет на карте."
+            "value" : "Sektora просканировал этот пакет до включения разворачивания содержимого. Повторно просканируйте это расположение, чтобы открыть пакет на карте."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 在展开软件包内容前扫描了此软件包。请重新扫描此位置以缩放查看。"
+            "value" : "Sektora 在展开软件包内容前扫描了此软件包。请重新扫描此位置以缩放查看。"
           }
         }
       }
     },
-    "Radix will ask macOS to move %@ to the Trash." : {
+    "Sektora will ask macOS to move %@ to the Trash." : {
       "comment" : "Confirmation message for moving one selected item to the Trash.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix wird macOS auffordern, %@ in den Papierkorb zu bewegen."
+            "value" : "Sektora wird macOS auffordern, %@ in den Papierkorb zu bewegen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix pedirá a macOS que mueva %@ a la papelera."
+            "value" : "Sektora pedirá a macOS que mueva %@ a la papelera."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix demandera à macOS de placer %@ dans la corbeille."
+            "value" : "Sektora demandera à macOS de placer %@ dans la corbeille."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix chiederà a macOS di spostare %@ nel Cestino."
+            "value" : "Sektora chiederà a macOS di spostare %@ nel Cestino."
           }
         },
         "ja" : {
@@ -23601,48 +23601,48 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix попросит macOS переместить %@ в Корзину."
+            "value" : "Sektora попросит macOS переместить %@ в Корзину."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 将请求 macOS 将 %@ 移到废纸篓。"
+            "value" : "Sektora 将请求 macOS 将 %@ 移到废纸篓。"
           }
         }
       }
     },
-    "Radix will ask macOS to move %lld selected items to the Trash:\n%@%@" : {
+    "Sektora will ask macOS to move %lld selected items to the Trash:\n%@%@" : {
       "comment" : "Confirmation message listing multiple selected items that will be moved to the Trash.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix wird macOS auffordern, die %lld ausgewählten Elemente in den Papierkorb zu bewegen:\n%@%@"
+            "value" : "Sektora wird macOS auffordern, die %lld ausgewählten Elemente in den Papierkorb zu bewegen:\n%@%@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix will ask macOS to move %1$lld selected items to the Trash:\n%2$@%3$@"
+            "value" : "Sektora will ask macOS to move %1$lld selected items to the Trash:\n%2$@%3$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix pedirá a macOS que mueva %lld elementos seleccionados a la papelera:\n%@%@"
+            "value" : "Sektora pedirá a macOS que mueva %lld elementos seleccionados a la papelera:\n%@%@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix demandera à macOS de placer %lld éléments sélectionnés dans la corbeille :\n%@%@"
+            "value" : "Sektora demandera à macOS de placer %lld éléments sélectionnés dans la corbeille :\n%@%@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix chiederà a macOS di spostare %1$lld elementi selezionati nel Cestino:\n%2$@%3$@"
+            "value" : "Sektora chiederà a macOS di spostare %1$lld elementi selezionati nel Cestino:\n%2$@%3$@"
           }
         },
         "ja" : {
@@ -23657,25 +23657,25 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Radix попросит macOS переместить %1$lld выбранных объекта в Корзину:\n%2$@%3$@"
+                  "value" : "Sektora попросит macOS переместить %1$lld выбранных объекта в Корзину:\n%2$@%3$@"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Radix попросит macOS переместить %1$lld выбранных объектов в Корзину:\n%2$@%3$@"
+                  "value" : "Sektora попросит macOS переместить %1$lld выбранных объектов в Корзину:\n%2$@%3$@"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Radix попросит macOS переместить %1$lld выбранный объект в Корзину:\n%2$@%3$@"
+                  "value" : "Sektora попросит macOS переместить %1$lld выбранный объект в Корзину:\n%2$@%3$@"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Radix попросит macOS переместить %1$lld выбранных объекта в Корзину:\n%2$@%3$@"
+                  "value" : "Sektora попросит macOS переместить %1$lld выбранных объекта в Корзину:\n%2$@%3$@"
                 }
               }
             }
@@ -23684,36 +23684,36 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 将请求 macOS 将 %lld 个所选项目移到废纸篓：\n%@%@"
+            "value" : "Sektora 将请求 macOS 将 %lld 个所选项目移到废纸篓：\n%@%@"
           }
         }
       }
     },
-    "Radix will not move the protected location at %@ to the Trash." : {
+    "Sektora will not move the protected location at %@ to the Trash." : {
       "comment" : "Safety error shown when a protected scan root is selected for deletion.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix kann den geschützten Speicherort %@ nicht in den Papierkorb bewegen."
+            "value" : "Sektora kann den geschützten Speicherort %@ nicht in den Papierkorb bewegen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix no moverá la ubicación protegida de %@ a la papelera."
+            "value" : "Sektora no moverá la ubicación protegida de %@ a la papelera."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix ne placera pas l’emplacement protégé de %@ dans la corbeille."
+            "value" : "Sektora ne placera pas l’emplacement protégé de %@ dans la corbeille."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix non sposterà la posizione protetta in %@ nel Cestino."
+            "value" : "Sektora non sposterà la posizione protetta in %@ nel Cestino."
           }
         },
         "ja" : {
@@ -23725,13 +23725,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix не будет перемещать защищённое расположение %@ в Корзину."
+            "value" : "Sektora не будет перемещать защищённое расположение %@ в Корзину."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 不会将 %@ 处的受保护位置移到废纸篓。"
+            "value" : "Sektora 不会将 %@ 处的受保护位置移到废纸篓。"
           }
         }
       }
@@ -30543,49 +30543,49 @@
         }
       }
     },
-    "Some selected files may share APFS storage. Allocated totals reflect Radix’s storage attribution and may differ from the space reclaimed by deletion." : {
+    "Some selected files may share APFS storage. Allocated totals reflect Sektora’s storage attribution and may differ from the space reclaimed by deletion." : {
       "comment" : "Inspector explanation for a multiple selection containing files with shared APFS storage.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einige ausgewählte Dateien nutzen möglicherweise gemeinsam APFS-Speicher. Die Summen für „Zugewiesen“ basieren auf der Speicherzuordnung von Radix und können vom durch Löschen freigegebenen Speicherplatz abweichen."
+            "value" : "Einige ausgewählte Dateien nutzen möglicherweise gemeinsam APFS-Speicher. Die Summen für „Zugewiesen“ basieren auf der Speicherzuordnung von Sektora und können vom durch Löschen freigegebenen Speicherplatz abweichen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es posible que algunos archivos seleccionados compartan almacenamiento APFS. Los totales asignados reflejan la atribución de almacenamiento de Radix y pueden diferir del espacio recuperado al eliminarlos."
+            "value" : "Es posible que algunos archivos seleccionados compartan almacenamiento APFS. Los totales asignados reflejan la atribución de almacenamiento de Sektora y pueden diferir del espacio recuperado al eliminarlos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certains fichiers sélectionnés peuvent partager du stockage APFS. Les totaux alloués reflètent l’attribution du stockage par Radix et peuvent différer de l’espace récupéré après suppression."
+            "value" : "Certains fichiers sélectionnés peuvent partager du stockage APFS. Les totaux alloués reflètent l’attribution du stockage par Sektora et peuvent différer de l’espace récupéré après suppression."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alcuni file selezionati potrebbero condividere spazio APFS. I totali allocati riflettono l’attribuzione dello spazio di Radix e potrebbero differire dallo spazio recuperato con l’eliminazione."
+            "value" : "Alcuni file selezionati potrebbero condividere spazio APFS. I totali allocati riflettono l’attribuzione dello spazio di Sektora e potrebbero differire dallo spazio recuperato con l’eliminazione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択したファイルの一部はAPFSストレージを共有している可能性があります。割り当てサイズの合計はRadixの集計方式に基づくため、削除によって解放される容量とは異なる場合があります。"
+            "value" : "選択したファイルの一部はAPFSストレージを共有している可能性があります。割り当てサイズの合計はSektoraの集計方式に基づくため、削除によって解放される容量とは異なる場合があります。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Некоторые выбранные файлы могут совместно использовать хранилище APFS. Итоговое занятое место отражает способ учёта Radix и может отличаться от объёма, который фактически освободится после удаления."
+            "value" : "Некоторые выбранные файлы могут совместно использовать хранилище APFS. Итоговое занятое место отражает способ учёта Sektora и может отличаться от объёма, который фактически освободится после удаления."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "部分所选文件可能共享 APFS 存储空间。“已分配”总计反映 Radix 的存储归属计算，可能与删除后释放的空间不同。"
+            "value" : "部分所选文件可能共享 APFS 存储空间。“已分配”总计反映 Sektora 的存储归属计算，可能与删除后释放的空间不同。"
           }
         }
       }
@@ -32919,49 +32919,49 @@
         }
       }
     },
-    "The Radix scan snapshot package is invalid: %@" : {
+    "The Sektora scan snapshot package is invalid: %@" : {
       "comment" : "Error shown when an imported snapshot package is malformed.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Radix-Scan-Snapshot-Paket ist ungültig: %@"
+            "value" : "Das Sektora-Scan-Snapshot-Paket ist ungültig: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El paquete de instantánea de análisis de Radix no es válido: %@"
+            "value" : "El paquete de instantánea de análisis de Sektora no es válido: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le paquet d’instantané d’analyse Radix est invalide : %@"
+            "value" : "Le paquet d’instantané d’analyse Sektora est invalide : %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il pacchetto dell'istantanea di scansione di Radix non è valido: %@"
+            "value" : "Il pacchetto dell'istantanea di scansione di Sektora non è valido: %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radixスキャンスナップショットのパッケージが無効です：%@"
+            "value" : "Sektoraスキャンスナップショットのパッケージが無効です：%@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пакет снимка сканирования Radix недопустим: %@"
+            "value" : "Пакет снимка сканирования Sektora недопустим: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 扫描快照软件包无效：%@"
+            "value" : "Sektora 扫描快照软件包无效：%@"
           }
         }
       }
@@ -33106,30 +33106,30 @@
         }
       }
     },
-    "The scan location changed while Radix was checking it." : {
+    "The scan location changed while Sektora was checking it." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Scanort hat sich geändert, während Radix ihn geprüft hat."
+            "value" : "Der Scanort hat sich geändert, während Sektora ihn geprüft hat."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La ubicación del análisis cambió mientras Radix la comprobaba."
+            "value" : "La ubicación del análisis cambió mientras Sektora la comprobaba."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’emplacement d’analyse a changé pendant que Radix le vérifiait."
+            "value" : "L’emplacement d’analyse a changé pendant que Sektora le vérifiait."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La posizione della scansione è cambiata mentre Radix la controllava."
+            "value" : "La posizione della scansione è cambiata mentre Sektora la controllava."
           }
         },
         "ja" : {
@@ -33141,13 +33141,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Расположение сканирования изменилось во время проверки Radix."
+            "value" : "Расположение сканирования изменилось во время проверки Sektora."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 检查扫描位置时，该位置发生了变化。"
+            "value" : "Sektora 检查扫描位置时，该位置发生了变化。"
           }
         }
       }
@@ -33487,55 +33487,55 @@
         }
       }
     },
-    "These sample files were created for the Radix tour." : {
+    "These sample files were created for the Sektora tour." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese Beispieldateien wurden für die Radix-Tour erstellt."
+            "value" : "Diese Beispieldateien wurden für die Sektora-Tour erstellt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "These sample files were created for the Radix tour."
+            "value" : "These sample files were created for the Sektora tour."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estos archivos de ejemplo se han creado para la visita de Radix."
+            "value" : "Estos archivos de ejemplo se han creado para la visita de Sektora."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ces fichiers d’exemple ont été créés pour la visite guidée de Radix."
+            "value" : "Ces fichiers d’exemple ont été créés pour la visite guidée de Sektora."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questi file di esempio sono stati creati per il tour di Radix."
+            "value" : "Questi file di esempio sono stati creati per il tour di Sektora."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "これらのサンプルファイルはRadixのツアー用に作成されました。"
+            "value" : "これらのサンプルファイルはSektoraのツアー用に作成されました。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Эти тестовые файлы созданы для обзора Radix."
+            "value" : "Эти тестовые файлы созданы для обзора Sektora."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这些示例文件是为 Radix 导览创建的。"
+            "value" : "这些示例文件是为 Sektora 导览创建的。"
           }
         }
       }
@@ -34991,96 +34991,96 @@
         }
       }
     },
-    "Unsupported Radix scan snapshot format: %@." : {
+    "Unsupported Sektora scan snapshot format: %@." : {
       "comment" : "Error shown when an imported snapshot uses an unknown format.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nicht unterstütztes Radix-Scan-Snapshot-Format: %@."
+            "value" : "Nicht unterstütztes Sektora-Scan-Snapshot-Format: %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Formato de instantánea de análisis de Radix no compatible: %@."
+            "value" : "Formato de instantánea de análisis de Sektora no compatible: %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Format d’instantané d’analyse Radix non pris en charge : %@."
+            "value" : "Format d’instantané d’analyse Sektora non pris en charge : %@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Formato dell'istantanea di scansione di Radix non supportato: %@."
+            "value" : "Formato dell'istantanea di scansione di Sektora non supportato: %@."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未対応のRadixスキャンスナップショット形式です：%@。"
+            "value" : "未対応のSektoraスキャンスナップショット形式です：%@。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Неподдерживаемый формат снимка сканирования Radix: %@."
+            "value" : "Неподдерживаемый формат снимка сканирования Sektora: %@."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不支持的 Radix 扫描快照格式：%@。"
+            "value" : "不支持的 Sektora 扫描快照格式：%@。"
           }
         }
       }
     },
-    "Unsupported Radix scan snapshot version: %lld." : {
+    "Unsupported Sektora scan snapshot version: %lld." : {
       "comment" : "Error shown when an imported snapshot uses an unsupported version.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nicht unterstützte Version des Radix-Scan-Snapshots: %lld."
+            "value" : "Nicht unterstützte Version des Sektora-Scan-Snapshots: %lld."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versión de instantánea de análisis de Radix no compatible: %lld."
+            "value" : "Versión de instantánea de análisis de Sektora no compatible: %lld."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Version d’instantané d’analyse Radix non prise en charge : %lld."
+            "value" : "Version d’instantané d’analyse Sektora non prise en charge : %lld."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Versione dell'istantanea di scansione di Radix non supportata: %lld."
+            "value" : "Versione dell'istantanea di scansione di Sektora non supportata: %lld."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未対応のRadixスキャンスナップショットバージョンです：%lld。"
+            "value" : "未対応のSektoraスキャンスナップショットバージョンです：%lld。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Неподдерживаемая версия снимка сканирования Radix: %lld."
+            "value" : "Неподдерживаемая версия снимка сканирования Sektora: %lld."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "不支持的 Radix 扫描快照版本：%lld。"
+            "value" : "不支持的 Sektora 扫描快照版本：%lld。"
           }
         }
       }
@@ -35964,48 +35964,48 @@
         }
       }
     },
-    "Why Radix is performing a complete scan" : {
+    "Why Sektora is performing a complete scan" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Warum Radix einen vollständigen Scan durchführt"
+            "value" : "Warum Sektora einen vollständigen Scan durchführt"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Por qué Radix está realizando un análisis completo"
+            "value" : "Por qué Sektora está realizando un análisis completo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pourquoi Radix effectue une analyse complète"
+            "value" : "Pourquoi Sektora effectue une analyse complète"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perché Radix sta eseguendo una scansione completa"
+            "value" : "Perché Sektora sta eseguendo una scansione completa"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radixが全体をスキャンしている理由"
+            "value" : "Sektoraが全体をスキャンしている理由"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Почему Radix выполняет полное сканирование"
+            "value" : "Почему Sektora выполняет полное сканирование"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 为什么要进行完整扫描"
+            "value" : "Sektora 为什么要进行完整扫描"
           }
         }
       }
@@ -40774,106 +40774,106 @@
         }
       }
     },
-    "Radix Health" : {
+    "Sektora Health" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix-Zustand"
+            "value" : "Sektora-Zustand"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix Health"
+            "value" : "Sektora Health"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estado de Radix"
+            "value" : "Estado de Sektora"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "État Radix"
+            "value" : "État Sektora"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stato Radix"
+            "value" : "Stato Sektora"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radixヘルス"
+            "value" : "Sektoraヘルス"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Состояние Radix"
+            "value" : "Состояние Sektora"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 健康状态"
+            "value" : "Sektora 健康状态"
           }
         }
       }
     },
-    "Radix looks for models, caches and app data from tools like Ollama, LM Studio and Cursor." : {
+    "Sektora looks for models, caches and app data from tools like Ollama, LM Studio and Cursor." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix sucht nach Modellen, Caches und App-Daten von Tools wie Ollama, LM Studio und Cursor."
+            "value" : "Sektora sucht nach Modellen, Caches und App-Daten von Tools wie Ollama, LM Studio und Cursor."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix looks for models, caches and app data from tools like Ollama, LM Studio and Cursor."
+            "value" : "Sektora looks for models, caches and app data from tools like Ollama, LM Studio and Cursor."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix busca modelos, cachés y datos de aplicaciones de herramientas como Ollama, LM Studio y Cursor."
+            "value" : "Sektora busca modelos, cachés y datos de aplicaciones de herramientas como Ollama, LM Studio y Cursor."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix recherche les modèles, caches et données d'applications d'outils comme Ollama, LM Studio et Cursor."
+            "value" : "Sektora recherche les modèles, caches et données d'applications d'outils comme Ollama, LM Studio et Cursor."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix cerca modelli, cache e dati delle app di strumenti come Ollama, LM Studio e Cursor."
+            "value" : "Sektora cerca modelli, cache e dati delle app di strumenti come Ollama, LM Studio e Cursor."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "RadixはOllama、LM Studio、Cursorなどのツールのモデル、キャッシュ、アプリデータを探します。"
+            "value" : "SektoraはOllama、LM Studio、Cursorなどのツールのモデル、キャッシュ、アプリデータを探します。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix ищет модели, кэши и данные приложений таких инструментов, как Ollama, LM Studio и Cursor."
+            "value" : "Sektora ищет модели, кэши и данные приложений таких инструментов, как Ollama, LM Studio и Cursor."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radix 会查找 Ollama、LM Studio、Cursor 等工具的模型、缓存和应用数据。"
+            "value" : "Sektora 会查找 Ollama、LM Studio、Cursor 等工具的模型、缓存和应用数据。"
           }
         }
       }
@@ -41349,54 +41349,54 @@
         }
       }
     },
-    "Scan in Radix" : {
+    "Scan in Sektora" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Radix scannen"
+            "value" : "In Sektora scannen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scan in Radix"
+            "value" : "Scan in Sektora"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escanear en Radix"
+            "value" : "Escanear en Sektora"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Analyser dans Radix"
+            "value" : "Analyser dans Sektora"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scansiona in Radix"
+            "value" : "Scansiona in Sektora"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Radixでスキャン"
+            "value" : "Sektoraでスキャン"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сканировать в Radix"
+            "value" : "Сканировать в Sektora"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在 Radix 中扫描"
+            "value" : "在 Sektora 中扫描"
           }
         }
       }

@@ -1,14 +1,14 @@
 <div align="center">
-  <img src="./icon.png" alt="Radix" width="220">
+  <img src="./icon.png" alt="Sektora" width="220">
 </div>
 
-<h1 align="center">Radix</h1>
+<h1 align="center">Sektora</h1>
 
-A fast, native macOS disk space analyzer that makes crowded drives easy to understand. Scan folders and volumes, explore where your storage is going, compare results over time, and safely clean up — all without leaving the app. Visit the [Radix website](https://tryradix.app) to learn more!
+A fast, native macOS disk space analyzer that makes crowded drives easy to understand. Scan folders and volumes, explore where your storage is going, compare results over time, and safely clean up — all without leaving the app.
 
-## Why Radix?
+## Why Sektora?
 
-Storage fills up quietly. Radix makes it obvious where it went — no Terminal commands, no waiting through scans that crawl forever. Point it at a folder, sit back, and explore a clean visual breakdown of directories and files.
+Storage fills up quietly. Sektora makes it obvious where it went — no Terminal commands, no waiting through scans that crawl forever. Point it at a folder, sit back, and explore a clean visual breakdown of directories and files.
 
 It's built with Swift and SwiftUI, designed to feel like a natural part of macOS.
 
@@ -20,7 +20,7 @@ Switch between **sunburst** and **treemap** views to understand how space is dis
 
 |                                  Sunburst                                  |                                 Treemap                                  |
 | :------------------------------------------------------------------------: | :----------------------------------------------------------------------: |
-| ![Radix sunburst disk-usage visualization](docs/images/radix-sunburst.png) | ![Radix treemap disk-usage visualization](docs/images/radix-treemap.png) |
+| ![Sunburst disk-usage visualization](docs/images/radix-sunburst.png) | ![Treemap disk-usage visualization](docs/images/radix-treemap.png) |
 
 ### Browse and Search
 
@@ -30,7 +30,7 @@ Use the sortable file browser to inspect items, search the current focus or the 
 
 Compare two scans to see which files and folders grew, shrank, appeared, or disappeared.
 
-![Radix scan comparison showing files and folders that changed over time](docs/images/radix-scan-comparison.png)
+![Scan comparison showing files and folders that changed over time](docs/images/radix-scan-comparison.png)
 
 ### Review Cleanup Candidates
 
@@ -57,25 +57,16 @@ To keep a history of full scans and rescans, [turn on snapshot autosave](docs/sn
 - APFS-aware storage accounting that avoids double-counting full clones and detects partial clones
 - Welcome flow with an onboarding and an interactive tour of the app
 - Available in English, German, Spanish, French, Italian, Japanese, Russian, and Simplified Chinese
-- Automatic updates powered by [Sparkle](https://sparkle-project.org/)
 
 ### Privacy & Permissions
 
-Radix works out of the box on any folder you can already access. For some folders, the app may require **Full Disk Access**. Radix detects when files are skipped due to permissions and guides you through enabling them in System Settings.
+Sektora works out of the box on any folder you can already access. For some folders, the app may require **Full Disk Access**. Sektora detects when files are skipped due to permissions and guides you through enabling them in System Settings.
 
 ## Installation
 
-Radix requires **macOS Sonoma 14 or later**.
+Sektora requires **macOS Sonoma 14 or later**.
 
-### Homebrew
-
-```bash
-brew install --cask radix
-```
-
-### Manual Installation
-
-Download the latest version from [Releases](https://github.com/colinvkim/Radix/releases/latest) or the [Radix website](https://tryradix.app), then drag Radix into your Applications folder.
+Download the latest version from [Releases](https://github.com/edgardmello/Sektora/releases/latest), then drag Sektora into your Applications folder.
 
 ## Developer Documentation
 
@@ -84,14 +75,14 @@ Download the latest version from [Releases](https://github.com/colinvkim/Radix/r
 
 ## Building from Source
 
-Building the Radix app requires **Xcode 27 or later**. The Swift package
+Building the Sektora app requires **Xcode 27 or later**. The Swift package
 requires Swift 6.2 or later.
 
 Clone the repository and run the Swift package tests:
 
 ```bash
-git clone https://github.com/colinvkim/Radix.git
-cd Radix
+git clone https://github.com/edgardmello/Sektora.git
+cd Sektora
 swift test
 ```
 
@@ -106,12 +97,14 @@ xcodebuild \
   build
 ```
 
+The Xcode target and scheme are still named `Radix`; the built product is `Sektora.app`.
+
 The SwiftPM package contains `RadixCore` and its Swift Testing suite. The shared Xcode scheme runs the same core tests: use **Product → Test** (Cmd-U), or replace `build` with `test` in the command above.
 
 ## Project Structure
 
 ```text
-Radix/
+Sektora/
 ├── Radix/                    # App and core source code
 │   ├── App/                  # App entry point, commands, and window management
 │   ├── Models/               # Scan targets, node records, snapshots, and safety models
@@ -142,7 +135,7 @@ Radix/
   snapshots. Format v5 losslessly compresses the large node and topology
   sections with LZFSE while retaining v3/v4 import compatibility.
 - Sunburst and treemap services separate layout and interaction models from their SwiftUI presentation.
-- `RadixCore` has no external Swift package dependencies. The app uses Sparkle for updates.
+- `RadixCore` has no external Swift package dependencies. The app integrates [Sparkle](https://sparkle-project.org/) for updates; automatic checks stay disabled until an update feed is configured.
 
 </details>
 
@@ -159,4 +152,4 @@ Use [Conventional Commits](https://www.conventionalcommits.org/) for commit mess
 
 ## License
 
-Radix is available under the [MIT License](LICENSE).
+Sektora is available under the [MIT License](LICENSE). It is a fork of [Radix](https://github.com/colinvkim/Radix) by Colin Kim; the original copyright and license notice are retained in `LICENSE`.

@@ -215,21 +215,21 @@ nonisolated enum ScanArchiveError: LocalizedError, Equatable {
         case .incompleteSnapshot:
             return String(localized: "Only complete scans can be exported.", comment: "Error shown when exporting a scan that is still in progress.")
         case .invalidArchivePackage(let detail):
-            return String(localized: "The Radix scan snapshot package is invalid: \(detail)", comment: "Error shown when an imported snapshot package is malformed.")
+            return String(localized: "The Sektora scan snapshot package is invalid: \(detail)", comment: "Error shown when an imported snapshot package is malformed.")
         case .unsupportedFormat(let format):
-            return String(localized: "Unsupported Radix scan snapshot format: \(format).", comment: "Error shown when an imported snapshot uses an unknown format.")
+            return String(localized: "Unsupported Sektora scan snapshot format: \(format).", comment: "Error shown when an imported snapshot uses an unknown format.")
         case .unsupportedVersion(let version):
-            return String(localized: "Unsupported Radix scan snapshot version: \(version).", comment: "Error shown when an imported snapshot uses an unsupported version.")
+            return String(localized: "Unsupported Sektora scan snapshot version: \(version).", comment: "Error shown when an imported snapshot uses an unsupported version.")
         case .manifest(let detail):
-            return String(localized: "Radix could not read the scan snapshot manifest: \(detail)", comment: "Error shown when an imported snapshot manifest cannot be read.")
+            return String(localized: "Sektora could not read the scan snapshot manifest: \(detail)", comment: "Error shown when an imported snapshot manifest cannot be read.")
         case .nodes(let detail):
-            return String(localized: "Radix could not read the scan snapshot node payload: \(detail)", comment: "Error shown when imported snapshot node data cannot be read.")
+            return String(localized: "Sektora could not read the scan snapshot node payload: \(detail)", comment: "Error shown when imported snapshot node data cannot be read.")
         case .topology(let detail):
-            return String(localized: "Radix could not read the scan snapshot topology: \(detail)", comment: "Error shown when imported snapshot tree topology cannot be read.")
+            return String(localized: "Sektora could not read the scan snapshot topology: \(detail)", comment: "Error shown when imported snapshot tree topology cannot be read.")
         case .integrity(let detail):
-            return String(localized: "Radix scan snapshot integrity check failed: \(detail)", comment: "Error shown when an imported snapshot fails its integrity check.")
+            return String(localized: "Sektora scan snapshot integrity check failed: \(detail)", comment: "Error shown when an imported snapshot fails its integrity check.")
         case .stats(let detail):
-            return String(localized: "Radix could not read the scan snapshot stats: \(detail)", comment: "Error shown when imported snapshot statistics cannot be read.")
+            return String(localized: "Sektora could not read the scan snapshot stats: \(detail)", comment: "Error shown when imported snapshot statistics cannot be read.")
         }
     }
 }
@@ -1067,7 +1067,7 @@ nonisolated struct ScanArchiveService: ScanArchiveServicing {
     private static func repairedStatsWarning(rootID: String) -> ScanWarning {
         ScanWarning(
             path: rootID,
-            message: String(localized: "Archive stats did not match node payload. Radix repaired totals during import.", comment: "Warning shown when imported archive statistics are repaired."),
+            message: String(localized: "Archive stats did not match node payload. Sektora repaired totals during import.", comment: "Warning shown when imported archive statistics are repaired."),
             category: .fileSystem
         )
     }

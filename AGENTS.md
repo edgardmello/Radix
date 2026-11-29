@@ -2,8 +2,10 @@
 
 ## Radix
 
-Radix is a native macOS 14+ disk-space analyzer built with Swift 6.2,
-SwiftUI, and Xcode 27+.
+Radix (shipping as **Sektora**) is a native macOS 14+ disk-space analyzer
+built with Swift 6.2, SwiftUI, and Xcode 27+. The Xcode target and scheme
+are still named `Radix`; the built product is `Sektora.app` (bundle id
+`com.edgardmello.Sektora`).
 
 ## Architecture and task routing
 
@@ -74,17 +76,17 @@ App build command:
 
 For routine manual testing with Computer Use:
 
-- Stop any other running Radix instances, then launch this checkout's exact
+- Stop any other running Sektora instances, then launch this checkout's exact
   Debug bundle:
 
-      open -n .build/xcode-derived-data/Build/Products/Debug/Radix.app
+      open -n .build/xcode-derived-data/Build/Products/Debug/Sektora.app
 
 - Use the full absolute path to that bundle for every Computer Use `app`
-  argument. Require exactly one running Radix instance before testing; the
+  argument. Require exactly one running Sektora instance before testing; the
   `open -n` command deliberately starts a new instance.
-- Never target the app as `Radix` or `com.colinkim.Radix`. Installed, archived,
-  release, and DerivedData builds share that identity, so generic lookup can
-  launch the wrong copy, including `/Applications/Radix.app`.
+- Never target the app as `Sektora` or `com.edgardmello.Sektora`. Installed,
+  archived, release, and DerivedData builds share that identity, so generic
+  lookup can launch the wrong copy, including `/Applications/Sektora.app`.
 
 When the test specifically requires LLDB, scheme launch arguments, sanitizers,
 or other Xcode diagnostics, start the shared scheme from the command line:

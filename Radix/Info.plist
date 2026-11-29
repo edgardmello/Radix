@@ -10,7 +10,7 @@
 				<string>radixscan</string>
 			</array>
 			<key>CFBundleTypeName</key>
-			<string>Radix Scan Snapshot</string>
+			<string>Sektora Scan Snapshot</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
@@ -21,14 +21,8 @@
 			</array>
 		</dict>
 	</array>
-	<key>SUFeedURL</key>
-	<string>https://tryradix.app/appcast.xml</string>
-	<key>SUPublicEDKey</key>
-	<string>p8XNK5WipyOCtLH5ETLxpulo1nc2aY7detwrhjxNKIs=</string>
 	<key>SUEnableAutomaticChecks</key>
-	<true/>
-	<key>SUScheduledCheckInterval</key>
-	<integer>86400</integer>
+	<false/>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>
@@ -37,7 +31,7 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Radix Discard Pile Drag Payload</string>
+			<string>Sektora Discard Pile Drag Payload</string>
 			<key>UTTypeIdentifier</key>
 			<string>dev.colinkim.radix.discard-pile-drag-payload</string>
 		</dict>
@@ -47,7 +41,7 @@
 				<string>com.apple.package</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Radix Scan Snapshot</string>
+			<string>Sektora Scan Snapshot</string>
 			<key>UTTypeIdentifier</key>
 			<string>dev.colinkim.radix.scan</string>
 			<key>UTTypeTagSpecification</key>

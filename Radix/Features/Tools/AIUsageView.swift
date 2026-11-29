@@ -99,7 +99,7 @@ struct AIUsageView: View {
                 "No AI Tool Data",
                 systemImage: "sparkles",
                 description: Text(
-                    "Radix looks for models, caches and app data from tools like Ollama, LM Studio and Cursor."
+                    "Sektora looks for models, caches and app data from tools like Ollama, LM Studio and Cursor."
                 )
             )
         }
@@ -340,7 +340,7 @@ private struct AIToolUsageCard: View {
                     Button("Reveal in Finder", systemImage: "folder") {
                         revealInFinder(location.url)
                     }
-                    Button("Scan in Radix", systemImage: "chart.pie") {
+                    Button("Scan in Sektora", systemImage: "chart.pie") {
                         scanFolder(location.url)
                     }
                 }
