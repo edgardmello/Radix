@@ -2214,7 +2214,9 @@ final class AppModel: ObservableObject {
         activeTool = tool
         sidebarModel.setActiveToolID(tool?.sidebarID)
         if tool == .aiUsage {
-            aiUsage.refresh()
+            if aiUsage.snapshot == nil {
+                aiUsage.refresh()
+            }
             aiUsage.startLiveUpdates()
         } else {
             aiUsage.stopLiveUpdates()

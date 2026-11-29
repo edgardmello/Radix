@@ -133,7 +133,9 @@ nonisolated enum AIUsageScanner {
     /// Sums allocated sizes while skipping locations nested inside another
     /// measured location of the same tool, so shared bytes count once.
     nonisolated static func nonNestedTotal(of locations: [AIUsageLocation]) -> Int64 {
-        let paths = locations.map { $0.url.standardizedFileURL.path }
+        // APFS is case-insensitive by default; compare lowercased so a
+        // parent/child pair differing only in case is not double counted.
+        let paths = locations.map { $0.url.standardizedFileURL.path.lowercased() }
         var total: Int64 = 0
         for (index, location) in locations.enumerated() {
             let path = paths[index]

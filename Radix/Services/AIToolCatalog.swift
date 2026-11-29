@@ -29,8 +29,6 @@ nonisolated struct AIToolDefinition: Equatable, Identifiable, Sendable {
     let processNames: [String]
     /// Executable-path fragments that identify the tool (compared case-insensitively).
     let pathFragments: [String]
-    /// Ports the tool's local server commonly listens on.
-    let knownPorts: [Int]
     let locations: [AIToolLocationDefinition]
 
     nonisolated init(
@@ -39,7 +37,6 @@ nonisolated struct AIToolDefinition: Equatable, Identifiable, Sendable {
         symbolName: String,
         processNames: [String] = [],
         pathFragments: [String] = [],
-        knownPorts: [Int] = [],
         locations: [AIToolLocationDefinition]
     ) {
         self.id = id
@@ -47,7 +44,6 @@ nonisolated struct AIToolDefinition: Equatable, Identifiable, Sendable {
         self.symbolName = symbolName
         self.processNames = processNames
         self.pathFragments = pathFragments
-        self.knownPorts = knownPorts
         self.locations = locations
     }
 }
@@ -61,7 +57,6 @@ nonisolated enum AIToolCatalog {
             symbolName: "cube.box",
             processNames: ["ollama"],
             pathFragments: ["/ollama.app/", "/ollama/"],
-            knownPorts: [11434],
             locations: [
                 .init(path: ".ollama/models", category: .models),
                 .init(path: ".ollama/logs", category: .caches)
@@ -73,7 +68,6 @@ nonisolated enum AIToolCatalog {
             symbolName: "shippingbox",
             processNames: ["lm studio", "lms"],
             pathFragments: ["/lm studio.app/"],
-            knownPorts: [1234],
             locations: [
                 .init(path: ".lmstudio/models", category: .models),
                 .init(path: ".cache/lm-studio", category: .caches),
@@ -155,7 +149,6 @@ nonisolated enum AIToolCatalog {
             symbolName: "tray.full",
             processNames: ["jan"],
             pathFragments: ["/jan.app/"],
-            knownPorts: [1337],
             locations: [
                 .init(path: "jan/models", category: .models),
                 .init(path: "Library/Application Support/Jan", category: .appData)
@@ -167,7 +160,6 @@ nonisolated enum AIToolCatalog {
             symbolName: "square.grid.3x3",
             processNames: ["gpt4all"],
             pathFragments: ["/gpt4all.app/"],
-            knownPorts: [4891],
             locations: [
                 .init(path: ".cache/gpt4all", category: .models),
                 .init(path: "Library/Application Support/nomic.ai/GPT4All", category: .appData)
@@ -187,7 +179,6 @@ nonisolated enum AIToolCatalog {
             symbolName: "cpu",
             processNames: ["llama-server", "llama-cli", "llamafile"],
             pathFragments: ["/llama.cpp/"],
-            knownPorts: [8080],
             locations: [
                 .init(path: ".cache/llama.cpp", category: .models)
             ]

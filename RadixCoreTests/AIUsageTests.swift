@@ -107,6 +107,21 @@ struct AIUsageScannerTests {
     }
 
     @Test
+    func testNonNestedTotalIsCaseInsensitive() {
+        // APFS default volumes are case-insensitive: a child differing only
+        // in case from its measured root must not be counted twice.
+        let root = AIUsageLocation(
+            toolID: "x", url: URL(filePath: "/Users/t/Library/Application Support/Cursor"),
+            category: .appData, allocatedSize: 1000, fileCount: 10
+        )
+        let nested = AIUsageLocation(
+            toolID: "x", url: URL(filePath: "/users/t/library/application support/cursor/cache"),
+            category: .caches, allocatedSize: 400, fileCount: 4
+        )
+        #expect(AIUsageScanner.nonNestedTotal(of: [root, nested]) == 1000)
+    }
+
+    @Test
     func testMatchProcessesPrefersPathEvidenceOverSharedName() {
         let desktop = SystemProcessInfo(
             pid: 101,

@@ -101,17 +101,10 @@ final class AIUsageModel: ObservableObject {
         liveUpdateTask = nil
     }
 
-    /// Updates process lists in place and adds tools that are running but have
-    /// no measured storage yet. Disk measurements are preserved.
-    nonisolated static func mergingProcesses(
-        _ matches: [String: [AIRunningProcess]],
-        into snapshot: AIUsageSnapshot
-    ) -> AIUsageSnapshot {
-        merging(tools: matches, mcp: [], cpuPercents: [:], into: snapshot)
-    }
-
-    /// Like `mergingProcesses`, but also carries MCP servers and per-process
-    /// CPU percentages computed from cumulative-time deltas.
+    /// Updates process lists in place, adds tools that are running but have
+    /// no measured storage yet, carries MCP servers and per-process CPU
+    /// percentages computed from cumulative-time deltas. Disk measurements
+    /// are preserved.
     nonisolated static func merging(
         tools: [String: [AIRunningProcess]],
         mcp: [AIRunningProcess],
