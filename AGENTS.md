@@ -103,3 +103,17 @@ debugger; the `-b` options leave Xcode in the background.
 - Consolidate mechanisms that enforce the same invariant, not those with merely similar shapes.
 - Before finishing, review the diff and touched code for redundant state, branches, abstractions, repeated work, duplicate tests, and opportunities to simplify data flow.
 - In performance-sensitive paths, look for repeated traversal, allocation, I/O, or main-actor work. Measure meaningful performance changes when practical.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live as GitHub issues in `edgardmello/Sektora`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root (created lazily by `/domain-modeling`). See `docs/agents/domain.md`.
