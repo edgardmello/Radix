@@ -9,6 +9,7 @@ struct FolderInsightsSheet: View {
     let onStart: () -> Void
     let onCancel: () -> Void
     let onTrash: (FolderInsightsSummary.Entry) -> Void
+    let onTrashSafe: ([FolderInsightsSummary.Entry]) -> Void
     let isReadOnly: Bool
 
     @State private var question = ""
@@ -107,6 +108,16 @@ struct FolderInsightsSheet: View {
                                 cardRow(card)
                             }
                         }
+                    }
+                    let safeEntries = result.cards.filter { $0.entry.risk == .safe }.map(\.entry)
+                    if !safeEntries.isEmpty && !isReadOnly {
+                        Button {
+                            onTrashSafe(safeEntries)
+                        } label: {
+                            Label("Move Safe Items to Trash", systemImage: "trash")
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.green)
                     }
                     followUpSection
                 }

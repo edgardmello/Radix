@@ -174,6 +174,7 @@ struct ContentView: View {
                         onStart: { appModel.folderInsights.explain(nodeID: request.nodeID, in: snapshot.treeStore) },
                         onCancel: { appModel.dismissFolderInsights() },
                         onTrash: { entry in appModel.trashFolderInsightItem(folderNodeID: request.nodeID, entry: entry) },
+                        onTrashSafe: { entries in appModel.trashFolderInsightItems(folderNodeID: request.nodeID, entries: entries) },
                         isReadOnly: appModel.isReadOnlyMode
                     )
                 }
