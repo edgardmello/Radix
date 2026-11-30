@@ -8,15 +8,16 @@ import Testing
 nonisolated final class ManualChatCompleter: AIChatCompleting, @unchecked Sendable {
     struct Call {
         let configuration: AIProviderConfiguration
-        let system: String
-        let user: String
+        let messages: [AIChatMessage]
+        var system: String { messages.first { $0.role == .system }?.content ?? "" }
+        var user: String { messages.first { $0.role == .user }?.content ?? "" }
     }
 
     private(set) var calls: [Call] = []
     private var continuations: [CheckedContinuation<String, Error>] = []
 
-    func complete(configuration: AIProviderConfiguration, system: String, user: String) async throws -> String {
-        calls.append(Call(configuration: configuration, system: system, user: user))
+    func complete(configuration: AIProviderConfiguration, messages: [AIChatMessage]) async throws -> String {
+        calls.append(Call(configuration: configuration, messages: messages))
         return try await withCheckedThrowingContinuation { continuation in
             continuations.append(continuation)
         }
@@ -68,6 +69,63 @@ struct FolderInsightsModelTests {
         for _ in 0..<100 { await Task.yield() }
     }
 
+    private func readyResult(_ model: FolderInsightsModel) -> FolderInsightsResult? {
+        if case .ready(let result) = model.phase { return result }
+        return nil
+    }
+
+    @Test
+    func structuredJSONMergesIntoCards() async {
+        let completer = ManualChatCompleter()
+        let model = makeModel(completer: completer)
+        model.explain(nodeID: "/data", in: makeStore())
+        await waitUntil { completer.calls.count == 1 }
+        let json = #"{"summary":"Docs dominate.","items":[{"id":"/data/docs","why":"Project folder","priority":1},{"id":"/data/readme.txt","why":"Personal text","priority":2}]}"#
+        completer.resolve(0, with: .success(json))
+        await waitUntil { model.phase != .loading }
+
+        let result = readyResult(model)
+        #expect(result?.usedFallback == false)
+        #expect(result?.summary == "Docs dominate.")
+        #expect(result?.cards.first?.entry.id == "/data/docs")
+        #expect(result?.cards.first?.why == "Project folder")
+    }
+
+    @Test
+    func identicalFactsHitTheCacheWithoutASecondRequest() async {
+        let completer = ManualChatCompleter()
+        let model = makeModel(completer: completer)
+        model.explain(nodeID: "/data", in: makeStore())
+        await waitUntil { completer.calls.count == 1 }
+        completer.resolve(0, with: .success("Insight body"))
+        await waitUntil { model.phase != .loading }
+
+        model.explain(nodeID: "/data", in: makeStore())   // same facts + provider + locale
+        #expect(completer.calls.count == 1)
+        #expect(readyResult(model)?.summary == "Insight body")
+    }
+
+    @Test
+    func followUpSendsThePriorAnswerAsAnAssistantTurn() async {
+        let completer = ManualChatCompleter()
+        let model = makeModel(completer: completer)
+        model.explain(nodeID: "/data", in: makeStore())
+        await waitUntil { completer.calls.count == 1 }
+        completer.resolve(0, with: .success("Insight body"))
+        await waitUntil { model.phase != .loading }
+
+        model.ask("Posso remover a pasta docs?")
+        #expect(model.followUpPhase == .loading)
+        await waitUntil { completer.calls.count == 2 }
+        let followUp = completer.calls[1]
+        #expect(followUp.messages.contains { $0.role == .assistant && $0.content == "Insight body" })
+        #expect(followUp.messages.last?.content.contains("Posso remover a pasta docs?") == true)
+
+        completer.resolve(1, with: .success("Não — é pessoal."))
+        await waitUntil { model.followUpPhase != .loading }
+        #expect(model.followUpPhase == .ready("Não — é pessoal."))
+    }
+
     @Test
     func explainLoadsThenShowsCompletion() async {
         let completer = ManualChatCompleter()
@@ -80,7 +138,10 @@ struct FolderInsightsModelTests {
         completer.resolve(0, with: .success("Insight body"))
         await waitUntil { model.phase != .loading }
 
-        #expect(model.phase == .ready("Insight body"))
+        let result = readyResult(model)
+        #expect(result?.summary == "Insight body")
+        #expect(result?.usedFallback == true)
+        #expect(result?.cards.count == 3)   // notable items, app-authoritative
         let call = completer.calls[0]
         #expect(call.configuration.model == "llama3.2")
         #expect(call.user.contains("Folder: /data"))
@@ -172,7 +233,7 @@ struct FolderInsightsModelTests {
 
         completer.resolve(1, with: .success("fresh answer"))
         await waitUntil { model.phase != .loading }
-        #expect(model.phase == .ready("fresh answer"))
+        #expect(readyResult(model)?.summary == "fresh answer")
     }
 
     @Test
@@ -185,6 +246,7 @@ struct FolderInsightsModelTests {
         await waitUntil { model.phase != .loading }
         model.reset()
         #expect(model.phase == .idle)
+        #expect(model.followUpPhase == .idle)
         #expect(model.folderPath.isEmpty)
     }
 }

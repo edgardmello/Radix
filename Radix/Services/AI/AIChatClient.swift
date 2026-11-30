@@ -63,6 +63,23 @@ nonisolated enum AIChatError: Error, Equatable, LocalizedError {
     }
 }
 
+/// One turn in a chat conversation. The folder-insights follow-up sends the
+/// original payload, the prior answer, and the new question as separate turns.
+nonisolated struct AIChatMessage: Equatable, Sendable {
+    nonisolated enum Role: String, Sendable { case system, user, assistant }
+    let role: Role
+    let content: String
+
+    nonisolated init(role: Role, content: String) {
+        self.role = role
+        self.content = content
+    }
+
+    nonisolated static func system(_ content: String) -> AIChatMessage { .init(role: .system, content: content) }
+    nonisolated static func user(_ content: String) -> AIChatMessage { .init(role: .user, content: content) }
+    nonisolated static func assistant(_ content: String) -> AIChatMessage { .init(role: .assistant, content: content) }
+}
+
 /// Injectable chat-completion client. DeepSeek, Z.ai, and Ollama share the
 /// OpenAI chat-completions protocol; Anthropic uses the Messages API.
 nonisolated struct AIChatClient: AIChatCompleting, Sendable {
@@ -75,12 +92,12 @@ nonisolated struct AIChatClient: AIChatCompleting, Sendable {
         self.transport = transport
     }
 
-    func complete(configuration: AIProviderConfiguration, system: String, user: String) async throws -> String {
+    func complete(configuration: AIProviderConfiguration, messages: [AIChatMessage]) async throws -> String {
         let request: URLRequest
         if configuration.provider.usesOpenAIProtocol {
-            request = try Self.makeOpenAIRequest(configuration: configuration, system: system, user: user)
+            request = try Self.makeOpenAIRequest(configuration: configuration, messages: messages)
         } else {
-            request = try Self.makeAnthropicRequest(configuration: configuration, system: system, user: user)
+            request = try Self.makeAnthropicRequest(configuration: configuration, messages: messages)
         }
 
         let data: Data
@@ -115,6 +132,10 @@ nonisolated struct AIChatClient: AIChatCompleting, Sendable {
     // MARK: - Request builders
 
     static func makeOpenAIRequest(configuration: AIProviderConfiguration, system: String, user: String) throws -> URLRequest {
+        try makeOpenAIRequest(configuration: configuration, messages: [.system(system), .user(user)])
+    }
+
+    static func makeOpenAIRequest(configuration: AIProviderConfiguration, messages: [AIChatMessage]) throws -> URLRequest {
         try validate(configuration)
         var request = URLRequest(url: configuration.baseURL.appendingPathComponent("chat/completions"))
         request.httpMethod = "POST"
@@ -125,10 +146,7 @@ nonisolated struct AIChatClient: AIChatCompleting, Sendable {
         }
         let body: [String: Any] = [
             "model": configuration.model,
-            "messages": [
-                ["role": "system", "content": system],
-                ["role": "user", "content": user],
-            ],
+            "messages": messages.map { ["role": $0.role.rawValue, "content": $0.content] },
             "stream": false,
             "temperature": 0.4,
             "max_tokens": maxOutputTokens,
@@ -138,6 +156,10 @@ nonisolated struct AIChatClient: AIChatCompleting, Sendable {
     }
 
     static func makeAnthropicRequest(configuration: AIProviderConfiguration, system: String, user: String) throws -> URLRequest {
+        try makeAnthropicRequest(configuration: configuration, messages: [.system(system), .user(user)])
+    }
+
+    static func makeAnthropicRequest(configuration: AIProviderConfiguration, messages: [AIChatMessage]) throws -> URLRequest {
         try validate(configuration)
         var request = URLRequest(url: configuration.baseURL.appendingPathComponent("v1/messages"))
         request.httpMethod = "POST"
@@ -145,10 +167,12 @@ nonisolated struct AIChatClient: AIChatCompleting, Sendable {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue(configuration.apiKey, forHTTPHeaderField: "x-api-key")
         request.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
+        let system = messages.filter { $0.role == .system }.map(\.content).joined(separator: "\n")
+        let conversation = messages.filter { $0.role != .system }.map { ["role": $0.role.rawValue, "content": $0.content] }
         let body: [String: Any] = [
             "model": configuration.model,
             "system": system,
-            "messages": [["role": "user", "content": user]],
+            "messages": conversation,
             "max_tokens": maxOutputTokens,
             "temperature": 0.4,
         ]
@@ -222,5 +246,12 @@ nonisolated struct AIChatClient: AIChatCompleting, Sendable {
 
 /// Completion seam used by the folder-insights model and settings test button.
 nonisolated protocol AIChatCompleting: Sendable {
-    func complete(configuration: AIProviderConfiguration, system: String, user: String) async throws -> String
+    func complete(configuration: AIProviderConfiguration, messages: [AIChatMessage]) async throws -> String
+}
+
+extension AIChatCompleting {
+    /// Single-turn convenience used by the initial explanation and test button.
+    func complete(configuration: AIProviderConfiguration, system: String, user: String) async throws -> String {
+        try await complete(configuration: configuration, messages: [.system(system), .user(user)])
+    }
 }

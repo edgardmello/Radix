@@ -43048,53 +43048,6 @@
         }
       }
     },
-    "You are a disk-space analyst inside a macOS storage analyzer. You receive factual metrics about one scanned folder: sizes, file counts, file types, and modification dates. Explain what occupies the space, highlight notable patterns (large media, caches, duplicates, old files), and suggest concrete cleanup opportunities. Never invent files or numbers that are not in the data. If contents are summarized or inaccessible, say the picture is partial. Never recommend automatic deletion. Respond in the language requested at the end of the data, using concise Markdown of at most 250 words.": {
-      "comment": "System prompt sent to the AI model when explaining a scanned folder.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du bist ein Speicherplatz-Analyst in einem macOS-Speicheranalyse-Tool. Du erhältst sachliche Messwerte zu einem gescannten Ordner: Größen, Dateianzahlen, Dateitypen und Änderungsdaten. Erkläre, was den Speicher belegt, hebe auffällige Muster hervor (große Mediendateien, Caches, Duplikate, alte Dateien) und schlage konkrete Bereinigungsmöglichkeiten vor. Erfinde niemals Dateien oder Zahlen, die nicht in den Daten stehen. Wenn Inhalte zusammengefasst oder unzugänglich sind, sage, dass das Bild unvollständig ist. Empfiehl niemals automatisches Löschen. Antworte in der am Ende der Daten gewünschten Sprache, in prägnantem Markdown mit höchstens 250 Wörtern."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eres un analista de espacio en disco dentro de un analizador de almacenamiento de macOS. Recibes métricas objetivas sobre una carpeta analizada: tamaños, recuentos de archivos, tipos de archivo y fechas de modificación. Explica qué ocupa el espacio, destaca patrones notables (archivos multimedia grandes, cachés, duplicados, archivos antiguos) y sugiere oportunidades concretas de limpieza. Nunca inventes archivos ni cifras que no estén en los datos. Si el contenido está resumido o es inaccesible, indica que la imagen es parcial. Nunca recomiendes la eliminación automática. Responde en el idioma solicitado al final de los datos, usando Markdown conciso de como máximo 250 palabras."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous êtes un analyste d’espace disque au sein d’un analyseur de stockage macOS. Vous recevez des mesures factuelles sur un dossier analysé : tailles, nombres de fichiers, types de fichiers et dates de modification. Expliquez ce qui occupe l’espace, mettez en évidence les motifs notables (gros fichiers multimédias, caches, doublons, fichiers anciens) et suggérez des possibilités de nettoyage concrètes. N’inventez jamais de fichiers ou de chiffres absents des données. Si le contenu est résumé ou inaccessible, indiquez que la vue est partielle. Ne recommandez jamais la suppression automatique. Répondez dans la langue demandée à la fin des données, en Markdown concis d’au plus 250 mots."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sei un analista dello spazio su disco all’interno di un analizzatore di archiviazione macOS. Ricevi metriche fattuali su una cartella scansionata: dimensioni, conteggi dei file, tipi di file e date di modifica. Spiega cosa occupa lo spazio, evidenzia schemi notevoli (file multimediali grandi, cache, duplicati, file vecchi) e suggerisci opportunità di pulizia concrete. Non inventare mai file o numeri non presenti nei dati. Se i contenuti sono riepilogati o inaccessibili, dichiara che il quadro è parziale. Non consigliare mai l’eliminazione automatica. Rispondi nella lingua richiesta alla fine dei dati, usando Markdown conciso di al massimo 250 parole."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あなたはmacOSストレージアナライザー内のディスク容量アナリストです。スキャンされた1つのフォルダに関する客観的な指標（サイズ、ファイル数、ファイル種類、更新日時）を受け取ります。何が容量を占めているかを説明し、注目すべきパターン（大きなメディアファイル、キャッシュ、重複、古いファイル）を指摘し、具体的なクリーンアップの機会を提案してください。データにないファイルや数値を絶対に捏造しないでください。内容が要約されている、またはアクセスできない場合は、全体像が部分的であることを述べてください。自動削除は決して推奨しないでください。データの末尾で指定された言語で、250語以内の簡潔なMarkdownを使用して回答してください。"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вы — аналитик дискового пространства в инструменте анализа хранилища macOS. Вы получаете фактические метрики об одной просканированной папке: размеры, количество файлов, типы файлов и даты изменения. Объясните, что занимает место, выделите заметные закономерности (крупные медиафайлы, кеши, дубликаты, старые файлы) и предложите конкретные возможности очистки. Никогда не выдумывайте файлы или числа, которых нет в данных. Если содержимое обобщено или недоступно, укажите, что картина неполная. Никогда не рекомендуйте автоматическое удаление. Отвечайте на языке, указанном в конце данных, используя краткий Markdown объёмом не более 250 слов."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你是 macOS 存储分析器中的磁盘空间分析师。你会收到关于一个已扫描文件夹的客观指标：大小、文件数量、文件类型和修改日期。请说明是什么占用了空间，指出值得注意的模式（大型媒体文件、缓存、重复文件、旧文件），并提出具体的清理建议。切勿臆造数据中不存在的文件或数字。如果内容经过汇总或无法访问，请说明整体情况并不完整。切勿建议自动删除。请使用数据末尾指定的语言，以不超过 250 词的简洁 Markdown 作答。"
-          }
-        }
-      }
-    },
     "Explain with AI": {
       "comment": "Context-menu action and sheet title for the AI folder explanation.",
       "localizations": {
@@ -44958,6 +44911,429 @@
           "stringUnit": {
             "state": "translated",
             "value": "重复文件"
+          }
+        }
+      }
+    },
+    "You are a disk-space safety advisor inside Sektora, a macOS storage analyzer. You receive factual metrics about one scanned folder AND, for each notable item, an authoritative safety verdict computed by the app: risk (safe / review / care), kind (build artifact / dependency / cache / model / personal), and age/size signals. Your job: explain WHAT occupies the space and WHY each item has its verdict, prioritize by reclaimable impact, and surface patterns (large media, caches, duplicates, old files). Help the user decide what is safe to remove and what removing it actually does (regenerable data vs personal files). Hard rules: NEVER override, soften, or contradict the app's risk verdict. \"safe\" means regenerable; \"review\"/\"care\" means personal or uncertain — say so plainly. Never invent files, numbers, or paths that are not in the data. If contents are summarized or inaccessible, say the picture is partial. Never recommend automatic deletion. Everything moves to the Trash (recoverable) and requires explicit user action. Respond in the language requested at the end of the data. Output ONLY strict JSON, no prose outside it: {\"summary\":\"<=120 words, Markdown allowed\",\"items\":[{\"id\":\"<exact id from the data>\",\"why\":\"<=40 words\",\"priority\":<1=highest impact>}]}. Every \"id\" must match an item id provided in the data.": {
+      "comment": "System prompt for the AI folder safety advisor.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du bist ein Speicherplatz-Sicherheitsberater in Sektora, einem macOS-Speicheranalysator. Du erhältst Fakten zu einem gescannten Ordner UND für jedes relevante Element ein maßgebliches Sicherheitsurteil der App: Risiko (safe / review / care), Art (Build-Artefakt / Abhängigkeit / Cache / Modell / persönlich) sowie Alters-/Größensignale. Erkläre, WAS den Platz belegt und WARUM jedes Element sein Urteil hat, priorisiere nach rückgewinnbarem Nutzen und zeige Muster (große Medien, Caches, Duplikate, alte Dateien). Hilf zu entscheiden, was sicher entfernbar ist und was das Entfernen bewirkt (regenerierbare Daten vs. persönliche Dateien). Harte Regeln: Überschreibe, mildere oder widerspreche dem App-Urteil NIE. \"safe\" bedeutet regenerierbar; \"review\"/\"care\" bedeutet persönlich oder unsicher — sage das klar. Erfinde keine Dateien, Zahlen oder Pfade. Bei zusammengefassten oder unzugänglichen Inhalten ist das Bild unvollständig. Empfehle nie automatisches Löschen. Alles wandert in den Papierkorb (wiederherstellbar) und erfordert eine ausdrückliche Nutzeraktion. Antworte in der am Ende der Daten gewünschten Sprache. Gib NUR striktes JSON aus: {\"summary\":\"<=120 Wörter, Markdown erlaubt\",\"items\":[{\"id\":\"<exakte ID aus den Daten>\",\"why\":\"<=40 Wörter\",\"priority\":<1=höchste Wirkung>}]}. Jede \"id\" muss einer bereitgestellten Element-ID entsprechen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eres un asesor de seguridad de espacio en disco dentro de Sektora, un analizador de almacenamiento de macOS. Recibes métricas de una carpeta escaneada Y, para cada elemento relevante, un veredicto de seguridad autoritativo calculado por la app: riesgo (safe / review / care), tipo (artefacto de compilación / dependencia / caché / modelo / personal) y señales de antigüedad/tamaño. Explica QUÉ ocupa el espacio y POR QUÉ cada elemento tiene su veredicto, prioriza por impacto recuperable y señala patrones (medios grandes, cachés, duplicados, archivos antiguos). Ayuda a decidir qué es seguro eliminar y qué implica eliminarlo (datos regenerables vs. archivos personales). Reglas estrictas: NUNCA anules, suavices ni contradigas el veredicto de la app. \"safe\" significa regenerable; \"review\"/\"care\" significa personal o incierto — dilo claramente. No inventes archivos, números ni rutas. Si el contenido está resumido o es inaccesible, la imagen es parcial. Nunca recomiendes eliminación automática. Todo va a la Papelera (recuperable) y requiere acción explícita del usuario. Responde en el idioma solicitado al final de los datos. Devuelve SOLO JSON estricto: {\"summary\":\"<=120 palabras, Markdown permitido\",\"items\":[{\"id\":\"<id exacto de los datos>\",\"why\":\"<=40 palabras\",\"priority\":<1=mayor impacto>}]}. Cada \"id\" debe coincidir con un id de elemento proporcionado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu es un conseiller en sécurité de l’espace disque dans Sektora, un analyseur de stockage macOS. Tu reçois des métriques sur un dossier analysé ET, pour chaque élément notable, un verdict de sécurité faisant autorité calculé par l’app : risque (safe / review / care), type (artefact de build / dépendance / cache / modèle / personnel) et signaux d’âge/taille. Explique CE QUI occupe l’espace et POURQUOI chaque élément a son verdict, priorise par impact récupérable et révèle les motifs (gros médias, caches, doublons, fichiers anciens). Aide à décider ce qui est sûr à supprimer et ce que la suppression implique (données régénérables vs fichiers personnels). Règles strictes : ne JAMAIS outrepasser, adoucir ni contredire le verdict de l’app. \"safe\" signifie régénérable ; \"review\"/\"care\" signifie personnel ou incertain — dis-le clairement. N’invente aucun fichier, nombre ou chemin. Si le contenu est résumé ou inaccessible, l’image est partielle. Ne recommande jamais de suppression automatique. Tout va à la Corbeille (récupérable) et exige une action explicite de l’utilisateur. Réponds dans la langue demandée à la fin des données. Renvoie UNIQUEMENT du JSON strict : {\"summary\":\"<=120 mots, Markdown autorisé\",\"items\":[{\"id\":\"<id exact des données>\",\"why\":\"<=40 mots\",\"priority\":<1=impact maximal>}]}. Chaque \"id\" doit correspondre à un id d’élément fourni."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sei un consulente di sicurezza dello spazio su disco in Sektora, un analizzatore di archiviazione macOS. Ricevi metriche su una cartella scansionata E, per ogni elemento rilevante, un verdetto di sicurezza autorevole calcolato dall’app: rischio (safe / review / care), tipo (artefatto di build / dipendenza / cache / modello / personale) e segnali di età/dimensione. Spiega COSA occupa lo spazio e PERCHÉ ogni elemento ha il suo verdetto, dai priorità per impatto recuperabile ed evidenzia schemi (media grandi, cache, duplicati, file vecchi). Aiuta a decidere cosa è sicuro rimuovere e cosa comporta la rimozione (dati rigenerabili vs file personali). Regole ferree: non ignorare, attenuare o contraddire MAI il verdetto dell’app. \"safe\" significa rigenerabile; \"review\"/\"care\" significa personale o incerto — dillo chiaramente. Non inventare file, numeri o percorsi. Se i contenuti sono riassunti o inaccessibili, il quadro è parziale. Non consigliare mai eliminazione automatica. Tutto va nel Cestino (recuperabile) e richiede un’azione esplicita dell’utente. Rispondi nella lingua richiesta alla fine dei dati. Restituisci SOLO JSON rigoroso: {\"summary\":\"<=120 parole, Markdown consentito\",\"items\":[{\"id\":\"<id esatto dai dati>\",\"why\":\"<=40 parole\",\"priority\":<1=massimo impatto>}]}. Ogni \"id\" deve corrispondere a un id di elemento fornito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたは macOS ストレージアナライザー Sektora 内のディスク容量安全アドバイザーです。スキャンした1つのフォルダの事実指標と、各重要項目についてアプリが計算した権威ある安全判定（リスク: safe / review / care、種別: ビルド成果物 / 依存関係 / キャッシュ / モデル / 個人、経過日数・サイズの手がかり）を受け取ります。何が容量を占有し、各項目がなぜその判定なのかを説明し、回収可能な効果で優先順位付け、パターン（大きなメディア、キャッシュ、重複、古いファイル）を示してください。何を安全に削除でき、削除が実際に何をもたらすか（再生成可能なデータか個人ファイルか）の判断を助けます。厳格な規則: アプリの判定を絶対に上書き・緩和・矛盾させない。\"safe\" は再生成可能、\"review\"/\"care\" は個人または不確実を意味し、明確に伝える。データにないファイル・数値・パスを発明しない。内容が要約またはアクセス不可の場合は全体像が部分的であると述べる。自動削除は決して勧めない。すべてはゴミ箱（復元可能）へ移動し、ユーザーの明示的操作を要する。データ末尾で指定された言語で回答する。出力は厳密な JSON のみ: {\"summary\":\"<=120語, Markdown可\",\"items\":[{\"id\":\"<データの正確なid>\",\"why\":\"<=40語\",\"priority\":<1=最大効果>}]}. 各 \"id\" は提供された項目 id と一致すること。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ты консультант по безопасности дискового пространства в Sektora, анализаторе хранилища macOS. Ты получаешь факты об одной отсканированной папке И для каждого значимого элемента авторитетный вердикт безопасности, вычисленный приложением: риск (safe / review / care), тип (артефакт сборки / зависимость / кэш / модель / личное) и признаки возраста/размера. Объясни, ЧТО занимает место и ПОЧЕМУ каждый элемент имеет свой вердикт, расставь приоритеты по возвращаемому эффекту и выяви закономерности (крупные медиа, кэши, дубликаты, старые файлы). Помоги решить, что безопасно удалить и к чему приведёт удаление (восстановимые данные или личные файлы). Жёсткие правила: НИКОГДА не переопределяй, не смягчай и не противоречь вердикту приложения. \"safe\" означает восстановимое; \"review\"/\"care\" означает личное или неопределённое — скажи прямо. Не выдумывай файлы, числа или пути. Если содержимое суммировано или недоступно, картина частичная. Никогда не рекомендуй автоматическое удаление. Всё перемещается в Корзину (восстановимо) и требует явного действия пользователя. Отвечай на языке, указанном в конце данных. Выводи ТОЛЬКО строгий JSON: {\"summary\":\"<=120 слов, Markdown допустим\",\"items\":[{\"id\":\"<точный id из данных>\",\"why\":\"<=40 слов\",\"priority\":<1=наибольший эффект>}]}. Каждый \"id\" должен совпадать с предоставленным id элемента."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你是 macOS 存储分析器 Sektora 内的磁盘空间安全顾问。你会收到一个已扫描文件夹的事实指标，以及每个重要项目由应用计算的权威安全判定：风险（safe / review / care）、类型（构建产物 / 依赖 / 缓存 / 模型 / 个人）和年龄/大小信号。请说明什么占用了空间、每个项目为何获得该判定，按可回收收益排序，并指出规律（大媒体、缓存、重复、旧文件）。帮助用户判断哪些可安全删除、删除实际意味着什么（可再生数据还是个人文件）。硬性规则：绝不覆盖、弱化或违背应用的判定。\"safe\" 表示可再生；\"review\"/\"care\" 表示个人或不确定——请直说。不要臆造数据中没有的文件、数字或路径。若内容被汇总或不可访问，说明全貌是局部的。绝不建议自动删除。一切都移入废纸篓（可恢复）并需要用户明确操作。用数据末尾要求的语言回答。仅输出严格 JSON：{\"summary\":\"<=120词, 允许Markdown\",\"items\":[{\"id\":\"<数据中的精确id>\",\"why\":\"<=40词\",\"priority\":<1=最高收益>}]}. 每个 \"id\" 必须与提供的某个项目 id 匹配。"
+          }
+        }
+      }
+    },
+    "Safe": {
+      "comment": "Risk badge: regenerable, low risk.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicher"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sûr"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicuro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безопасно"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全"
+          }
+        }
+      }
+    },
+    "Review": {
+      "comment": "Risk badge: needs a human look.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À vérifier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificare"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要確認"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需审查"
+          }
+        }
+      }
+    },
+    "Care": {
+      "comment": "Risk badge: personal or uncertain.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorsicht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuidado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prudence"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attenzione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "注意"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Осторожно"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谨慎"
+          }
+        }
+      }
+    },
+    "Ask": {
+      "comment": "Button to send a follow-up question.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demander"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiedi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "質問"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спросить"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "询问"
+          }
+        }
+      }
+    },
+    "Ask a follow-up…": {
+      "comment": "Follow-up question placeholder.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachfrage stellen…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz una pregunta…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poser une question…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai una domanda…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加の質問…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задать вопрос…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续提问…"
+          }
+        }
+      }
+    },
+    "Sends paths, names, and sizes — never file contents.": {
+      "comment": "AI privacy banner.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sendet Pfade, Namen und Größen – niemals Dateiinhalte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envía rutas, nombres y tamaños; nunca el contenido."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoie chemins, noms et tailles — jamais le contenu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia percorsi, nomi e dimensioni, mai il contenuto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パス・名前・サイズを送信します。ファイル内容は送信しません。"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправляет пути, имена и размеры — но не содержимое."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送路径、名称和大小——绝不发送文件内容。"
+          }
+        }
+      }
+    },
+    "Settings…": {
+      "comment": "Shortcut to open Settings.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impostazioni…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置…"
+          }
+        }
+      }
+    },
+    "Local": {
+      "comment": "Provider runs on this Mac.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokal"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカル"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локально"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地"
           }
         }
       }

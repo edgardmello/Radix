@@ -5,12 +5,18 @@ import Foundation
 /// it never touches the disk and never includes file contents.
 nonisolated struct FolderInsightsSummary: Equatable, Sendable {
     nonisolated struct Entry: Equatable, Sendable {
+        /// Stable identifier the AI must echo back (standardized path).
+        let id: String
         let name: String
         let path: String
         let bytes: Int64
         let isDirectory: Bool
         let descendantFileCount: Int
         let lastModified: Date?
+        let kind: FolderInsightKind
+        let risk: CleanRisk
+        let detail: String?
+        let ageDays: Int?
     }
 
     nonisolated struct ExtensionStat: Equatable, Sendable {
@@ -29,6 +35,9 @@ nonisolated struct FolderInsightsSummary: Equatable, Sendable {
     let newestFileModification: Date?
     let containsInaccessibleContent: Bool
     let containsSummarizedContent: Bool
+
+    /// The notable entries the AI explains, in display order (folders first).
+    nonisolated var notableItems: [Entry] { largestSubfolders + largestFiles }
 
     /// Walks the scanned subtree of `nodeID` and ranks its contents.
     /// Returns nil for unknown nodes, files, and synthetic storage.
@@ -51,6 +60,20 @@ nonisolated struct FolderInsightsSummary: Equatable, Sendable {
         var newest: Date?
         var inaccessible = node.isAccessible == false
         var summarized = false
+        var markersByParent: [String: Set<String>] = [:]
+
+        func markers(for parentID: String) -> Set<String> {
+            if let cached = markersByParent[parentID] { return cached }
+            let set = Set(store.children(of: parentID).map(\.name)
+                .filter { BuildArtifactScanner.markerFiles.contains($0) })
+            markersByParent[parentID] = set
+            return set
+        }
+
+        func ageDays(_ date: Date?) -> Int? {
+            guard let date else { return nil }
+            return max(0, Int(Date().timeIntervalSince(date) / 86_400))
+        }
 
         var stack = [node.id]
         while let parentID = stack.popLast() {
@@ -58,13 +81,26 @@ nonisolated struct FolderInsightsSummary: Equatable, Sendable {
                 if child.isSymbolicLink || child.isSynthetic { continue }
                 if !child.isAccessible { inaccessible = true }
 
+                let age = ageDays(child.lastModified)
+                let verdict = FolderRiskClassifier.classify(
+                    name: child.name,
+                    isDirectory: child.isDirectory,
+                    fileExtension: (child.name as NSString).pathExtension,
+                    parentMarkers: markers(for: parentID),
+                    ageDays: age
+                )
                 let entry = Entry(
+                    id: child.url.standardizedFileURL.path,
                     name: child.name,
                     path: child.url.path,
                     bytes: child.allocatedSize,
                     isDirectory: child.isDirectory,
                     descendantFileCount: child.descendantFileCount,
-                    lastModified: child.lastModified
+                    lastModified: child.lastModified,
+                    kind: verdict.kind,
+                    risk: verdict.risk,
+                    detail: verdict.detail,
+                    ageDays: age
                 )
                 if child.isDirectory {
                     insertBounded(entry, into: &subfolders, limit: maxSubfolders)
@@ -161,6 +197,22 @@ nonisolated struct FolderInsightsSummary: Equatable, Sendable {
         lines.append("Newest file modification: \(Self.iso(newestFileModification))")
         lines.append("Contains inaccessible content: \(containsInaccessibleContent ? "yes" : "no")")
         lines.append("Contains summarized subtrees (contents not individually indexed): \(containsSummarizedContent ? "yes" : "no")")
+        let items = notableItems
+        if !items.isEmpty {
+            lines.append("Items (authoritative app safety verdicts; reference each by id):")
+            for item in items {
+                var parts = [
+                    "id=\(item.id)",
+                    "risk=\(item.risk.rawValue)",
+                    "kind=\(item.kind.rawValue)",
+                    "bytes=\(item.bytes)",
+                ]
+                if let age = item.ageDays { parts.append("ageDays=\(age)") }
+                if let detail = item.detail { parts.append("detail=\(detail)") }
+                parts.append(item.isDirectory ? "directory" : "file")
+                lines.append("- " + parts.joined(separator: " | "))
+            }
+        }
         return lines.joined(separator: "\n")
     }
 }

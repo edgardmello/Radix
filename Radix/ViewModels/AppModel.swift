@@ -1996,6 +1996,19 @@ final class AppModel: ObservableObject {
         dismissPresentation(.folderInsights)
     }
 
+    /// Moves one AI-advisory item to the Trash via the standard confirmation flow.
+    /// Resolves the card back to a scanned node, stages the request (which queues
+    /// the confirmation dialog), then closes the insights sheet so the dialog shows.
+    func trashFolderInsightItem(folderNodeID: FileNodeRecord.ID, entry: FolderInsightsSummary.Entry) {
+        guard let snapshot = scanCoordinator.snapshot,
+              let child = snapshot.treeStore.children(of: folderNodeID).first(where: {
+                  $0.url.standardizedFileURL.path == entry.id
+              }) else { return }
+        if requestMoveNodesToTrash([child]) {
+            dismissFolderInsights()
+        }
+    }
+
     func goToPath(
         _ path: String,
         request: GoToPathRequest
